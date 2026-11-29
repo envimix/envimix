@@ -2165,6 +2165,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             }
         }
 
+        LabelWorldMapSecretPlace.Visible = diamond is null || diamond.Parent.DataAttributeGet("secretreward") != "1";
         LabelWorldMapTrailer.Visible = trailerUrl != "";
         LabelWorldMapTrailer.DataAttributeSet("trailer", trailerUrl);
         LabelWorldMapWebsite.DataAttributeSet("mapuid", mapInfo.MapUid);
