@@ -3033,7 +3033,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         var maximumPoints = WorldMapMedals.Count * 5;
         GaugeWorldCampaignProgress.Ratio = MathLib.Clamp(campaignPoints * 1f / maximumPoints, 0f, 1f);
         LabelWorldCampaignProgress.SetText($"{campaignPoints}/{maximumPoints} $o(campaign)");
-        LabelWorldUnlockProgress.SetText("...collect medals with the default car to earn medal points");
+        LabelWorldUnlockProgress.SetText("...collect medals with the default car to earn medal points and unlock more maps");
 
         if (nextUnlock == -1)
         {
