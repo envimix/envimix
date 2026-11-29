@@ -345,7 +345,7 @@
                 <frameinstance modelid="FramemodelWorldDiamond"/>
             </frame>
             <!-- Infested Sewers -->
-            <frame pos="-75.58 -35.58" data-mapuid="o7Q6iUOxmQtTm2sNUcyQyL8HVv5" data-trailer="https://www.youtube.com/watch?v=ZTrDzC83R5c" data-location="USA, Chicago" data-car="ValleyCar" data-secret="1" data-style="Precision, Tight" data-unlock="152" hidden="1">
+            <frame pos="-75.58 -35.58" data-mapuid="o7Q6iUOxmQtTm2sNUcyQyL8HVv5" data-trailer="https://www.youtube.com/watch?v=ZTrDzC83R5c" data-location="USA, Chicago" data-car="ValleyCar" data-secret="1" data-style="Precision, Tight, Brake" data-unlock="152" hidden="1">
                 <frameinstance modelid="FramemodelWorldDiamond"/>
             </frame>
             <!-- Timeless Mist -->
