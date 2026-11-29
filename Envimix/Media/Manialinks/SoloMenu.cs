@@ -3490,7 +3490,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
     {
         if (SelectedCampaignQuad != QuadOpreaxCampaign)
         {
-            SendCustomEvent("Quickplay", new[] { "" });
+            SendCustomEvent("Quickplay", new[] { "[]" });
             return;
         }
 
@@ -3509,7 +3509,8 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                 unlockedMapUids.Add(mapUid);
             }
         }
-        SendCustomEvent("Quickplay", (string[])(IList<string>)unlockedMapUids);
+        // Keep the map list in one parameter to avoid the custom event parameter limit.
+        SendCustomEvent("Quickplay", new[] { unlockedMapUids.ToJson() });
     }
 
     private void UpdateOpreaxCampaignRelease()

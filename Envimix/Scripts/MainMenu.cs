@@ -400,9 +400,9 @@ public class MainMenu : CManiaAppTitle, IContext
                             break;
                         case "Quickplay":
                             ImmutableArray<string> unlockedMapUids = new();
-                            foreach (var mapUid in e.CustomEventData)
+                            if (e.CustomEventData.Count != 1 || !unlockedMapUids.FromJson(e.CustomEventData[0]))
                             {
-                                unlockedMapUids.Add(mapUid);
+                                break;
                             }
                             Quickplay(unlockedMapUids);
                             break;
