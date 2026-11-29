@@ -397,7 +397,7 @@
                 <frameinstance modelid="FramemodelWorldDiamond"/>
             </frame>
             <!-- Atlantic City -->
-            <frame pos="-56.85 -54.70" data-mapuid="ZRMy2gjqz7D0EFRPKS0lNeL6OXc" data-location="Puerto Rico" data-car="LagoonCar" data-secretreward="1" data-style="Platform, Brake" data-unlock="0" hidden="1">
+            <frame pos="-56.85 -54.70" data-mapuid="ZRMy2gjqz7D0EFRPKS0lNeL6OXc" data-trailer="https://www.youtube.com/watch?v=IucPjOrC6W0" data-location="Puerto Rico" data-car="LagoonCar" data-secretreward="1" data-style="Platform, Brake" data-unlock="0" hidden="1">
                 <frameinstance modelid="FramemodelWorldDiamond"/>
             </frame>
         </frame>
