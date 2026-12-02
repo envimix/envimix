@@ -125,7 +125,7 @@ public class ViewGhost : CTmMode, IContext
         }
         else
         {
-            ghostTask = DataFileMgr.Ghost_Download("Replays/Downloaded/Envimix_Turbo@bigbang1112/Temp.Ghost.Gbx", GhostUrl);
+            ghostTask = DataFileMgr.Ghost_Download($"Replays/Downloaded/{LoadedTitle.TitleId}/Temp.Ghost.Gbx", GhostUrl);
         }
 
         Wait(() => !ghostTask.IsProcessing);
