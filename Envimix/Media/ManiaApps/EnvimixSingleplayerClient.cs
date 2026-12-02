@@ -17,6 +17,7 @@ public class EnvimixSingleplayerClient : CManiaAppPlayground, IContext
     public CUILayer LayerRating;
     public CUILayer LayerMultilap;
     public CUILayer LayerTargets;
+    public CUILayer LayerRecords;
 
     public EnvimixSingleplayerClient()
     {
@@ -67,7 +68,7 @@ public class EnvimixSingleplayerClient : CManiaAppPlayground, IContext
 
                         if (IsMenuAsNormalLayer())
                         {
-                            var layersToToggle = new[] { LayerDashboard, LayerMap, LayerScore, LayerRating, LayerMultilap, LayerTargets };
+                            var layersToToggle = new[] { LayerDashboard, LayerMap, LayerScore, LayerRating, LayerMultilap, LayerTargets, LayerRecords };
                             foreach (var layer in layersToToggle)
                             {
                                 LayerCustomEvent(layer, "MenuOpen", new[] { e.CustomEventData[0] });
@@ -110,6 +111,7 @@ public class EnvimixSingleplayerClient : CManiaAppPlayground, IContext
         LayerMap = CreateLayer("Map", CUILayer.EUILayerType.Normal);
         CreateLayer("Checkpoint3", CUILayer.EUILayerType.Normal);
         LayerTargets = CreateLayer("Targets", CUILayer.EUILayerType.Normal);
+        LayerRecords = CreateLayer("Records", CUILayer.EUILayerType.Normal);
         CreateLayer("Notice", CUILayer.EUILayerType.Normal);
         CreateLayer("Stunt", CUILayer.EUILayerType.Normal);
         LayerScore = CreateLayer("Score", CUILayer.EUILayerType.Normal);

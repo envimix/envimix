@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manialink version="3" xmlns="manialink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="manialink https://raw.githubusercontent.com/reaby/manialink-xsd/main/manialink_v3_ns.xsd">
+    <framemodel id="FramemodelRecord">
+        <quad z-index="-1" size="36 4" valign="center" style="Bgs1" substyle="BgCardList" opacity=".65"/>
+        <quad id="QuadPlayerRecordHighlight" z-index="0" size="36 4" valign="center" style="Bgs1" substyle="BgMetalBar" opacity=".2" hidden="1"/>
+        <label id="LabelRank" pos="1 -0.15" z-index="1" size="8 4" valign="center2" textfont="RajdhaniMono" textsize="0.85"/>
+        <frame id="FrameRecordNickname" pos="5.5 0" z-index="1" clip="1" clipposn="10.5 0" clipsizen="21 4">
+            <label id="LabelNickname" pos="0 -0.15" size="36 4" valign="center2" textfont="Oswald" textsize="1"/>
+        </frame>
+        <label id="LabelTime" pos="35 -0.15" z-index="1" size="8 4" halign="right" valign="center2" textfont="OswaldMono" textsize="1"/>
+    </framemodel>
+
+    <frame id="FrameRecordsPanel" pos="-158 -10" hidden="1">
+        <quad z-index="-2" size="40 50" halign="left" valign="center" style="Bgs1" substyle="BgCardList"/>
+        <frame pos="44 15">
+            <quad id="QuadToggleRecordsBackground" z-index="0" size="8 8" halign="center" valign="center" style="Bgs1" substyle="BgCardList"/>
+            <quad id="QuadToggleRecords" z-index="1" size="7 7" halign="center" valign="center" style="UIConstruction_Buttons" substyle="Quit" scriptevents="1"/>
+        </frame>
+        <label pos="20 22.5" z-index="1" size="40 4" text="RECORDS" halign="center" textfont="RajdhaniMono" textsize="2"/>
+        <frame id="FrameTopRecords" pos="1 15">
+            <frameinstance modelid="FramemodelRecord" hidden="1"/>
+            <frameinstance modelid="FramemodelRecord" pos="0 -4.25" hidden="1"/>
+            <frameinstance modelid="FramemodelRecord" pos="0 -8.5" hidden="1"/>
+        </frame>
+        <quad id="QuadTopRecordsScrollTrack" pos="38 17.125" size="1.5 12.75" halign="center" style="Bgs1" substyle="BgCardList" opacity=".5" hidden="1"/>
+        <frame id="FrameRecordsViewport" pos="1 1.5" clip="1" clipsizen="36 21.25" clipposn="18 -8.5" scroll="1" scrollgrid="0 4.25" scrollmax="0 0">
+            <frame id="FrameRecordsContent">
+                <quad pos="18 -8.5" z-index="-1" size="36 21.25" halign="center" valign="center" style="Bgs1" substyle="BgEmpty" scriptevents="1"/>
+                <frame id="FrameNearbyRecords">
+                    <frameinstance modelid="FramemodelRecord" hidden="1"/>
+                    <frameinstance modelid="FramemodelRecord" pos="0 -4.25" hidden="1"/>
+                    <frameinstance modelid="FramemodelRecord" pos="0 -8.5" hidden="1"/>
+                    <frameinstance modelid="FramemodelRecord" pos="0 -12.75" hidden="1"/>
+                    <frameinstance modelid="FramemodelRecord" pos="0 -17" hidden="1"/>
+                </frame>
+            </frame>
+        </frame>
+        <frame pos="38 3.625">
+            <quad id="QuadRecordsScrollTrack" size="1.5 21.25" halign="center" style="Bgs1" substyle="BgCardList" opacity=".5" hidden="1"/>
+            <quad id="QuadRecordsScrollbar" z-index="1" size="1.5 21.25" halign="center" style="Bgs1" substyle="BgWindow4" opacity=".8" scriptevents="1" hidden="1"/>
+        </frame>
+        <quad id="QuadRecordsLoading" pos="20 1.5" size="9 9" halign="center" valign="center" style="BgRaceScore2" substyle="SandTimer" hidden="1"/>
+        <label id="LabelRecordsStatus" pos="20 1.5" size="36 5" halign="center" valign="center2" textfont="RajdhaniMono" textsize="1.4"/>
+        <frame pos="20 -21">
+            <quad id="QuadPreviousZone" pos="-16.5 0" size="5 5" halign="center" valign="center" style="UIConstruction_Buttons" substyle="Quit" scriptevents="1"/>
+            <label id="LabelRecordsZone" pos="0 -0.15" size="100 4" halign="center" valign="center2" style="TextButtonBig" textsize="0.8"/>
+            <quad id="QuadNextZone" pos="16.5 0" size="5 5" halign="center" valign="center" style="UIConstruction_Buttons" substyle="Quit" rot="180" scriptevents="1"/>
+        </frame>
+    </frame>
+</manialink>
