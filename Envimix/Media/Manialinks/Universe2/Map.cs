@@ -34,7 +34,7 @@ public class Map : CTmMlScriptIngame, IContext
     {
         QuadMapName.MouseClick += () =>
         {
-            ShowCurChallengeCard();
+            OpenLink(GetMapUrl(), CMlScript.LinkType.ExternalBrowser);
         };
 
         QuadMapName.MouseOver += () =>
@@ -68,6 +68,41 @@ public class Map : CTmMlScriptIngame, IContext
     bool IsExplore()
     {
         return CurrentServerModeName is "";
+    }
+
+    string GetMapUid()
+    {
+        // explore runs on a copy of the map, the original uid is kept in its metadata
+        if (IsExplore())
+        {
+            var originalMapUid = Metadata<string>.For(Map);
+
+            if (originalMapUid.Get() != "")
+            {
+                return originalMapUid.Get();
+            }
+        }
+
+        return Map.MapInfo.MapUid;
+    }
+
+    string GetMapUrl()
+    {
+        var url = $"https://envimix.gbx.tools/maps/{GetMapUid()}";
+
+        if (GetPlayer() is null)
+        {
+            return url;
+        }
+
+        var car = Netread<string>.For(GetPlayer());
+
+        if (car.Get() == "")
+        {
+            return url;
+        }
+
+        return $"{url}?car={car.Get()}";
     }
 
     private bool IsVisible()
