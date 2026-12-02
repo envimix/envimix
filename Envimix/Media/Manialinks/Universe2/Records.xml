@@ -43,7 +43,7 @@
         <label id="LabelRecordsStatus" pos="20 1.5" size="36 5" halign="center" valign="center2" textfont="RajdhaniMono" textsize="1.4"/>
         <frame pos="20 -21">
             <quad id="QuadPreviousZone" pos="-16.5 0" size="5 5" halign="center" valign="center" style="UIConstruction_Buttons" substyle="Quit" scriptevents="1"/>
-            <label id="LabelRecordsZone" pos="0 -0.15" size="100 4" halign="center" valign="center2" style="TextButtonBig" textsize="0.8"/>
+            <label id="LabelRecordsZone" pos="0 -0.15" size="100 4" halign="center" valign="center2" style="TextButtonBig" textsize="1"/>
             <quad id="QuadNextZone" pos="16.5 0" size="5 5" halign="center" valign="center" style="UIConstruction_Buttons" substyle="Quit" rot="180" scriptevents="1"/>
         </frame>
     </frame>
