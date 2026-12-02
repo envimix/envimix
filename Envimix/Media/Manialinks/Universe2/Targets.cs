@@ -15,6 +15,8 @@ public class Targets : CTmMlScriptIngame, IContext
     {
         public int Duck;
         public int STM;
+        // checkpoint times (finish included) per medal name, e.g. "Gold", "SuperBronze", "STM", "Duck"; any medal can be missing
+        public Dictionary<string, IList<int>> Checkpoints;
     }
 
     public struct STarget
@@ -133,7 +135,7 @@ public class Targets : CTmMlScriptIngame, IContext
         return GetPlayer().Score.BestRace.Checkpoints[GetPlayer().Score.BestRace.Checkpoints.Count - 1];
     }
 
-    void AddMedalTarget(string name, int time, string imageUrl, string style, string substyle)
+    void AddMedalTarget(string medal, string name, int time, string imageUrl, string style, string substyle)
     {
         STarget target = new()
         {
@@ -143,6 +145,12 @@ public class Targets : CTmMlScriptIngame, IContext
             Substyle = substyle,
             Time = time
         };
+
+        // with known checkpoint times the medal is ranked and diffed like a ghost, otherwise it stays at the top
+        if (SuperMedals.ContainsKey(Map.MapInfo.MapUid) && SuperMedals[Map.MapInfo.MapUid].Checkpoints.ContainsKey(medal))
+        {
+            target.Checkpoints = SuperMedals[Map.MapInfo.MapUid].Checkpoints[medal];
+        }
 
         CurrentTargets.Add(target);
     }
@@ -158,13 +166,13 @@ public class Targets : CTmMlScriptIngame, IContext
 
         if (BestTime == -1 || BestTime > Map.MapInfo.TMObjective_GoldTime)
         {
-            AddMedalTarget("Gold Medal", Map.MapInfo.TMObjective_GoldTime, "", "MedalsBig", "MedalGold");
+            AddMedalTarget("Gold", "Gold Medal", Map.MapInfo.TMObjective_GoldTime, "", "MedalsBig", "MedalGold");
             return;
         }
 
         if (BestTime > Map.MapInfo.TMObjective_AuthorTime)
         {
-            AddMedalTarget("Author Medal", Map.MapInfo.TMObjective_AuthorTime, "", "MedalsBig", "MedalNadeo");
+            AddMedalTarget("Author", "Author Medal", Map.MapInfo.TMObjective_AuthorTime, "", "MedalsBig", "MedalNadeo");
             return;
         }
 
@@ -183,23 +191,23 @@ public class Targets : CTmMlScriptIngame, IContext
 
         if (BestTime > superBronze)
         {
-            AddMedalTarget("Super Bronze", superBronze, "file://Media/Images/Medals/superbronze.png", "", "");
+            AddMedalTarget("SuperBronze", "Super Bronze", superBronze, "file://Media/Images/Medals/superbronze.png", "", "");
         }
         else if (BestTime > superSilver)
         {
-            AddMedalTarget("Super Silver", superSilver, "file://Media/Images/Medals/supersilver.png", "", "");
+            AddMedalTarget("SuperSilver", "Super Silver", superSilver, "file://Media/Images/Medals/supersilver.png", "", "");
         }
         else if (BestTime > superGold)
         {
-            AddMedalTarget("Super Gold", superGold, "file://Media/Images/Medals/supergold.png", "", "");
+            AddMedalTarget("SuperGold", "Super Gold", superGold, "file://Media/Images/Medals/supergold.png", "", "");
         }
         else if (BestTime > superNadeo)
         {
-            AddMedalTarget("STM", superNadeo, "file://Media/Images/Medals/stm.png", "", "");
+            AddMedalTarget("STM", "STM", superNadeo, "file://Media/Images/Medals/stm.png", "", "");
         }
         else if (BestTime > duck)
         {
-            AddMedalTarget("Duck", duck, "file://Media/Images/Medals/duck.png", "", "");
+            AddMedalTarget("Duck", "Duck", duck, "file://Media/Images/Medals/duck.png", "", "");
         }
     }
 

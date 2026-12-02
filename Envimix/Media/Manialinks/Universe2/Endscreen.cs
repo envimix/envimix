@@ -90,6 +90,8 @@ public class Endscreen : CTmMlScriptIngame, IContext
     {
         public int Duck;
         public int STM;
+        // checkpoint times (finish included) per medal name, e.g. "Gold", "SuperBronze", "STM", "Duck"; any medal can be missing
+        public Dictionary<string, IList<int>> Checkpoints;
     }
 
     [ManialinkControl] public required CMlFrame FrameEndscreenInfo;
