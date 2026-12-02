@@ -9,17 +9,7 @@ public class Secret : CMlScriptIngame, IContext
     {
         Wait(() => Map is not null && Map.MapInfo.MapUid != "");
 
-        var persistent_SecretPlace = Persistent<Dictionary<string, int>>.For(LocalUser);
         var mapUid = Map.MapInfo.MapUid;
-        if (!persistent_SecretPlace.Get().ContainsKey(mapUid))
-        {
-            persistent_SecretPlace.Get()[mapUid] = 0;
-        }
-        persistent_SecretPlace.Get()[mapUid] += 1;
-
-        // the netwrite may need a moment to sync, don't wait forever outside of Envimix modes
-        var waitStart = Now;
-        Wait(() => EnvimixWebAPI != "" || Now - waitStart > 5000);
 
         if (EnvimixWebAPI == "" || EnvimixTurboUserToken == "")
         {
@@ -33,6 +23,13 @@ public class Secret : CMlScriptIngame, IContext
 
         if (request.StatusCode == 200)
         {
+            var persistent_SecretPlace = Persistent<Dictionary<string, int>>.For(LocalUser);
+            if (!persistent_SecretPlace.Get().ContainsKey(mapUid))
+            {
+                persistent_SecretPlace.Get()[mapUid] = 0;
+            }
+            persistent_SecretPlace.Get()[mapUid] += 1;
+
             Log("Secret reported.");
         }
         else
