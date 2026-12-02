@@ -968,7 +968,7 @@ public class Menu : CTmMlScriptIngame, IContext
                         else
                         {
                             SelectedGhosts[url] = true;
-                            SendCustomEvent("AddOnlineGhost", new[] { url });
+                            SendCustomEvent("AddOnlineGhost", new[] { url, control.Parent.DataAttributeGet("avatar"), control.Parent.DataAttributeGet("car") });
                         }
 
                         (control as CMlQuad)!.StyleSelected = SelectedGhosts.ContainsKey(url);
@@ -983,7 +983,7 @@ public class Menu : CTmMlScriptIngame, IContext
                         else
                         {
                             SelectedGhosts[file] = true;
-                            SendCustomEvent("AddGhost", new[] { file, gindex });
+                            SendCustomEvent("AddGhost", new[] { file, gindex, control.Parent.DataAttributeGet("car") });
                         }
 
                         (control as CMlQuad)!.StyleSelected = SelectedGhosts.ContainsKey(file);
@@ -1578,6 +1578,19 @@ public class Menu : CTmMlScriptIngame, IContext
         }
     }
 
+    private string GetCarFromFileName(string fileName)
+    {
+        foreach (var displayedCar in DisplayedCars)
+        {
+            if (TextLib.Find(displayedCar, fileName, false, false))
+            {
+                return displayedCar;
+            }
+        }
+
+        return "";
+    }
+
     private void UpdateLocalGhosts()
     {
         QuadLoading.Hide();
@@ -1586,16 +1599,7 @@ public class Menu : CTmMlScriptIngame, IContext
         var car = Netread<string>.For(GetPlayer());
         foreach (var metadata in LocalGhostMetadata)
         {
-            var carNameInFileName = "";
-
-            foreach (var displayedCar in DisplayedCars)
-            {
-                if (TextLib.Find(displayedCar, metadata.FileName, false, false))
-                {
-                    carNameInFileName = displayedCar;
-                    break;
-                }
-            }
+            var carNameInFileName = GetCarFromFileName(metadata.FileName);
 
             if (carNameInFileName == "" || carNameInFileName == car.Get())
             {
@@ -1645,6 +1649,7 @@ public class Menu : CTmMlScriptIngame, IContext
             frame.DataAttributeSet("file", metadata.FileName);
             frame.DataAttributeSet("url", "");
             frame.DataAttributeSet("gindex", metadata.Index.ToString());
+            frame.DataAttributeSet("car", GetCarFromFileName(metadata.FileName));
 
             var labelRank = (frame.GetFirstChild("LabelRank") as CMlLabel)!;
             var labelNickname = (frame.GetFirstChild("LabelNickname") as CMlLabel)!;
@@ -1721,6 +1726,16 @@ public class Menu : CTmMlScriptIngame, IContext
     public static string ConstructFilterKey(SEnvimaniaRecordsFilter filter)
     {
         return $"{filter.Car}_{filter.Gravity}_{filter.Laps}_{filter.Type}";
+    }
+
+    private static string GetAvatarUrl(SUserInfo user)
+    {
+        if (user.AvatarUrl != "" || user.Login == "")
+        {
+            return user.AvatarUrl;
+        }
+
+        return $"file://Avatars/{user.Login}/Default";
     }
 
     private void UpdateRecords()
@@ -1831,6 +1846,8 @@ public class Menu : CTmMlScriptIngame, IContext
             frame.DataAttributeSet("gindex", "0");
             frame.DataAttributeSet("time", record.Time.ToString());
             frame.DataAttributeSet("login", record.User.Login);
+            frame.DataAttributeSet("avatar", GetAvatarUrl(record.User));
+            frame.DataAttributeSet("car", GetCar());
             frame.DataAttributeSet("removed", record.Removed.ToString());
             frame.Show();
 

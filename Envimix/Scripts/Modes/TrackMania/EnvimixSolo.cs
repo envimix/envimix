@@ -15,6 +15,15 @@ public class EnvimixSolo : Envimix
         public int Time;
     }
 
+    public struct STargetGhost
+    {
+        public string Nickname;
+        public string AvatarUrl;
+        public string Car;
+        public int Time;
+        public IList<int> Checkpoints;
+    }
+
     public struct SRatingClientRequest
     {
         public Envimania.SMapInfo Map;
@@ -70,6 +79,10 @@ public class EnvimixSolo : Envimix
 
     public Dictionary<CGhost, Ident> SpawnedGhosts;
     public Dictionary<CGhost, Ident> SpawnedPersonalGhosts;
+    public Dictionary<CGhost, string> GhostAvatarUrls;
+    public Dictionary<string, string> OnlineGhostAvatarUrls;
+    public Dictionary<CGhost, string> GhostCars;
+    public Dictionary<string, string> OnlineGhostCars;
 
     [Netwrite] public bool Outro { get; set; }
     public CGhost? OutroGhost;
@@ -96,6 +109,8 @@ public class EnvimixSolo : Envimix
 
     [Netwrite] public IList<SGhostMetadata> LocalGhostMetadata { get; set; }
     [Netwrite] public int LocalGhostMetadataUpdatedAt { get; set; }
+    // selected ghosts for the Targets manialink, the client cannot access race ghosts directly
+    [Netwrite] public IList<STargetGhost> TargetGhosts { get; set; }
     [Netwrite] public bool CanListenToUIEvents { get; set; }
     [Local(LocalFor.Users0)] public string EnvimixTurboUserToken { get; set; } = "";
     [Local(LocalFor.Users0)] public string EnvimixTurboUserBanReason { get; set; } = "";
@@ -137,6 +152,9 @@ public class EnvimixSolo : Envimix
         Wait(() => Players.Count > 0); // Sync the player, as it's not available right after map load
 
         RaceGhost_RemoveAll();
+
+        // the netwrite list outlives a script restart, so ghosts from the previous run must not stay in it
+        UpdateTargetGhosts();
 
         PrespawnEnvimixPlayers();
 
@@ -736,6 +754,49 @@ public class EnvimixSolo : Envimix
         }
     }
 
+    private void UpdateTargetGhosts()
+    {
+        TargetGhosts.Clear();
+
+        foreach (var (ghost, spawnIdent) in SpawnedGhosts)
+        {
+            var avatarUrl = "";
+
+            if (GhostAvatarUrls.ContainsKey(ghost))
+            {
+                avatarUrl = GhostAvatarUrls[ghost];
+            }
+            else if (ghost.Nickname == GetPlayer().User.Name)
+            {
+                // local ghosts carry no login, so only own ghosts can be matched to an avatar
+                avatarUrl = GetPlayer().User.AvatarUrl;
+            }
+
+            var car = "";
+
+            if (GhostCars.ContainsKey(ghost))
+            {
+                car = GhostCars[ghost];
+            }
+
+            STargetGhost targetGhost = new()
+            {
+                Nickname = ghost.Nickname,
+                AvatarUrl = avatarUrl,
+                Car = car,
+                Time = ghost.Result.Time
+            };
+
+            // the engine array cannot be assigned to a struct member directly, so it is copied
+            foreach (var checkpoint in ghost.Result.Checkpoints)
+            {
+                targetGhost.Checkpoints.Add(checkpoint);
+            }
+
+            TargetGhosts.Add(targetGhost);
+        }
+    }
+
     private void ProcessReplayEvent(CUIConfigEvent e)
     {
         switch (e.CustomEventType)
@@ -755,6 +816,13 @@ public class EnvimixSolo : Envimix
                 var ghostToAdd = LocalGhosts[replayFileNameAdd][TextLib.ToInteger(ghostIndexAdd)];
                 SpawnedGhosts[ghostToAdd] = RaceGhost_Add(ghostToAdd, DisplayAsPlayerBest: false);
 
+                if (e.CustomEventData.Count > 2)
+                {
+                    GhostCars[ghostToAdd] = e.CustomEventData[2];
+                }
+
+                UpdateTargetGhosts();
+
                 Log(nameof(EnvimixSolo), $"Ghost '{replayFileNameAdd}' (#{ghostIndexAdd}) added.");
 
                 break;
@@ -767,6 +835,7 @@ public class EnvimixSolo : Envimix
                 {
                     RaceGhost_Remove(SpawnedGhosts[ghostToRemove]);
                     SpawnedGhosts.Remove(ghostToRemove);
+                    UpdateTargetGhosts();
 
                     Log(nameof(EnvimixSolo), $"Ghost '{replayFileNameRemove}' (#{ghostIndexRemove}) removed.");
                 }
@@ -779,10 +848,21 @@ public class EnvimixSolo : Envimix
             case "AddOnlineGhost":
                 var replayUrlAdd = e.CustomEventData[0];
 
+                if (e.CustomEventData.Count > 1)
+                {
+                    OnlineGhostAvatarUrls[replayUrlAdd] = e.CustomEventData[1];
+                }
+
+                if (e.CustomEventData.Count > 2)
+                {
+                    OnlineGhostCars[replayUrlAdd] = e.CustomEventData[2];
+                }
+
                 if (OnlineGhosts.ContainsKey(replayUrlAdd))
                 {
                     var ghost = OnlineGhosts[replayUrlAdd];
                     SpawnedGhosts[ghost] = RaceGhost_Add(ghost, DisplayAsPlayerBest: false);
+                    UpdateTargetGhosts();
                     Log(nameof(EnvimixSolo), $"Online ghost from '{ghost.Nickname}' is already downloaded.");
                 }
                 else
@@ -803,6 +883,7 @@ public class EnvimixSolo : Envimix
                     {
                         RaceGhost_Remove(SpawnedGhosts[onlineGhostToRemove]);
                         SpawnedGhosts.Remove(onlineGhostToRemove);
+                        UpdateTargetGhosts();
                         Log(nameof(EnvimixSolo), $"Online ghost from '{onlineGhostToRemove.Nickname}' removed.");
                     }
                     else
@@ -1035,8 +1116,21 @@ public class EnvimixSolo : Envimix
             if (ghostTask.HasSucceeded && ghostTask.Ghost is not null)
             {
                 var ghost = ghostTask.Ghost;
+                var ghostUrl = OnlineGhostsTaskUrls[ghostTask.Id];
                 SpawnedGhosts[ghost] = RaceGhost_Add(ghost, DisplayAsPlayerBest: false);
-                OnlineGhosts[OnlineGhostsTaskUrls[ghostTask.Id]] = ghost;
+                OnlineGhosts[ghostUrl] = ghost;
+
+                if (OnlineGhostAvatarUrls.ContainsKey(ghostUrl))
+                {
+                    GhostAvatarUrls[ghost] = OnlineGhostAvatarUrls[ghostUrl];
+                }
+
+                if (OnlineGhostCars.ContainsKey(ghostUrl))
+                {
+                    GhostCars[ghost] = OnlineGhostCars[ghostUrl];
+                }
+
+                UpdateTargetGhosts();
 
                 Log(nameof(EnvimixSolo), $"Online ghost from '{ghost.Nickname}' downloaded and spawned.");
             }
