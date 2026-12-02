@@ -887,6 +887,18 @@ public class Endscreen : CTmMlScriptIngame, IContext
             pbTime = GetPlayer().Score.BestRace.Time;
         }
 
+        if (pbTime <= 0 && EndscreenRecordsResponseErrorCode == 0)
+        {
+            foreach (var record in records)
+            {
+                if (record.Time > 0 && record.User.Login == GetPlayer().User.Login)
+                {
+                    pbTime = record.Time;
+                    break;
+                }
+            }
+        }
+
         var pbCounting = true;
         var pbRankCounter = 0;
         var pbSkillpointRankCounter = 0;
@@ -924,7 +936,11 @@ public class Endscreen : CTmMlScriptIngame, IContext
         var quadPbHighlight = (FramePersonalRecord.GetFirstChild("QuadHighlight") as CMlQuad)!;
         quadPbHighlight.Opacity = 0.2f;
 
-        if (EndscreenRecordsResponseErrorCode != 0)
+        if (pbTime <= 0)
+        {
+            labelPbRecord.SetText("??  -:--.---");
+        }
+        else if (EndscreenRecordsResponseErrorCode != 0)
         {
             labelPbRecord.SetText($"??  {TimeToTextWithMilli(pbTime)}");
         }
@@ -951,7 +967,7 @@ public class Endscreen : CTmMlScriptIngame, IContext
         var car = Netread<string>.For(GetPlayer());
         var isDefaultCar = MapPlayerModelName == car.Get();
 
-        if (EndscreenRecordsResponseErrorCode == 0)
+        if (EndscreenRecordsResponseErrorCode == 0 && pbTime > 0)
         {
             if (pbSkillpointRankCounter == 0)
             {
@@ -970,12 +986,19 @@ public class Endscreen : CTmMlScriptIngame, IContext
             Log($"Skillpoints calculation: ({totalRecCount} - {pbSkillpointRankCounter}) * 100 / {pbSkillpointRankCounter} = {skillpointsReal} (ceiling: {ceilingSkillpoints})");
 
             var wr = pbTime;
-            if (records.Length > 0)
+            if (records.Length > 0 && records[0].Time > 0)
             {
-                wr = records[0].Time;
+                // A faster local PB is the best known time while the leaderboard catches up.
+                wr = MathLib.Min(pbTime, records[0].Time);
             }
             var wrPb = wr * 1f / pbTime;
-            var activityPointsReal = 1000 * MathLib.Exp(totalRecCount * (wrPb - 1));
+            var exponent = MathLib.Max(0, totalRecCount) * (wrPb - 1f);
+            var activityPointsReal = 0f;
+            if (exponent >= -8f)
+            {
+                // Smaller values round to zero points.
+                activityPointsReal = 1000 * MathLib.Exp(exponent);
+            }
             var activityPoints = MathLib.NearestInteger(activityPointsReal);
 
             Log($"Activity points calculation: 1000 * exp({totalRecCount} * ({wr} / {pbTime} - 1)) = {activityPointsReal} (nearest: {activityPoints})");
@@ -1010,7 +1033,7 @@ public class Endscreen : CTmMlScriptIngame, IContext
 
             StartPointChangeAt = Now;
         }
-        else
+        else if (EndscreenRecordsResponseErrorCode != 0)
         {
             ExpectedSkillpoints = -1;
             ExpectedActivityPoints = -1;
