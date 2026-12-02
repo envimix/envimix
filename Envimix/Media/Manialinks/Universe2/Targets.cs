@@ -37,6 +37,11 @@ public class Targets : CTmMlScriptIngame, IContext
     [Netread] public int FinishedAt { get; set; }
     [Netread] public bool Outro { get; set; }
 
+    // how far each super medal sits from the STM towards the author medal
+    public const float SuperGoldRatio = 0.125f;
+    public const float SuperSilverRatio = 0.25f;
+    public const float SuperBronzeRatio = 0.5f;
+
     public required Dictionary<string, SSuperMedals> SuperMedals { get; set; }
     public CHttpRequest? SuperMedalsRequest;
 
@@ -135,7 +140,7 @@ public class Targets : CTmMlScriptIngame, IContext
         return GetPlayer().Score.BestRace.Checkpoints[GetPlayer().Score.BestRace.Checkpoints.Count - 1];
     }
 
-    void AddMedalTarget(string medal, string name, int time, string imageUrl, string style, string substyle)
+    STarget CreateMedalTarget(string name, int time, string imageUrl, string style, string substyle)
     {
         STarget target = new()
         {
@@ -146,10 +151,42 @@ public class Targets : CTmMlScriptIngame, IContext
             Time = time
         };
 
-        // with known checkpoint times the medal is ranked and diffed like a ghost, otherwise it stays at the top
+        return target;
+    }
+
+    // with known checkpoint times a medal is ranked and diffed like a ghost, otherwise it stays at the top
+    void AddMedalTarget(string medal, string name, int time, string imageUrl, string style, string substyle)
+    {
+        var target = CreateMedalTarget(name, time, imageUrl, style, substyle);
+
         if (SuperMedals.ContainsKey(Map.MapInfo.MapUid) && SuperMedals[Map.MapInfo.MapUid].Checkpoints.ContainsKey(medal))
         {
             target.Checkpoints = SuperMedals[Map.MapInfo.MapUid].Checkpoints[medal];
+        }
+
+        CurrentTargets.Add(target);
+    }
+
+    static int GetSuperMedalTime(int stmTime, int authorTime, float ratio)
+    {
+        return stmTime - MathLib.FloorInteger((stmTime - authorTime) * ratio);
+    }
+
+    // super medals aren't stored, their checkpoints are derived from the STM and author checkpoints with the same ratio as their time
+    void AddSuperMedalTarget(string name, float ratio, string imageUrl)
+    {
+        var superMedals = SuperMedals[Map.MapInfo.MapUid];
+        var time = GetSuperMedalTime(superMedals.STM, Map.MapInfo.TMObjective_AuthorTime, ratio);
+        var target = CreateMedalTarget(name, time, imageUrl, "", "");
+
+        if (superMedals.Checkpoints.ContainsKey("STM")
+            && superMedals.Checkpoints.ContainsKey("Author")
+            && superMedals.Checkpoints["STM"].Count == superMedals.Checkpoints["Author"].Count)
+        {
+            for (var i = 0; i < superMedals.Checkpoints["STM"].Count; i++)
+            {
+                target.Checkpoints.Add(GetSuperMedalTime(superMedals.Checkpoints["STM"][i], superMedals.Checkpoints["Author"][i], ratio));
+            }
         }
 
         CurrentTargets.Add(target);
@@ -185,21 +222,21 @@ public class Targets : CTmMlScriptIngame, IContext
 
         var duck = superMedals.Duck;
         var superNadeo = superMedals.STM;
-        var superGold = superNadeo - MathLib.FloorInteger((superNadeo - Map.MapInfo.TMObjective_AuthorTime) * 0.125f);
-        var superSilver = superNadeo - MathLib.FloorInteger((superNadeo - Map.MapInfo.TMObjective_AuthorTime) * 0.25f);
-        var superBronze = superNadeo - MathLib.FloorInteger((superNadeo - Map.MapInfo.TMObjective_AuthorTime) * 0.5f);
+        var superGold = GetSuperMedalTime(superNadeo, Map.MapInfo.TMObjective_AuthorTime, SuperGoldRatio);
+        var superSilver = GetSuperMedalTime(superNadeo, Map.MapInfo.TMObjective_AuthorTime, SuperSilverRatio);
+        var superBronze = GetSuperMedalTime(superNadeo, Map.MapInfo.TMObjective_AuthorTime, SuperBronzeRatio);
 
         if (BestTime > superBronze)
         {
-            AddMedalTarget("SuperBronze", "Super Bronze", superBronze, "file://Media/Images/Medals/superbronze.png", "", "");
+            AddSuperMedalTarget("Super Bronze", SuperBronzeRatio, "file://Media/Images/Medals/superbronze.png");
         }
         else if (BestTime > superSilver)
         {
-            AddMedalTarget("SuperSilver", "Super Silver", superSilver, "file://Media/Images/Medals/supersilver.png", "", "");
+            AddSuperMedalTarget("Super Silver", SuperSilverRatio, "file://Media/Images/Medals/supersilver.png");
         }
         else if (BestTime > superGold)
         {
-            AddMedalTarget("SuperGold", "Super Gold", superGold, "file://Media/Images/Medals/supergold.png", "", "");
+            AddSuperMedalTarget("Super Gold", SuperGoldRatio, "file://Media/Images/Medals/supergold.png");
         }
         else if (BestTime > superNadeo)
         {
