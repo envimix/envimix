@@ -593,6 +593,21 @@ public class Endscreen : CTmMlScriptIngame, IContext
         SetPoints(car);
     }
 
+    private void ResetMedal(CMlQuad medal, bool alreadyEarned)
+    {
+        // Continue can interrupt the animation while the quad is still scaled and rotated.
+        medal.RelativeScale = 1;
+        medal.RelativeRotation = 0;
+        if (alreadyEarned)
+        {
+            medal.Opacity = 1;
+        }
+        else
+        {
+            medal.Opacity = 0;
+        }
+    }
+
     private void SetupMedals(int newBestTime)
     {
         var car = Netread<string>.For(GetPlayer());
@@ -637,41 +652,10 @@ public class Endscreen : CTmMlScriptIngame, IContext
         ReceivedSuperNadeo = false;
         ReceivedDuck = false;
 
-        if (BestTime != -1 && BestTime <= Map.MapInfo.TMObjective_BronzeTime)
-        {
-            QuadMedalBronze.Opacity = 1;
-        }
-        else
-        {
-            QuadMedalBronze.Opacity = 0;
-        }
-
-        if (BestTime != -1 && BestTime <= Map.MapInfo.TMObjective_SilverTime)
-        {
-            QuadMedalSilver.Opacity = 1;
-        }
-        else
-        {
-            QuadMedalSilver.Opacity = 0;
-        }
-
-        if (BestTime != -1 && BestTime <= Map.MapInfo.TMObjective_GoldTime)
-        {
-            QuadMedalGold.Opacity = 1;
-        }
-        else
-        {
-            QuadMedalGold.Opacity = 0;
-        }
-
-        if (BestTime != -1 && BestTime <= Map.MapInfo.TMObjective_AuthorTime)
-        {
-            QuadMedalNadeo.Opacity = 1;
-        }
-        else
-        {
-            QuadMedalNadeo.Opacity = 0;
-        }
+        ResetMedal(QuadMedalBronze, BestTime != -1 && BestTime <= Map.MapInfo.TMObjective_BronzeTime);
+        ResetMedal(QuadMedalSilver, BestTime != -1 && BestTime <= Map.MapInfo.TMObjective_SilverTime);
+        ResetMedal(QuadMedalGold, BestTime != -1 && BestTime <= Map.MapInfo.TMObjective_GoldTime);
+        ResetMedal(QuadMedalNadeo, BestTime != -1 && BestTime <= Map.MapInfo.TMObjective_AuthorTime);
 
         ReceiveBronze = newBestTime <= Map.MapInfo.TMObjective_BronzeTime && (BestTime > Map.MapInfo.TMObjective_BronzeTime || BestTime == -1);
         ReceiveSilver = newBestTime <= Map.MapInfo.TMObjective_SilverTime && (BestTime > Map.MapInfo.TMObjective_SilverTime || BestTime == -1);
@@ -680,11 +664,11 @@ public class Endscreen : CTmMlScriptIngame, IContext
 
         if (!SuperMedals.ContainsKey(Map.MapInfo.MapUid) || SuperMedals[Map.MapInfo.MapUid].STM <= 0)
         {
-            QuadMedalSuperBronze.Opacity = 0;
-            QuadMedalSuperSilver.Opacity = 0;
-            QuadMedalSuperGold.Opacity = 0;
-            QuadMedalSuperNadeo.Opacity = 0;
-            QuadMedalDuck.Opacity = 0;
+            ResetMedal(QuadMedalSuperBronze, false);
+            ResetMedal(QuadMedalSuperSilver, false);
+            ResetMedal(QuadMedalSuperGold, false);
+            ResetMedal(QuadMedalSuperNadeo, false);
+            ResetMedal(QuadMedalDuck, false);
 
             ReceiveSuperBronze = false;
             ReceiveSuperSilver = false;
@@ -703,50 +687,11 @@ public class Endscreen : CTmMlScriptIngame, IContext
         var superSilver = superNadeo - MathLib.FloorInteger((superNadeo - Map.MapInfo.TMObjective_AuthorTime) * 0.25f);
         var superBronze = superNadeo - MathLib.FloorInteger((superNadeo - Map.MapInfo.TMObjective_AuthorTime) * 0.5f);
 
-        if (BestTime != -1 && BestTime <= superBronze)
-        {
-            QuadMedalSuperBronze.Opacity = 1;
-        }
-        else
-        {
-            QuadMedalSuperBronze.Opacity = 0;
-        }
-
-        if (BestTime != -1 && BestTime <= superSilver)
-        {
-            QuadMedalSuperSilver.Opacity = 1;
-        }
-        else
-        {
-            QuadMedalSuperSilver.Opacity = 0;
-        }
-
-        if (BestTime != -1 && BestTime <= superGold)
-        {
-            QuadMedalSuperGold.Opacity = 1;
-        }
-        else
-        {
-            QuadMedalSuperGold.Opacity = 0;
-        }
-
-        if (BestTime != -1 && BestTime <= superNadeo)
-        {
-            QuadMedalSuperNadeo.Opacity = 1;
-        }
-        else
-        {
-            QuadMedalSuperNadeo.Opacity = 0;
-        }
-
-        if (BestTime != -1 && BestTime <= duck)
-        {
-            QuadMedalDuck.Opacity = 1;
-        }
-        else
-        {
-            QuadMedalDuck.Opacity = 0;
-        }
+        ResetMedal(QuadMedalSuperBronze, BestTime != -1 && BestTime <= superBronze);
+        ResetMedal(QuadMedalSuperSilver, BestTime != -1 && BestTime <= superSilver);
+        ResetMedal(QuadMedalSuperGold, BestTime != -1 && BestTime <= superGold);
+        ResetMedal(QuadMedalSuperNadeo, BestTime != -1 && BestTime <= superNadeo);
+        ResetMedal(QuadMedalDuck, BestTime != -1 && BestTime <= duck);
 
         ReceiveSuperBronze = newBestTime <= superBronze && (BestTime > superBronze || BestTime == -1);
         ReceiveSuperSilver = newBestTime <= superSilver && (BestTime > superSilver || BestTime == -1);
