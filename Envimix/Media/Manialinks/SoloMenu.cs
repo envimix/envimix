@@ -2493,7 +2493,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                             quadMedal.ImageUrl = "";
                             quadMedal.Substyle = "";
 
-                            if (SuperMedals.ContainsKey(mapInfo.MapUid))
+                            if (SuperMedals.ContainsKey(mapInfo.MapUid) && SuperMedals[mapInfo.MapUid].STM > 0)
                             {
                                 var superMedals = SuperMedals[mapInfo.MapUid];
                                 if (defaultCarTime <= superMedals.Duck)

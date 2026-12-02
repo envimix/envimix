@@ -176,7 +176,7 @@ public class Targets : CTmMlScriptIngame, IContext
             return;
         }
 
-        if (!SuperMedals.ContainsKey(Map.MapInfo.MapUid))
+        if (!SuperMedals.ContainsKey(Map.MapInfo.MapUid) || SuperMedals[Map.MapInfo.MapUid].STM <= 0)
         {
             return;
         }
@@ -205,7 +205,7 @@ public class Targets : CTmMlScriptIngame, IContext
         {
             AddMedalTarget("STM", "STM", superNadeo, "file://Media/Images/Medals/stm.png", "", "");
         }
-        else if (BestTime > duck)
+        else if (duck > 0 && BestTime > duck)
         {
             AddMedalTarget("Duck", "Duck", duck, "file://Media/Images/Medals/duck.png", "", "");
         }

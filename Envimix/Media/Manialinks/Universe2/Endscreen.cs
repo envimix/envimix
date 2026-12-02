@@ -678,7 +678,7 @@ public class Endscreen : CTmMlScriptIngame, IContext
         ReceiveGold = newBestTime <= Map.MapInfo.TMObjective_GoldTime && (BestTime > Map.MapInfo.TMObjective_GoldTime || BestTime == -1);
         ReceiveNadeo = newBestTime <= Map.MapInfo.TMObjective_AuthorTime && (BestTime > Map.MapInfo.TMObjective_AuthorTime || BestTime == -1);
 
-        if (!SuperMedals.ContainsKey(Map.MapInfo.MapUid))
+        if (!SuperMedals.ContainsKey(Map.MapInfo.MapUid) || SuperMedals[Map.MapInfo.MapUid].STM <= 0)
         {
             QuadMedalSuperBronze.Opacity = 0;
             QuadMedalSuperSilver.Opacity = 0;
