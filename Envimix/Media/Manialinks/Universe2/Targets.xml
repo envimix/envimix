@@ -18,5 +18,8 @@
         <frameinstance pos="0 -20" modelid="FramemodelTarget"/>
         <frameinstance pos="0 -25" modelid="FramemodelTarget"/>
         <frameinstance pos="0 -30" modelid="FramemodelTarget"/>
+        <frameinstance pos="0 -35" modelid="FramemodelTarget"/>
+        <frameinstance pos="0 -40" modelid="FramemodelTarget"/>
+        <frameinstance pos="0 -45" modelid="FramemodelTarget"/>
     </frame>
 </manialink>

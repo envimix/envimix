@@ -244,7 +244,7 @@ public class Targets : CTmMlScriptIngame, IContext
         }
         else if (duck > 0 && BestTime > duck)
         {
-            AddMedalTarget("Duck", "Duck", duck, "file://Media/Images/Medals/duck.png", "", "");
+            AddMedalTarget("Duck", "Duck Medal", duck, "file://Media/Images/Medals/duck.png", "", "");
         }
     }
 
