@@ -80,6 +80,10 @@ public class Targets : CTmMlScriptIngame, IContext
             {
                 case "MenuOpen":
                     MenuOpen = eventParams.Length > 0 && eventParams[0] == "True";
+                    if (MenuOpen)
+                    {
+                        PreviousIsVisible = false;
+                    }
                     break;
             }
         };
@@ -452,12 +456,14 @@ public class Targets : CTmMlScriptIngame, IContext
     void AnimateRow(CMlFrame frame, int delay)
     {
         var quadBackground = (frame.GetFirstChild("QuadBackground") as CMlQuad)!;
+        AnimMgr.Flush(quadBackground);
         quadBackground.Size.X = 0;
         AnimMgr.Add(quadBackground, "<quad size=\"30 5\"/>", Now + delay, 300, CAnimManager.EAnimManagerEasing.QuadOut);
 
         foreach (var id in new[] { "QuadTimeBackground", "QuadColor" })
         {
             var timeQuad = frame.GetFirstChild(id);
+            AnimMgr.Flush(timeQuad);
             timeQuad.Size.X = 0;
             AnimMgr.Add(timeQuad, "<quad size=\"20 5\"/>", Now + delay + 100, 300, CAnimManager.EAnimManagerEasing.QuadOut);
         }
@@ -465,6 +471,7 @@ public class Targets : CTmMlScriptIngame, IContext
         foreach (var id in new[] { "QuadIcon", "QuadCar" })
         {
             var imageQuad = (frame.GetFirstChild(id) as CMlQuad)!;
+            AnimMgr.Flush(imageQuad);
             imageQuad.Opacity = 0;
             AnimMgr.Add(imageQuad, "<quad opacity=\"1\"/>", Now + delay + 200, 200, CAnimManager.EAnimManagerEasing.QuadOut);
         }
@@ -472,6 +479,7 @@ public class Targets : CTmMlScriptIngame, IContext
         foreach (var id in new[] { "LabelName", "LabelTime" })
         {
             var label = (frame.GetFirstChild(id) as CMlLabel)!;
+            AnimMgr.Flush(label);
             label.Opacity = 0;
             AnimMgr.Add(label, "<label opacity=\"1\"/>", Now + delay + 200, 200, CAnimManager.EAnimManagerEasing.QuadOut);
         }
@@ -483,7 +491,10 @@ public class Targets : CTmMlScriptIngame, IContext
         {
             if (FrameTargetIndices[i] != -1)
             {
-                AnimateRow((FrameTargets.Controls[i] as CMlFrame)!, FrameRanks[i] * 75);
+                var frame = (FrameTargets.Controls[i] as CMlFrame)!;
+                AnimMgr.Flush(frame);
+                frame.RelativePosition_V3.Y = FrameRanks[i] * -5f;
+                AnimateRow(frame, FrameRanks[i] * 75);
             }
         }
     }
