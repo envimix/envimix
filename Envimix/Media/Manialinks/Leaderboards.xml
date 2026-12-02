@@ -4,11 +4,6 @@
         <quad id="QuadHighlight" pos="25 0.3" z-index="-1" size="68 5.75" valign="center" halign="center" opacity="0.2" style="Bgs1" substyle="BgMetalBar" />
         <frame clip="1" clipsizen="61 6" clipposn="25 0">
             <label pos="-5.5 0" z-index="0" size="27.5 5" text="01" textsize="3" textfont="RajdhaniMono" id="LabelRank" valign="center2" />
-            <frame pos="3 0.3" id="FrameMedals">
-                <quad pos="1 0" z-index="0" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalSilver"/>
-                <quad pos="0.5 0" z-index="1" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalGold"/>
-                <quad id="QuadTopmostMedal" z-index="2" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo" scriptevents="1"/>
-            </frame>
             <label pos="24 0" z-index="0" size="27.5 5" text="1 000 000" textsize="3" textfont="RajdhaniMono" id="LabelRecord" valign="center2" textcolor="0F0" halign="right" style="TextCardRaceRank" />
             <label pos="26 0" size="100 5" text="$o$i$nBIGBANG111222222222" textsize="2.5" textfont="Oswald" valign="center2" halign="left" id="LabelNickname" />
         </frame>
@@ -73,6 +68,78 @@
                 <frameinstance modelid="FramemodelRecord" pos="0 -60" />
             </frame>
             <frameinstance modelid="FramemodelRecord" id="FramePersonalCompletion" pos="0 -70" />
+            <!-- Medal stacks of the rows above, one frame per layer: kept out of the 20 rows so the layers get a depth gap the engine can resolve. See MANIALINK-ZINDEX.md. Child i belongs to row i, the last child to FramePersonalCompletion. -->
+            <frame id="FrameCompletionMedals" z-index="1">
+                <frame id="FrameCompletionMedalsFront" z-index="3">
+                    <quad pos="3 35.3" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo" id="QuadTopmostMedal" scriptevents="1" hidden="1"/>
+                    <quad pos="3 30.3" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo" id="QuadTopmostMedal" scriptevents="1" hidden="1"/>
+                    <quad pos="3 25.3" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo" id="QuadTopmostMedal" scriptevents="1" hidden="1"/>
+                    <quad pos="3 20.3" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo" id="QuadTopmostMedal" scriptevents="1" hidden="1"/>
+                    <quad pos="3 15.3" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo" id="QuadTopmostMedal" scriptevents="1" hidden="1"/>
+                    <quad pos="3 10.3" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo" id="QuadTopmostMedal" scriptevents="1" hidden="1"/>
+                    <quad pos="3 5.3" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo" id="QuadTopmostMedal" scriptevents="1" hidden="1"/>
+                    <quad pos="3 0.3" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo" id="QuadTopmostMedal" scriptevents="1" hidden="1"/>
+                    <quad pos="3 -4.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo" id="QuadTopmostMedal" scriptevents="1" hidden="1"/>
+                    <quad pos="3 -9.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo" id="QuadTopmostMedal" scriptevents="1" hidden="1"/>
+                    <quad pos="3 -14.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo" id="QuadTopmostMedal" scriptevents="1" hidden="1"/>
+                    <quad pos="3 -19.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo" id="QuadTopmostMedal" scriptevents="1" hidden="1"/>
+                    <quad pos="3 -24.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo" id="QuadTopmostMedal" scriptevents="1" hidden="1"/>
+                    <quad pos="3 -29.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo" id="QuadTopmostMedal" scriptevents="1" hidden="1"/>
+                    <quad pos="3 -34.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo" id="QuadTopmostMedal" scriptevents="1" hidden="1"/>
+                    <quad pos="3 -39.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo" id="QuadTopmostMedal" scriptevents="1" hidden="1"/>
+                    <quad pos="3 -44.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo" id="QuadTopmostMedal" scriptevents="1" hidden="1"/>
+                    <quad pos="3 -49.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo" id="QuadTopmostMedal" scriptevents="1" hidden="1"/>
+                    <quad pos="3 -54.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo" id="QuadTopmostMedal" scriptevents="1" hidden="1"/>
+                    <quad pos="3 -59.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo" id="QuadTopmostMedal" scriptevents="1" hidden="1"/>
+                    <quad pos="3 -69.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo" id="QuadTopmostMedal" scriptevents="1" hidden="1"/>
+                </frame>
+                <frame id="FrameCompletionMedalsMiddle" z-index="2">
+                    <quad pos="3.5 35.3" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalGold" hidden="1"/>
+                    <quad pos="3.5 30.3" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalGold" hidden="1"/>
+                    <quad pos="3.5 25.3" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalGold" hidden="1"/>
+                    <quad pos="3.5 20.3" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalGold" hidden="1"/>
+                    <quad pos="3.5 15.3" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalGold" hidden="1"/>
+                    <quad pos="3.5 10.3" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalGold" hidden="1"/>
+                    <quad pos="3.5 5.3" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalGold" hidden="1"/>
+                    <quad pos="3.5 0.3" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalGold" hidden="1"/>
+                    <quad pos="3.5 -4.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalGold" hidden="1"/>
+                    <quad pos="3.5 -9.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalGold" hidden="1"/>
+                    <quad pos="3.5 -14.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalGold" hidden="1"/>
+                    <quad pos="3.5 -19.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalGold" hidden="1"/>
+                    <quad pos="3.5 -24.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalGold" hidden="1"/>
+                    <quad pos="3.5 -29.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalGold" hidden="1"/>
+                    <quad pos="3.5 -34.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalGold" hidden="1"/>
+                    <quad pos="3.5 -39.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalGold" hidden="1"/>
+                    <quad pos="3.5 -44.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalGold" hidden="1"/>
+                    <quad pos="3.5 -49.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalGold" hidden="1"/>
+                    <quad pos="3.5 -54.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalGold" hidden="1"/>
+                    <quad pos="3.5 -59.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalGold" hidden="1"/>
+                    <quad pos="3.5 -69.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalGold" hidden="1"/>
+                </frame>
+                <frame id="FrameCompletionMedalsBack" z-index="1">
+                    <quad pos="4 35.3" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalSilver" hidden="1"/>
+                    <quad pos="4 30.3" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalSilver" hidden="1"/>
+                    <quad pos="4 25.3" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalSilver" hidden="1"/>
+                    <quad pos="4 20.3" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalSilver" hidden="1"/>
+                    <quad pos="4 15.3" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalSilver" hidden="1"/>
+                    <quad pos="4 10.3" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalSilver" hidden="1"/>
+                    <quad pos="4 5.3" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalSilver" hidden="1"/>
+                    <quad pos="4 0.3" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalSilver" hidden="1"/>
+                    <quad pos="4 -4.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalSilver" hidden="1"/>
+                    <quad pos="4 -9.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalSilver" hidden="1"/>
+                    <quad pos="4 -14.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalSilver" hidden="1"/>
+                    <quad pos="4 -19.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalSilver" hidden="1"/>
+                    <quad pos="4 -24.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalSilver" hidden="1"/>
+                    <quad pos="4 -29.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalSilver" hidden="1"/>
+                    <quad pos="4 -34.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalSilver" hidden="1"/>
+                    <quad pos="4 -39.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalSilver" hidden="1"/>
+                    <quad pos="4 -44.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalSilver" hidden="1"/>
+                    <quad pos="4 -49.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalSilver" hidden="1"/>
+                    <quad pos="4 -54.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalSilver" hidden="1"/>
+                    <quad pos="4 -59.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalSilver" hidden="1"/>
+                    <quad pos="4 -69.7" size="4.5 4.5" halign="center" valign="center" style="MedalsBig" substyle="MedalSilver" hidden="1"/>
+                </frame>
+            </frame>
         </frame>
     </frame>
     <frame id="FrameMostSkillpoints" pos="-35 65">

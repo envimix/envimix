@@ -59,6 +59,12 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
     [ManialinkControl] public required CMlFrame FramePersonalSkillpoints;
     [ManialinkControl] public required CMlFrame FramePersonalActivityPoints;
 
+    // Medal stack layers of the completion rows; child i belongs to row i, the last child to FramePersonalCompletion
+    [ManialinkControl] public required CMlFrame FrameCompletionMedals;
+    [ManialinkControl] public required CMlFrame FrameCompletionMedalsFront;
+    [ManialinkControl] public required CMlFrame FrameCompletionMedalsMiddle;
+    [ManialinkControl] public required CMlFrame FrameCompletionMedalsBack;
+
     [ManialinkControl] public required CMlQuad QuadEnvimixLeaderboards;
     [ManialinkControl] public required CMlQuad QuadDefaultCarLeaderboards;
     [ManialinkControl] public required CMlQuad QuadGlobalLeaderboards;
@@ -466,7 +472,7 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
             {
                 AnimMgr.Add(control, "<quad scale=\"1.15\"/>", 300, CAnimManager.EAnimManagerEasing.QuadOut);
 
-                var medalsJson = control.Parent.DataAttributeGet("Medals");
+                var medalsJson = control.DataAttributeGet("Medals");
                 if (medalsJson != "")
                 {
                     SPlayerMedals medals = new();
@@ -536,6 +542,8 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
 
     private void UpdateCompletionLeaderboard(Dictionary<string, STitleUserInfo> leaderboardsUserInfos, IList<SPlayerCompletion> completionLeaderboard)
     {
+        FrameCompletionMedals.Hide();
+
         IList<string> zones = TextLib.Split("|", LocalUser.ZonePath);
 
         var completionZone = "World";
@@ -593,7 +601,6 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
                 rankOffset = 0;
             }
 
-            frame.GetFirstChild("FrameMedals").Hide();
             (frame.GetFirstChild("LabelRank") as CMlLabel)!.SetText(TextLib.FormatInteger(rank - rankOffset, 2));
 
             var labelRecord = (frame.GetFirstChild("LabelRecord") as CMlLabel)!;
@@ -672,20 +679,16 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
         var labelPersonalNickname = (FramePersonalCompletion.GetFirstChild("LabelNickname") as CMlLabel)!;
         labelPersonalNickname.SetText(LocalUser.Name);
         labelPersonalNickname.RelativePosition_V3.X = completionOffsetX + 5;
-
-        FramePersonalCompletion.GetFirstChild("FrameMedals").Hide();
     }
 
-    private void UpdateMedalIcons(CMlFrame frameMedals, SPlayerMedals medals)
+    // medalQuads go from the front of the stack to the back
+    private void UpdateMedalIcons(IList<CMlQuad> medalQuads, SPlayerMedals medals)
     {
         IList<int> medalArray = new[] { medals.D, medals.ST, medals.SG, medals.SS, medals.SB, medals.A, medals.G, medals.S, medals.B };
         var currentMedalIndex = 0;
 
-        for (var i = 0; i < frameMedals.Controls.Count; i++)
+        foreach (var medalQuad in medalQuads)
         {
-            var medalControl = frameMedals.Controls[frameMedals.Controls.Count - i - 1];
-            var medalQuad = (medalControl as CMlQuad)!;
-
             while (medalArray[currentMedalIndex] == 0 && currentMedalIndex < medalArray.Count - 1)
             {
                 currentMedalIndex += 1;
@@ -730,8 +733,44 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
         }
     }
 
+    // The medal stack of completion row rowIndex, from front to back. The row after the last FrameCompletionPlayers row is FramePersonalCompletion.
+    private IList<CMlQuad> GetCompletionMedalQuads(int rowIndex)
+    {
+        var front = (FrameCompletionMedalsFront.Controls[rowIndex] as CMlQuad)!;
+        var middle = (FrameCompletionMedalsMiddle.Controls[rowIndex] as CMlQuad)!;
+        var back = (FrameCompletionMedalsBack.Controls[rowIndex] as CMlQuad)!;
+        return new[] { front, middle, back };
+    }
+
+    private void HideCompletionMedals(int rowIndex)
+    {
+        var medalQuads = GetCompletionMedalQuads(rowIndex);
+        medalQuads[0].DataAttributeSet("Medals", "");
+
+        foreach (var medalQuad in medalQuads)
+        {
+            medalQuad.Hide();
+        }
+    }
+
+    private void ShowCompletionMedals(int rowIndex, float posX, SPlayerMedals medals, string medalsJson)
+    {
+        var medalQuads = GetCompletionMedalQuads(rowIndex);
+        medalQuads[0].DataAttributeSet("Medals", medalsJson);
+
+        for (var i = 0; i < medalQuads.Count; i++)
+        {
+            // each medal further back peeks out 0.5 to the right
+            medalQuads[i].RelativePosition_V3.X = posX + MathLib.ToReal(i) * 0.5f;
+        }
+
+        UpdateMedalIcons(medalQuads, medals);
+    }
+
     private void UpdateCompletionLeaderboard(Dictionary<string, STitleUserInfo> leaderboardsUserInfos, IList<SPlayerMedals> completionLeaderboard)
     {
+        FrameCompletionMedals.Show();
+
         IList<string> zones = TextLib.Split("|", LocalUser.ZonePath);
 
         var completionZone = "World";
@@ -745,8 +784,12 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
         var rank = 1;
         var prevCompletionScore = -1;
         var rankOffset = 0;
+        var rowIndex = -1;
         foreach (var control in FrameCompletionPlayers.Controls)
         {
+            rowIndex += 1;
+            HideCompletionMedals(rowIndex);
+
             if (control is not CMlFrame frame)
             {
                 continue;
@@ -818,11 +861,7 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
             labelNickname.SetText(nickname);
             labelNickname.RelativePosition_V3.X = completionOffsetX + 11;
 
-            var frameMedals = (frame.GetFirstChild("FrameMedals") as CMlFrame)!;
-            frameMedals.DataAttributeSet("Medals", playerCompletion.ToJson());
-            frameMedals.RelativePosition_V3.X = completionOffsetX + 6;
-            frameMedals.Show();
-            UpdateMedalIcons(frameMedals, playerCompletion);
+            ShowCompletionMedals(rowIndex, completionOffsetX + 6, playerCompletion, playerCompletion.ToJson());
 
             frame.GetFirstChild("QuadHighlight")!.Visible = LocalUser.Login == playerCompletion.L;
 
@@ -880,18 +919,14 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
         labelPersonalNickname.SetText(LocalUser.Name);
         labelPersonalNickname.RelativePosition_V3.X = completionOffsetX + 11;
 
-        var framePersonalMedals = (FramePersonalCompletion.GetFirstChild("FrameMedals") as CMlFrame)!;
+        var personalRowIndex = FrameCompletionPlayers.Controls.Count;
         if (completionScore == -1)
         {
-            framePersonalMedals.DataAttributeSet("Medals", "");
-            framePersonalMedals.Hide();
+            HideCompletionMedals(personalRowIndex);
         }
         else
         {
-            framePersonalMedals.DataAttributeSet("Medals", completionJson);
-            framePersonalMedals.RelativePosition_V3.X = completionOffsetX + 6;
-            framePersonalMedals.Show();
-            UpdateMedalIcons(framePersonalMedals, personalMedals);
+            ShowCompletionMedals(personalRowIndex, completionOffsetX + 6, personalMedals, completionJson);
         }
     }
 
@@ -1098,7 +1133,6 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
                 rankOffset = 0;
             }
 
-            frame.GetFirstChild("FrameMedals").Hide();
             (frame.GetFirstChild("LabelRank") as CMlLabel)!.SetText(TextLib.FormatInteger(rank - rankOffset, 2));
 
             var labelRecord = (frame.GetFirstChild("LabelRecord") as CMlLabel)!;
@@ -1177,8 +1211,6 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
         var labelPersonalNickname = (FramePersonalSkillpoints.GetFirstChild("LabelNickname") as CMlLabel)!;
         labelPersonalNickname.SetText(LocalUser.Name);
         labelPersonalNickname.RelativePosition_V3.X = skillpointsOffsetX + 5;
-
-        FramePersonalSkillpoints.GetFirstChild("FrameMedals").Hide();
     }
 
     private void UpdateSkillpointsLeaderboard()
@@ -1314,7 +1346,6 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
                 rankOffset = 0;
             }
 
-            frame.GetFirstChild("FrameMedals").Hide();
             (frame.GetFirstChild("LabelRank") as CMlLabel)!.SetText(TextLib.FormatInteger(rank - rankOffset, 2));
 
             var labelRecord = (frame.GetFirstChild("LabelRecord") as CMlLabel)!;
@@ -1393,8 +1424,6 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
         var labelPersonalNickname = (FramePersonalActivityPoints.GetFirstChild("LabelNickname") as CMlLabel)!;
         labelPersonalNickname.SetText(LocalUser.Name);
         labelPersonalNickname.RelativePosition_V3.X = activityPointsOffsetX + 5;
-
-        FramePersonalActivityPoints.GetFirstChild("FrameMedals").Hide();
     }
 
     private void UpdateActivityPointsLeaderboard()
