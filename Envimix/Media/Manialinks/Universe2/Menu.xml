@@ -58,27 +58,6 @@
                     <label pos="29 -3" z-index="0" size="32.5 5" text="-:--.---" textsize="4.3" textfont="RajdhaniMono" halign="right" id="LabelPbTime" scriptevents="1" style="TextCardRaceRank"/>
                     <quad pos="34 -5.5" z-index="2" size="7 7" style="MedalsBig" substyle="MedalNadeo" halign="center" valign="center" id="QuadMedal" scriptevents="1"/>
                     <quad pos="34 -5.5" z-index="1" size="10 11" style="Bgs1" substyle="BgButtonGlow" halign="center" valign="center" hidden="1" />
-                    <frame pos="40 0" clip="1" clipposn="29.8 0" clipsizen="60 180">
-                        <frame id="FrameOuterMedals">
-                            <quad pos="0 0" z-index="0" size="26.5 50" style="Bgs1" substyle="BgCardList" id="QuadMedalList" />
-                            <frame pos="13.25 10" id="FrameTheoreticalMedal">
-                                <quad z-index="0" size="26.5 10" style="Bgs1" substyle="BgCardList" id="QuadMedalList"  halign="center"/>
-                                <label pos="0 -2.2" z-index="1" size="23 5" text="Theoretical medal" halign="center" textfont="Oswald" textsize="1.5" textprefix="$t$o$n" />
-                                <label pos="0 -5.9" z-index="1" size="23 5" text="(what medal this car could get)" halign="center" textfont="Oswald" textsize="0.4" />
-                            </frame>
-                            <frame id="FrameMedals" pos="4 -5" z-index="3">
-                                <frameinstance modelid="FramemodelMedal" pos="0 0" />
-                                <frameinstance modelid="FramemodelMedal" pos="0 -5" />
-                                <frameinstance modelid="FramemodelMedal" pos="0 -10" />
-                                <frameinstance modelid="FramemodelMedal" pos="0 -15" />
-                                <frameinstance modelid="FramemodelMedal" pos="0 -20" />
-                                <frameinstance modelid="FramemodelMedal" pos="0 -25" />
-                                <frameinstance modelid="FramemodelMedal" pos="0 -30" />
-                                <frameinstance modelid="FramemodelMedal" pos="0 -35" />
-                                <frameinstance modelid="FramemodelMedal" pos="0 -40" />
-                            </frame>
-                        </frame>
-                    </frame>
 				</frame>
 				<frame pos="0 30">
 					<quad size="79 10" style="Bgs1" substyle="BgCardList" halign="center" modulatecolor="258" opacity=".5"/>
@@ -187,6 +166,27 @@
 							<quad id="QuadGravityValue" pos="-42.5 3" size="8 6" style="Bgs1" substyle="BgWindow4" opacity=".85" valign="center" halign="center" scriptevents="1"/>
 							<label id="LabelGravityValue" pos="-42.5 2.8" z-index="1" size="10 10" text="1.0" halign="center" textsize="1" textfont="RajdhaniMono" valign="center2" textcolor="222" opacity=".75"/>
 						</frame>
+					</frame>
+				</frame>
+			</frame>
+			<frame pos="-70 42" z-index="0" clip="1" clipposn="30.8 0" clipsizen="60 180">
+				<frame id="FrameOuterMedals">
+					<quad pos="0 0" z-index="0" size="26.5 50" style="Bgs1" substyle="BgCardList" id="QuadMedalList" />
+					<frame pos="13.25 10" id="FrameTheoreticalMedal">
+						<quad z-index="0" size="26.5 10" style="Bgs1" substyle="BgCardList" id="QuadMedalList"  halign="center"/>
+						<label pos="0 -2.2" z-index="1" size="23 5" text="Theoretical medal" halign="center" textfont="Oswald" textsize="1.5" textprefix="$t$o$n" />
+						<label pos="0 -5.9" z-index="1" size="23 5" text="(what medal this car could get)" halign="center" textfont="Oswald" textsize="0.4" />
+					</frame>
+					<frame id="FrameMedals" pos="4 -5" z-index="3">
+						<frameinstance modelid="FramemodelMedal" pos="0 0" />
+						<frameinstance modelid="FramemodelMedal" pos="0 -5" />
+						<frameinstance modelid="FramemodelMedal" pos="0 -10" />
+						<frameinstance modelid="FramemodelMedal" pos="0 -15" />
+						<frameinstance modelid="FramemodelMedal" pos="0 -20" />
+						<frameinstance modelid="FramemodelMedal" pos="0 -25" />
+						<frameinstance modelid="FramemodelMedal" pos="0 -30" />
+						<frameinstance modelid="FramemodelMedal" pos="0 -35" />
+						<frameinstance modelid="FramemodelMedal" pos="0 -40" />
 					</frame>
 				</frame>
 			</frame>
