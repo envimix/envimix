@@ -56,6 +56,15 @@ public class ViewGhost : CTmMode, IContext
         checkpoint.Set(resetCp);
     }
 
+    // Distribution branches register their own vehicle items here
+    private void AddDistributionItems()
+    {
+        ItemList_Add("Vehicles/CanyonCarTurbo.Item.Gbx");
+        ItemList_Add("Vehicles/LagoonCarTurbo.Item.Gbx");
+        ItemList_Add("Vehicles/StadiumCarTurbo.Item.Gbx");
+        ItemList_Add("Vehicles/ValleyCarTurbo.Item.Gbx");
+    }
+
     public void Main()
     {
         ItemList_Begin();
@@ -74,19 +83,17 @@ public class ViewGhost : CTmMode, IContext
 
         ItemList_Add("Vehicles/BayCar.Item.Gbx");
         ItemList_Add("Vehicles/CanyonCar.Item.Gbx");
-        ItemList_Add("Vehicles/CanyonCarTurbo.Item.Gbx");
         ItemList_Add("Vehicles/CoastCar.Item.Gbx");
         ItemList_Add("Vehicles/DesertCar.Item.Gbx");
         ItemList_Add("Vehicles/IslandCar.Item.Gbx");
         ItemList_Add("Vehicles/LagoonCar.Item.Gbx");
-        ItemList_Add("Vehicles/LagoonCarTurbo.Item.Gbx");
         ItemList_Add("Vehicles/RallyCar.Item.Gbx");
         ItemList_Add("Vehicles/SnowCar.Item.Gbx");
         ItemList_Add("Vehicles/StadiumCar.Item.Gbx");
-        ItemList_Add("Vehicles/StadiumCarTurbo.Item.Gbx");
         ItemList_Add("Vehicles/TrafficCar.Item.Gbx");
         ItemList_Add("Vehicles/ValleyCar.Item.Gbx");
-        ItemList_Add("Vehicles/ValleyCarTurbo.Item.Gbx");
+
+        AddDistributionItems();
 
         ItemList_End();
 
