@@ -1065,7 +1065,7 @@ public class ScoreboardTeamAttack : CTmMlScriptIngame, IContext
         }
         else
         {
-            LabelLadderZone.Value = $"{TextLib.GetTranslatedText(LocalUser.LadderZoneName)}: $ff0{rank}$aaa / {total}";
+            LabelLadderZone.Value = $"{LocalUser.LadderZoneName}: $ff0{rank}$aaa / {total}";
         }
         QuadEchelonPercent.Size.X = nextEchelonPercent / 100f * 50;
     }
@@ -1098,7 +1098,7 @@ public class ScoreboardTeamAttack : CTmMlScriptIngame, IContext
         }
         else
         {
-            LabelLadderZone.Value = $"{TextLib.GetTranslatedText(LocalUser.LadderZoneName)}: $ff0{LocalUser.LadderRank}$aaa / {LocalUser.LadderTotal}";
+            LabelLadderZone.Value = $"{LocalUser.LadderZoneName}: $ff0{LocalUser.LadderRank}$aaa / {LocalUser.LadderTotal}";
         }
 
         QuadEchelonPercent.Size.X = LocalUser.NextEchelonPercent / 100f * 50;
@@ -1169,7 +1169,7 @@ public class ScoreboardTeamAttack : CTmMlScriptIngame, IContext
         }
         else
         {
-            LabelLadderZone.Value = $"{TextLib.GetTranslatedText(LocalUser.LadderZoneName)}: $ff0{animatedRank}$aaa / {animatedTotal}";
+            LabelLadderZone.Value = $"{LocalUser.LadderZoneName}: $ff0{animatedRank}$aaa / {animatedTotal}";
         }
 
         QuadEchelonPercent.Size.X = animatedNextEchelonPercent / 100f * 50;

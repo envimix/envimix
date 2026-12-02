@@ -11,7 +11,7 @@
                 <quad z-index="1" size="4 5" halign="center" valign="center" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".5" id="QuadDraggable" />
             </frame>
         </frame>
-        <label id="LabelRating" pos="29.5 -4.75" z-index="0" size="40 5" textprefix="$o" text="Rating" textfont="Oswald" halign="right" textsize="1.5" valign="bottom" translate="1" />
+        <label id="LabelRating" pos="29.5 -4.75" z-index="0" size="40 5" textprefix="$o" text="Rating" textfont="Oswald" halign="right" textsize="1.5" valign="bottom" />
         <gauge pos="-32 -3" z-index="0" size="45 8" valign="center" drawbg="0" ratio="0" id="GaugeRating" />
     </framemodel>
     <quad id="QuadBlur" z-index="4" size="320 180" halign="center" valign="center" style="Bgs1" substyle="BgDialogBlur" scriptevents="1"/>

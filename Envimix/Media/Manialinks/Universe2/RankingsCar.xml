@@ -27,7 +27,7 @@
 						<quad hidden="1" z-index="2" size="10 6" valign="center" style="Bgs1InRace" substyle="BgCardInventoryItem" scriptevents="1" colorize="369" opacity=".75"/>
 					</frame>
 					<frame z-index="1" pos="5 0">
-						<label pos="0 0.3" z-index="0" size="7.5 5" text="" halign="center" valign="center" textfont="RajdhaniMono" textsize="1.5" translate="1" id="LabelRank"/>
+						<label pos="0 0.3" z-index="0" size="7.5 5" text="" halign="center" valign="center" textfont="RajdhaniMono" textsize="1.5" id="LabelRank"/>
 					</frame>
 				</frame>
 			</frame>
@@ -39,7 +39,7 @@
 				<quad z-index="0" size="52.5 6" halign="center" valign="center" style="Bgs1" substyle="BgCardList"/>
 			</frame>
 			<frame z-index="1" id="FrameLabelPlayer" clip="1" clipsizen="52.5 6">
-				<label pos="0 0.2" z-index="0" size="47 5" text="$aaa[unknown]" valign="center" textfont="RajdhaniMono" textsize="1.5" translate="1" halign="center" id="LabelPlayer"/>
+				<label pos="0 0.2" z-index="0" size="47 5" text="$aaa[unknown]" valign="center" textfont="RajdhaniMono" textsize="1.5" halign="center" id="LabelPlayer"/>
 			</frame>
 		</frame>
 		<frame pos="0 -9" id="FrameCars">

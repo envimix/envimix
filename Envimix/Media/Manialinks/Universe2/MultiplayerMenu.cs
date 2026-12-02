@@ -596,7 +596,7 @@ public class MultiplayerMenu : CTmMlScriptIngame, IContext
 
             if (i + offset == 0)
             {
-                labelName.Value = TextLib.GetTranslatedText("Default");
+                labelName.Value = "Default";
                 quadIcon.ChangeImageUrl("");
 
                 if (UserSkins.ContainsKey(carName))
@@ -959,8 +959,8 @@ public class MultiplayerMenu : CTmMlScriptIngame, IContext
     private void ShowCloseServerMessageBox()
     {
         FrameMessageBoxConfirm.Show();
-        LabelMessageBoxName.Value = TextLib.GetTranslatedText("Close server?");
-        LabelMessageBoxDescription.Value = TextLib.GetTranslatedText("Are you sure you want to close the server?");
+        LabelMessageBoxName.Value = "Close server?";
+        LabelMessageBoxDescription.Value = "Are you sure you want to close the server?";
         Audio.PlaySoundEvent(CAudioManager.ELibSound.Valid, 0, 1);
         AnimMgr.Add(FrameMessageBox, "<frame pos=\"0 0\" hidden=\"0\"/>", 800, CAnimManager.EAnimManagerEasing.QuadOut);
         IsMessageBoxOpen = true;
@@ -1431,12 +1431,12 @@ public class MultiplayerMenu : CTmMlScriptIngame, IContext
         if (IsSpectatorClient)
         {
             FrameButtonSpectator.DataAttributeSet("startanimate", Now.ToString());
-            (FrameButtonSpectator.GetFirstChild("LABEL") as CMlLabel)!.Value = "  $t" + TextLib.GetTranslatedText("Spectator");
+            (FrameButtonSpectator.GetFirstChild("LABEL") as CMlLabel)!.Value = "  $tSpectator";
         }
         else
         {
             FrameButtonSpectator.DataAttributeSet("startanimate", "-1");
-            (FrameButtonSpectator.GetFirstChild("LABEL") as CMlLabel)!.Value = "  $t" + TextLib.GetTranslatedText("Spectator");
+            (FrameButtonSpectator.GetFirstChild("LABEL") as CMlLabel)!.Value = "  $tSpectator";
         }
     }
 
@@ -1444,7 +1444,7 @@ public class MultiplayerMenu : CTmMlScriptIngame, IContext
     {
         Page.GetClassChildren("LOADING", Page.MainFrame, Recursive: true);
 
-        (FrameButtonSpectator.GetFirstChild("LABEL") as CMlLabel)!.Value = "  $t" + TextLib.GetTranslatedText("Spectator");
+        (FrameButtonSpectator.GetFirstChild("LABEL") as CMlLabel)!.Value = "  $tSpectator";
 
         EnableMenuNavigationInputs = true;
 

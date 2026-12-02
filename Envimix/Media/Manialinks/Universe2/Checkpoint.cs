@@ -143,7 +143,7 @@ public class Checkpoint : CTmMlScriptIngame, IContext
             return;
         }
 
-        var rank = TextLib.GetTranslatedText("1st");
+        var rank = "1st";
 
         if (IndependantLaps)
         {

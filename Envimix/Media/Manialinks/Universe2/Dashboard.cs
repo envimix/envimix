@@ -322,11 +322,11 @@ public class Dashboard : CTmMlScriptIngame, IContext
         var isSpectating = InputPlayer != GUIPlayer;
         if (isSpectating)
         {
-            LabelDistance.Value = $"{TextLib.GetTranslatedText("Distance")}: $o?";
+            LabelDistance.Value = $"Distance: $o?";
         }
         else
         {
-            LabelDistance.Value = $"{TextLib.GetTranslatedText("Distance")}: $o{TextLib.FormatReal(GetOwner().Distance - DistanceOffset, 2, false, false)}$tm";
+            LabelDistance.Value = $"Distance: $o{TextLib.FormatReal(GetOwner().Distance - DistanceOffset, 2, false, false)}$tm";
         }
 
         int checkpointCount;

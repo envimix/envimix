@@ -723,7 +723,7 @@ public class ScoreboardTimeAttack : CTmMlScriptIngame, IContext
         }
         else
         {
-            LabelLadderZone.Value = $"{TextLib.GetTranslatedText(LocalUser.LadderZoneName)}: $ff0{rank}$aaa / {total}";
+            LabelLadderZone.Value = $"{LocalUser.LadderZoneName}: $ff0{rank}$aaa / {total}";
         }
         QuadEchelonPercent.Size.X = nextEchelonPercent / 100f * 50;
     }

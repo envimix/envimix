@@ -711,7 +711,7 @@ public class Menu : CTmMlScriptIngame, IContext
 
             if (i + offset == 0)
             {
-                labelName.Value = TextLib.GetTranslatedText("Default");
+                labelName.Value = "Default";
                 quadIcon.ChangeImageUrl("");
 
                 if (UserSkins.ContainsKey(carName))
@@ -1182,14 +1182,14 @@ public class Menu : CTmMlScriptIngame, IContext
 		{
 			RequestSpectatorClient(false);
 			parent.DataAttributeSet("startanimate", "-1");
-			(parent.GetFirstChild("LABEL") as CMlLabel)!.Value = "  $t" + TextLib.GetTranslatedText("Spectator");
+			(parent.GetFirstChild("LABEL") as CMlLabel)!.Value = "  $tSpectator";
 			parent.DataAttributeSet("checked", "False");
 		}
 		else
 		{
 			RequestSpectatorClient(true);
 			parent.DataAttributeSet("startanimate", Now.ToString());
-			(parent.GetFirstChild("LABEL") as CMlLabel)!.Value = "  $t" + TextLib.GetTranslatedText("Spectator");
+			(parent.GetFirstChild("LABEL") as CMlLabel)!.Value = "  $tSpectator";
 			parent.DataAttributeSet("checked", "True");
 		}
 
@@ -2190,7 +2190,7 @@ public class Menu : CTmMlScriptIngame, IContext
     {
         Page.GetClassChildren("LOADING", Page.MainFrame, Recursive: true);
 
-        (FrameButtonSpectator.GetFirstChild("LABEL") as CMlLabel)!.Value = "  $t" + TextLib.GetTranslatedText("Spectator");
+        (FrameButtonSpectator.GetFirstChild("LABEL") as CMlLabel)!.Value = "  $tSpectator";
 
         EnableMenuNavigationInputs = true;
 
@@ -2233,12 +2233,12 @@ public class Menu : CTmMlScriptIngame, IContext
         if (IsSpectatorClient)
         {
             FrameButtonSpectator.DataAttributeSet("startanimate", Now.ToString());
-            (FrameButtonSpectator.GetFirstChild("LABEL") as CMlLabel)!.Value = "  $t" + TextLib.GetTranslatedText("Spectator");
+            (FrameButtonSpectator.GetFirstChild("LABEL") as CMlLabel)!.Value = "  $tSpectator";
         }
         else
         {
             FrameButtonSpectator.DataAttributeSet("startanimate", "-1");
-            (FrameButtonSpectator.GetFirstChild("LABEL") as CMlLabel)!.Value = "  $t" + TextLib.GetTranslatedText("Spectator");
+            (FrameButtonSpectator.GetFirstChild("LABEL") as CMlLabel)!.Value = "  $tSpectator";
         }
 
         if (LoadedTitle.TitleId != "Envimix_Turbo@bigbang1112")

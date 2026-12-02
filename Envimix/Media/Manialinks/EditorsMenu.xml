@@ -49,7 +49,7 @@
                 <frame pos="-150 -117.5">
                     <quad id="QuadActionBase" size="55 15" style="Bgs1" substyle="BgTitle" halign="center" opacity=".5" colorize="111" />
                     <quad id="QuadAction" hidden="1" size="55 14.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" />
-                    <label id="LabelAction" pos="0 -7.75" z-index="1" size="55 10" text="Edit replays" valign="center2" textfont="RajdhaniMono" translate="1" halign="center" textsize="4" textprefix="$t" />
+                    <label id="LabelAction" pos="0 -7.75" z-index="1" size="55 10" text="Edit replays" valign="center2" textfont="RajdhaniMono" halign="center" textsize="4" textprefix="$t" />
                 </frame>
                 <frame id="FrameNewMap" pos="-62.5 0" hidden="1">
                     <label pos="0 -7.5" z-index="0" size="80 5" text="Choose an environment" halign="center" valign="center" textfont="RajdhaniMono"/>
