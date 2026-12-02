@@ -53,6 +53,7 @@ public class Targets : CTmMlScriptIngame, IContext
     public int CheckpointIndex = -1;
     public int CheckpointTime = -1;
     public bool MenuOpen;
+    public bool PreviousIsVisible;
 
     public Targets()
     {
@@ -402,6 +403,46 @@ public class Targets : CTmMlScriptIngame, IContext
         }
     }
 
+    // backgrounds grow from zero width, then the contents fade in, like the other HUD elements
+    void AnimateRow(CMlFrame frame, int delay)
+    {
+        var quadBackground = (frame.GetFirstChild("QuadBackground") as CMlQuad)!;
+        quadBackground.Size.X = 0;
+        AnimMgr.Add(quadBackground, "<quad size=\"30 5\"/>", Now + delay, 300, CAnimManager.EAnimManagerEasing.QuadOut);
+
+        foreach (var id in new[] { "QuadTimeBackground", "QuadColor" })
+        {
+            var timeQuad = frame.GetFirstChild(id);
+            timeQuad.Size.X = 0;
+            AnimMgr.Add(timeQuad, "<quad size=\"20 5\"/>", Now + delay + 100, 300, CAnimManager.EAnimManagerEasing.QuadOut);
+        }
+
+        foreach (var id in new[] { "QuadIcon", "QuadCar" })
+        {
+            var imageQuad = (frame.GetFirstChild(id) as CMlQuad)!;
+            imageQuad.Opacity = 0;
+            AnimMgr.Add(imageQuad, "<quad opacity=\"1\"/>", Now + delay + 200, 200, CAnimManager.EAnimManagerEasing.QuadOut);
+        }
+
+        foreach (var id in new[] { "LabelName", "LabelTime" })
+        {
+            var label = (frame.GetFirstChild(id) as CMlLabel)!;
+            label.Opacity = 0;
+            AnimMgr.Add(label, "<label opacity=\"1\"/>", Now + delay + 200, 200, CAnimManager.EAnimManagerEasing.QuadOut);
+        }
+    }
+
+    void AnimateRows()
+    {
+        for (var i = 0; i < FrameTargetIndices.Count; i++)
+        {
+            if (FrameTargetIndices[i] != -1)
+            {
+                AnimateRow((FrameTargets.Controls[i] as CMlFrame)!, FrameRanks[i] * 75);
+            }
+        }
+    }
+
     void UpdateFrames()
     {
         UpdateRanks();
@@ -444,6 +485,12 @@ public class Targets : CTmMlScriptIngame, IContext
                 newFrame.Show();
 
                 UpdateFrameInfo(newFrame, target);
+
+                // rows appearing while the list is already shown animate in on their own
+                if (FrameTargets.Visible)
+                {
+                    AnimateRow(newFrame, 0);
+                }
             }
             else if (FrameRanks[frameIndex] != rank)
             {
@@ -533,5 +580,15 @@ public class Targets : CTmMlScriptIngame, IContext
         }
 
         FrameTargets.Visible = IsVisible();
+
+        if (FrameTargets.Visible != PreviousIsVisible)
+        {
+            if (FrameTargets.Visible)
+            {
+                AnimateRows();
+            }
+
+            PreviousIsVisible = FrameTargets.Visible;
+        }
     }
 }

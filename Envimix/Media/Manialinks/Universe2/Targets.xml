@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <manialink version="3" xmlns="manialink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="manialink https://raw.githubusercontent.com/reaby/manialink-xsd/main/manialink_v3_ns.xsd">
 	<framemodel id="FramemodelTarget">
-        <quad z-index="0" size="30 5" halign="left" valign="center" style="Bgs1" substyle="BgCardList"/>
+        <quad id="QuadBackground" z-index="0" size="30 5" halign="left" valign="center" style="Bgs1" substyle="BgCardList"/>
         <quad id="QuadIcon" pos="3 0" z-index="1" size="4 4" halign="center" valign="center"/>
         <label id="LabelName" pos="17.5 0.3" z-index="1" size="22 5" text="$AAA[unknown]" textfont="RajdhaniMono" textsize="1.2" valign="center" halign="center"/>
-        <quad pos="40 0" z-index="0" size="20 5" valign="center" halign="center" style="Bgs1" substyle="BgCardList"/>
+        <quad id="QuadTimeBackground" pos="40 0" z-index="0" size="20 5" valign="center" halign="center" style="Bgs1" substyle="BgCardList"/>
         <quad pos="40 0" id="QuadColor" z-index="1" size="20 5" valign="center" halign="center" style="Bgs1" substyle="BgWindow4" modulatecolor="03F" opacity=".5"/>
         <label id="LabelTime" pos="40 -0.2" z-index="2" size="20 6" text="0:00.000" valign="center2" textsize="1" textfont="RajdhaniMono" halign="center"/>
         <quad id="QuadCar" pos="53 0" z-index="1" size="4.5 4.5" halign="center" valign="center" hidden="1"/>
