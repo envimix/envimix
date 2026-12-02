@@ -70,507 +70,511 @@
         <quad id="QuadLoadingLeaderboard" pos="21 -20" z-index="0" size="20 20" halign="center" valign="center" style="BgRaceScore2" substyle="SandTimer" class="LOADING" hidden="1" />
         <label id="LabelStatus" pos="21 -20" z-index="0" size="40 5" text="...confirm map to load..." halign="center" valign="center" textsize="2" textfont="BiryaniDemiBold"/>
     </framemodel>
-    <frame id="FrameWorldMapPanel" z-index="100" scale="0.7" hidden="1">
-        <quad id="QuadWorldMapPanelBackground" z-index="0" size="65 12" style="Bgs1" substyle="BgCardList" pos="0 4"/>
-        <quad id="QuadWorldMapPanelBackgroundOverlay" z-index="0" size="65 12" style="Bgs1" substyle="BgCardList" pos="0 4"/>
-        <frame id="FrameWorldMapPanelClip" z-index="1" clip="1" clipsizen="65 12" clipposn="32.5 -2">
-            <frame pos="3 0" z-index="1">
-                <label id="LabelWorldMapName" size="60 5" text="Desert Catacombs" textfont="RajdhaniMono" valign="center" textsize="2"/>
-                <label id="LabelWorldMapLocation" pos="0 -4.1" size="60 5" text="Africa, Mauritania" textfont="OswaldMono" valign="center" textsize="1"/>
-				<quad id="QuadWorldMapMedalBronze" pos="56 -2" z-index="0" size="8 8" halign="center" valign="center" style="MedalsBig" substyle="MedalBronze"/>
-				<quad id="QuadWorldMapMedalSilver" pos="55 -2" z-index="1" size="8 8" halign="center" valign="center" style="MedalsBig" substyle="MedalSilver"/>
-				<quad id="QuadWorldMapMedalGold" pos="54 -2" z-index="2" size="8 8" halign="center" valign="center" style="MedalsBig" substyle="MedalGold"/>
-				<quad id="QuadWorldMapMedalAuthor" pos="53 -2" z-index="3" size="8 8" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo"/>
-                <quad id="QuadWorldMapThumbnail" pos="-0.3 -8.5" size="25 25" bgcolor="FFFA"/>
-                <label id="LabelWorldMapEnvironment" pos="27 -11" size="35 5" text="Canyon" textfont="Oswald" textsize="1" valign="center2" textprefix="Environment: $o"/>
-                <label id="LabelWorldMapVehicle" pos="27 -15" size="35 5" text="StadiumCar" textfont="Oswald" textsize="1" valign="center2" textprefix="Vehicle: $o"/>
-                <label id="LabelWorldMapStyle" pos="27 -19" size="35 5" text="Style: $oOffroad" textfont="Oswald" textsize="1" valign="center2"/>
-                <label id="LabelWorldMapTrackmaster" pos="27 -23" size="35 5" text="0.45.094" textfont="Oswald" textsize="1" valign="center2" textprefix="Trackmaster: $o"/>
-                <label id="LabelWorldMapSecretPlace" pos="27 -27" size="35 5" text="Undiscovered" textfont="Oswald" textsize="1" valign="center2" textprefix="Secret Place: $o"/>
-                <label id="LabelWorldMapTrailer" pos="27 -32" size="5 6" text="" textcolor="F00" valign="center2" scriptevents="1" textsize="2" style="TextCardRaceRank"/>
-                <label id="LabelWorldMapWebsite" pos="32 -32" size="5 6" text="" valign="center2" scriptevents="1" textsize="2" style="TextCardMedium"/>
-                <frame pos="28.5 -11" hidden="1">
-                    <quad z-index="0" size="4 4" halign="center" valign="center" image="file://Media/Images/Environments/Canyon.png"/>
-                    <label pos="2.7 -0.2" z-index="0" size="15 5" text="Canyon" textfont="Oswald" textsize="0.7" valign="center2" textprefix="$o"/>
-                </frame>
-                <frame pos="28.5 -15" hidden="1">
-                    <quad z-index="0" size="4 4" halign="center" valign="center" image="file://Media/Images/Cars/StadiumCar.png"/>
-                    <label pos="2.7 -0.4" z-index="0" size="15 5" text="StadiumCar" textfont="Oswald" textsize="0.7" valign="center2" textprefix="$o"/>
-                </frame>
-                <frame pos="28.5 -19" hidden="1">
-                    <quad z-index="0" size="4 4" halign="center" valign="center" style="Icons128x128_1" substyle="Custom"/>
-                    <label pos="2.7 -0.4" z-index="0" size="15 5" text="Offroad" textfont="Oswald" textsize="0.7" valign="center2" textprefix="$o"/>
-                </frame>
-                <frame pos="28.5 -23.5" hidden="1">
-                    <quad z-index="0" size="3.5 3.5" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo"/>
-                    <label pos="2.7 -0.3" z-index="0" size="15 5" text="0:45.567" textfont="Oswald" textsize="0.7" valign="center2" textprefix="$o"/>
-                </frame>
-                <frame pos="27 -29" hidden="1">
-                    <label pos="0 -0.3" z-index="0" size="15 5" text="Secret Place:" textfont="Oswald" textsize="0.7" valign="center2"/>
-                    <label pos="0 -3.3" z-index="0" size="15 5" text="Undiscovered" textfont="Oswald" textsize="0.7" valign="center2" textprefix="$o"/>
-                </frame>
-            </frame>
-        </frame>
-    </frame>
-    <frame pos="0 -1.5" clip="1" clipsizen="320 130" clipposn="0 25">
-        <frame pos="0 80" id="FrameCampaignOverview">
-            <frame pos="-140 7">
-                <quad size="30 6" style="Bgs1" substyle="BgTitle" halign="center" opacity=".5" modulatecolor="0F0"/>
-                <quad size="30 5.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" id="QuadQuickplay"/>
-                <label pos="0 -3.3" z-index="1" size="55 10" text="Quickplay" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t"/>
-            </frame>
-            <frame pos="-100 7">
-                <quad size="40 6" style="Bgs1" substyle="BgCardList" halign="center" modulatecolor="258" />
-                <quad size="40 5.75" z-index="1" style="Bgs1" substyle="BgCardInventoryItem" colorize="258" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" id="QuadOfficialCampaign" styleselected="1" />
-                <label pos="0 -3.3" z-index="2" size="55 10" text="Official campaign" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t" />
-            </frame>
-            <frame pos="-60 7">
-                <quad size="40 6" style="Bgs1" substyle="BgCardList" halign="center" modulatecolor="258" />
-                <quad size="40 5.75" z-index="1" style="Bgs1" substyle="BgCardInventoryItem" colorize="258" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" id="QuadVRCampaign" />
-                <label id="LabelVRCampaign" pos="-2.5 -3.3" z-index="2" size="55 10" text="VR campaign" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t" />
-                <quad id="QuadVROffzoneCampaign" size="5.5 5.5" pos="15 0" halign="center" style="UIConstruction_Buttons" substyle="OffZone" z-index="2" scriptevents="1" />
-                <quad id="QuadVROffzoneDisabled" size="7 7" pos="15 1" halign="center" style="Icons64x64_1" substyle="QuitRace" z-index="3" colorize="F00" hidden="1"/>
-            </frame>
-            <frame pos="-20 7" z-index="1">
-                <quad id="QuadOpreaxCampaignGlow" size="44 10.5" style="Bgs1InRace" substyle="BgButtonGlow" halign="center" colorize="DA0" pos="0 2.25" z-index="-1" />
-                <label id="LabelOpreaxCampaignNew" pos="25.5 -1.75" z-index="0" size="20 5" text="$FD0NEW" style="TextTitle3" halign="center" textsize="1" hidden="1"/>
-                <quad size="40 6.5" style="Bgs1" substyle="BgWindow4" halign="center" opacity=".75" colorize="DA0" pos="0 0.25" />
-                <quad size="40 6.25" z-index="1" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" halign="center" pos="0 0.125" id="QuadOpreaxCampaign" opacity="0.3" />
-                <label id="LabelOpreaxCampaign" pos="0 -3.3" z-index="2" size="55 10" text="World of Opreax" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t" />
-            </frame>
-            <frame pos="-36 7.5" hidden="1">
-                <label id="LabelVROffzoneCountdown" pos="4 -3.75" z-index="2" size="55 10" text="0s" valign="center2" textfont="RajdhaniMono" textsize="1.6" />
-            </frame>
-            <frame pos="53 7">
-                <quad z-index="0" size="30 6" style="Bgs1" substyle="BgCardList" halign="right"/>
-                <label id="LabelSkillpoints" pos="-15 -2.7" z-index="1" size="30 6" text="?" halign="center" valign="center" textfont="RajdhaniMono" textprefix="$t" textsize="2" textcolor="0F0"/>
-            </frame>
-            <frame pos="84 7">
-                <quad z-index="0" size="30 6" style="Bgs1" substyle="BgCardList" halign="right"/>
-                <label id="LabelActivityPoints" pos="-15 -2.7" z-index="1" size="30 6" text="?" halign="center" valign="center" textfont="RajdhaniMono" textprefix="$t" textsize="2" textcolor="0FF"/>
-            </frame>
-            <frame pos="155 7">
-                <quad z-index="0" size="70 6" style="Bgs1" substyle="BgCardList" halign="right"/>
-                <label id="LabelCompletionPercentage" pos="-35 -2.7" z-index="1" size="70 6" text="Envimix $ff0Turbo$g completion: $o0%" halign="center" valign="center" textfont="OswaldMono" textprefix="$t" textsize="2"/>
-            </frame>
-            <quad z-index="0" size="310 120" style="Bgs1" substyle="BgCardList" halign="center"/>
-            <quad z-index="0" size="310 120" style="Bgs1" substyle="BgCardList" halign="center"/>
-            <frame id="FrameCampaignMaps" z-index="1">
-                <quad pos="-115.5 0" z-index="1" size="78 40" halign="center" image="file://Media/Images/Menu/CanyonBg.png" />
-                <quad pos="-38.25 0" z-index="1" size="76.5 40" halign="center" image="file://Media/Images/Menu/ValleyBg.png" />
-                <quad pos="38.25 0" z-index="1" size="76.5 40" halign="center" image="file://Media/Images/Menu/LagoonBg.png" />
-                <quad pos="115.5 0" z-index="1" size="78 40" halign="center" image="file://Media/Images/Menu/StadiumBg.png" />
-                <label pos="-115 -6.5" z-index="2" size="75 8" text="Canyon Grand Drift" halign="center" valign="center" textsize="4" textfont="Oswald" textprefix="$t$o" />
-                <label pos="-38.25 -6.5" z-index="2" size="75 8" text="Down &amp; Dirty Valley" halign="center" valign="center" textsize="4" textfont="Oswald" textprefix="$t$o" />
-                <label pos="38.25 -6.5" z-index="2" size="75 8" text="Rollercoaster Lagoon" halign="center" valign="center" textsize="4" textfont="Oswald" textprefix="$t$o" />
-                <label pos="115 -6.5" z-index="2" size="75 8" text="International Stadium" halign="center" valign="center" textsize="4" textfont="Oswald" textprefix="$t$o" />
-            </frame>
-            <frame id="FrameWorld" z-index="1" hidden="1">
-                <quad class="WorldMapBackground" pos="0 -1" z-index="0" size="307.5 117.5" image="file://Media/Images/World.jpg" halign="center" scriptevents="1"/>
-                <label id="LabelWorldUnlockProgress" pos="152 -112" z-index="1" size="150 5" text="...collect medals with the default car unlock more maps" halign="right" textfont="Oswald" textsize="0.7" />
-				<label pos="152 -115" z-index="1" size="150 5" text="...report any default car cuts or suggest improvements on $l[https://discord.com/invite/Pb6WV22Xuh]the Opreax Discord server" halign="right" textfont="Oswald" textsize="0.7" />
-                <frame pos="-153.5 -96.5" z-index="1">
-                    <gauge id="GaugeWorldNextUnlock" pos="0 -15" size="40 7.5" drawbg="0" valign="center" ratio="0"/>
-                    <label id="LabelWorldNextUnlockProgress" pos="39.5 -15" size="75 5" text="Next unlock: --" valign="center" textsize="0.7" textfont="OswaldMono" textprefix="$o"/>
-                    <gauge id="GaugeWorldCampaignProgress" pos="0 -18.5" size="40 7.5" drawbg="0" valign="center" ratio="0"/>
-                    <label id="LabelWorldCampaignProgress" pos="39.5 -18.5" size="75 5" text="Campaign: --" valign="center" textsize="0.7" textfont="OswaldMono" textprefix="$o"/>
-                    <quad pos="3.5 0" size="3 3" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo"/>
-                    <label pos="5.75 0.15" size="20 5" text="5 points" valign="center" textfont="OswaldMono" textsize="0.7"/>
-                    <quad pos="3.5 -3.5" size="3 3" halign="center" valign="center" style="MedalsBig" substyle="MedalGold"/>
-                    <label pos="5.75 -3.3" size="20 5" text="3 points" valign="center" textfont="OswaldMono" textsize="0.7"/>
-                    <quad pos="3.5 -7" size="3 3" halign="center" valign="center" style="MedalsBig" substyle="MedalSilver"/>
-                    <label pos="5.75 -6.85" size="20 5" text="2 points" valign="center" textfont="OswaldMono" textsize="0.7"/>
-                    <quad pos="3.5 -10.5" size="3 3" halign="center" valign="center" style="MedalsBig" substyle="MedalBronze"/>
-                    <label pos="5.75 -10.3" size="20 5" text="1 point" valign="center" textfont="OswaldMono" textsize="0.7"/>
-                </frame>
-            </frame>
-        </frame>
-    </frame>
-    <frame pos="0 -1.5" z-index="1" clip="1" clipsizen="320 130" clipposn="0 25">
-        <frame id="FrameWorldDiamonds" pos="0 80" hidden="1">
-            <!-- Northern Pinewoods -->
-            <frame pos="-79.79 -31.75" data-mapuid="CoK2K1SrXgZ4n3geNHvhz8N6ak2" data-trailer="https://www.youtube.com/watch?v=FG6vsGEvkSw" data-location="USA, Minnesota" data-car="CanyonCar" data-secret="1" data-style="Offroad, Fullspeed" data-unlock="0">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Oak Hills -->
-            <frame pos="15.54 -29.46" data-mapuid="TmbrRy_QxcTPyLoFs4hiTh0o2md" data-trailer="https://www.youtube.com/watch?v=SzIKZdNgIm4" data-location="Europe, Slovakia" data-car="ValleyCar" data-secret="1" data-style="Fullspeed, Wood, Platform" data-unlock="0">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Yukinawa Mountains -->
-            <frame pos="122.03 -34.35" data-mapuid="y9hKJkHzBH7bGyU_Ult0txsjtE5" data-trailer="https://www.youtube.com/watch?v=1JPWBQIBnoc" data-location="Japan" data-car="LagoonCar" data-secret="1" data-style="Offroad, Fullspeed" data-unlock="8" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Vega Complex -->
-            <frame pos="128.50 -97.39" data-mapuid="s48VmJIi7vRYIRy1DorNNlIzeR4" data-trailer="https://www.youtube.com/watch?v=UqEw5W2aQ-E" data-location="Australia, Sydney" data-car="StadiumCar" data-secret="1" data-style="Tech" data-unlock="8" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Lava Power Plant -->
-            <frame pos="-84.97 -54.40" data-mapuid="YxSEpxOcVBniCbLJcEIToLAre01" data-trailer="https://www.youtube.com/watch?v=veU96_FEKsk" data-location="Mexico" data-car="CanyonCar" data-secret="1" data-style="Fullspeed, Tech" data-unlock="16" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- The Apex Trail -->
-            <frame pos="88.69 -34.96" data-mapuid="2fJ6sA5FeC_zzKOCOyLmNPsnO_g" data-trailer="https://www.youtube.com/watch?v=FXEt-D-L7BE" data-location="Mongolia" data-car="ValleyCar" data-secret="1" data-style="Precision, Tight, Platform" data-unlock="16" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Swamp Of Sorrows -->
-            <frame pos="42.89 -23.03" data-mapuid="3QAI3e38MF7CA94dGfTR2HQARD3" data-trailer="https://www.youtube.com/watch?v=f-0-5rKXsUo" data-location="Russia" data-car="CanyonCar" data-secret="1" data-style="Fullspeed, Offroad" data-unlock="24" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Jungle Of The Setting Sun -->
-            <frame pos="40.14 -85.45" data-mapuid="420oxrqDl6RDaMIQF969GsSOgF6" data-trailer="https://www.youtube.com/watch?v=go2gsZz74no" data-location="Africa, Madagascar" data-car="LagoonCar" data-secret="1" data-style="Offroad, Fullspeed" data-unlock="24" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- The Biofarm -->
-            <frame pos="-91.93 -40.78" data-mapuid="gZTMJ9yHCXZFQNmciCfsW0devee" data-trailer="https://www.youtube.com/watch?v=W_PtUv3Glog" data-location="USA, Colorado" data-car="CanyonCar" data-secret="1" data-style="Offroad, Fullspeed" data-unlock="32" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Sky Net -->
-            <frame pos="-132.06 -17.52" data-mapuid="UJbNzVWI0v_mx0DPQsmr0EIFQnb" data-trailer="https://www.youtube.com/watch?v=CurPKUPKHzQ" data-location="USA, Alaska" data-car="StadiumCar" data-secret="1" data-style="Fullspeed, Nodrift" data-unlock="32" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Metropolis -->
-            <frame pos="99.53 -94.79" data-mapuid="BQBJicP5twORuaF3JXpRkQlcXIh" data-trailer="https://www.youtube.com/watch?v=wUcbs5SGXCw" data-location="Australia, Perth" data-car="LagoonCar" data-secret="1" data-style="Fullspeed, Platform" data-unlock="40" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Upstream -->
-            <frame pos="92.41 -58.68" data-mapuid="OBEZ97UMcXasFLiqLfRaPm3wY91" data-trailer="https://www.youtube.com/watch?v=lIgS_DeS53Q" data-location="Vietnam" data-car="ValleyCar" data-secret="1" data-style="Fullspeed, Precision, Tight" data-unlock="40" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Altima -->
-            <frame pos="93.54 -45.52" data-mapuid="txuUnyAR_p5V_uop31PaoibbU26" data-trailer="https://www.youtube.com/watch?v=uMsfsZA3Qvk" data-location="China" data-car="CanyonCar" data-secret="1" data-style="Fullspeed, Tech, Platform" data-unlock="48" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Augmented Reality -->
-            <frame pos="-39.33 -87.60" data-mapuid="gzkrRYRd9AWTqACJGqWGwwGaMcm" data-trailer="https://www.youtube.com/watch?v=mvWEmtJIrH0" data-location="Brazil, Sao Paulo" data-car="StadiumCar" data-secret="1" data-style="Fullspeed, Platform, Nodrift" data-unlock="48" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Cargo Isles -->
-            <frame pos="-66.52 -49.50" data-mapuid="o6SOwSGUylfbTROCOHqTm_eEkDe" data-trailer="https://www.youtube.com/watch?v=Unybgt-dclo" data-location="Bahamas" data-car="LagoonCar" data-secret="1" data-style="Fullspeed" data-unlock="56" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Zenlands -->
-            <frame pos="1.29 -31.75" data-mapuid="2E8U5zKkYv_GyDoGyEjzqxQt1Lb" data-trailer="https://www.youtube.com/watch?v=ocsFFn0hoD4" data-location="Europe, France" data-car="ValleyCar" data-secret="1" data-style="Offroad, Fullspeed" data-unlock="56" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Desert Catacombs -->
-            <frame pos="-7.28 -53.02" data-mapuid="CG12yY4wUAqiVSRXzJjFP6CWmfi" data-trailer="https://www.youtube.com/watch?v=WGtBMnGZF7g" data-location="Africa, Mauritania" data-car="StadiumCar" data-secret="1" data-unlock="64" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Raven Island -->
-            <frame pos="-63.93 -106.57" data-mapuid="7WW9Lzx5LidyV0JV_8CbzojfEmk" data-trailer="https://www.youtube.com/watch?v=wLosdUqC3V0" data-location="South America, Chile" data-car="LagoonCar" data-secret="1" data-style="Offroad, Fullspeed" data-unlock="64" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Toxic Foundry -->
-            <frame pos="76.55 -26.24" data-mapuid="gzJ0EVAz71xL39gr7uIGHO6k0H1" data-trailer="https://www.youtube.com/watch?v=OxFn-x6olO8" data-location="Russia" data-car="CanyonCar" data-secret="1" data-style="Fullspeed, Platform, Tech" data-unlock="72" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Xenon Station -->
-            <frame pos="-36.41 -10.33" data-mapuid="v8blcMwxvpT62rUTIKs3eOATvQf" data-trailer="https://www.youtube.com/watch?v=O7qkyQCqyfE" data-location="Orbit above Greenland" data-car="StadiumCar" data-secret="1" data-style="Fullspeed, Nodrift" data-unlock="72" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Zenith -->
-            <frame pos="55.35 -33.13" data-mapuid="lSw0W6WMb13k_RhL1qUlQ1HIN1e" data-trailer="https://www.youtube.com/watch?v=7rRGwTGBLWo" data-location="Kazakhstan" data-car="ValleyCar" data-secret="1" data-unlock="80" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Fortress Of The Legends -->
-            <frame pos="17.48 -79.79" data-mapuid="ajwMsBW_crWC_iwmTnDQjlJHara" data-trailer="https://www.youtube.com/watch?v=NwVUSQDUE2Y" data-location="Africa, Angola" data-car="LagoonCar" data-secret="1" data-style="Brake, Platform" data-unlock="80" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Trinity Of Spectrum -->
-            <frame pos="-98.72 -41.39" data-mapuid="BETU0u7eWzwE3xF3HzZTMwcIl86" data-trailer="https://www.youtube.com/watch?v=0C4PsPqxyfE" data-location="USA, Los Angeles" data-car="StadiumCar" data-secret="1" data-style="Tech" data-unlock="88" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Tempest Rocks -->
-            <frame pos="13.43 -36.49" data-mapuid="FUwKmAszyFCLSxO4RMedImJSFS1" data-trailer="https://www.youtube.com/watch?v=HvbcSyUbF7M" data-location="Europe, Italy" data-car="CanyonCar" data-secret="1" data-style="Fullspeed, Tech" data-unlock="88" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Tokyo -->
-            <frame pos="119.28 -40.63" data-mapuid="qgAYPF6PGhCnfbMSrGHHvl_Cug1" data-trailer="https://www.youtube.com/watch?v=1aeh065po4k" data-location="Japan, Tokyo" data-car="CanyonCar" data-secret="1" data-style="Tech, Fullspeed, Platform" data-unlock="96" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Forest Tribe -->
-            <frame pos="-47.74 -96.16" data-mapuid="e6ribk2a6jbS0ty0gL2bjBvFExg" data-trailer="https://www.youtube.com/watch?v=Y7Qr8pt23Yg" data-location="South America, Uruguay" data-car="ValleyCar" data-secret="1" data-style="Offroad, Brake" data-unlock="96" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Castle On The Jade Peak -->
-            <frame pos="7.93 -31.45" data-mapuid="UP6i7J9FUXaxymirvtv_CmFfJO1" data-trailer="https://www.youtube.com/watch?v=T0hwzbPPR1E" data-location="Europe, Switzerland" data-car="ValleyCar" data-secret="1" data-style="Offroad, Gravel" data-unlock="104" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Wetlands -->
-            <frame pos="98.24 -66.18" data-mapuid="F0K6gX67q7uh0DaX68uBfdvype2" data-trailer="https://www.youtube.com/watch?v=93GN9X0YN78" data-location="Malaysia" data-car="LagoonCar" data-secret="1" data-style="Fullspeed, Wood" data-unlock="104" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Glacial Cavern -->
-            <frame pos="-16.02 -17.22" data-mapuid="sPn6o4YBm2kiGFLUrY8VNKabQu7" data-trailer="https://www.youtube.com/watch?v=gudOkakbOmY" data-location="Iceland" data-car="StadiumCar" data-secret="1" data-style="Fullspeed" data-unlock="112" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- The Portal -->
-            <frame pos="144.69 -106.11" data-mapuid="Q5bBcyZqKLSBShoBF3jQl7aSZbf" data-trailer="https://www.youtube.com/watch?v=8_BTUPYh6rs" data-location="New Zealand" data-car="LagoonCar" data-secret="1" data-style="Fullspeed, Platform" data-unlock="112" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Oil Processing Rig -->
-            <frame pos="65.71 -94.94" data-mapuid="ejGj9aFoPyGweyAxvCTC17V9Hik" data-trailer="https://www.youtube.com/watch?v=b_vw47u_49E" data-location="Indian Ocean" data-car="CanyonCar" data-secret="1" data-style="Fullspeed, Tech" data-unlock="120" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Simulation Cube -->
-            <frame pos="101.64 -48.89" data-mapuid="iHT2VUImhNVig3wa89oNpTtXdg4" data-trailer="https://www.youtube.com/watch?v=dkNWBj7yUqM" data-location="China" data-car="LagoonCar" data-secret="1" data-style="Rollercoaster, Fullspeed" data-unlock="120" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Duplex -->
-            <frame pos="88.53 -68.16" data-mapuid="kh4Txjv4YkcSQBL0syOnjI1Zkw3" data-trailer="https://www.youtube.com/watch?v=93PmXUTFEj0" data-location="Singapore" data-car="StadiumCar" data-secret="1" data-style="Fullspeed, Nodrift" data-unlock="128" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Shadowhunter -->
-            <frame pos="22.17 -47.97" data-mapuid="iw6T3N6yyVmVLmoUigvnOvuzcc9" data-trailer="https://www.youtube.com/watch?v=S-dHJGWs9X0" data-location="Africa, Egypt" data-car="LagoonCar" data-secret="1" data-style="Fullspeed, Tech, Offroad" data-unlock="128" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Underground Research Facility -->
-            <frame pos="87.88 -13.70" data-mapuid="pcUs6xoYKY_FiY4BZf_wI2OD_x8" data-trailer="https://www.youtube.com/watch?v=AFqpJHh9KIs" data-location="Russia" data-car="CanyonCar" data-secret="1" data-style="Fullspeed, Tech" data-unlock="136" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Temple At Azure Summit -->
-            <frame pos="-3.24 -23.95" data-mapuid="8yi16qMhle9JVOf1JAhtkeltEYh" data-trailer="https://www.youtube.com/watch?v=Wwf5KlV1pbc" data-location="United Kingdom, Scotland" data-car="ValleyCar" data-secret="1" data-style="Platform" data-unlock="136" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Hong Kong District -->
-            <frame pos="96.78 -51.34" data-mapuid="PINMK3Lia630fD4OS13P_YyRygc" data-trailer="https://www.youtube.com/watch?v=xoQp5Ucb2kw" data-location="Hong Kong" data-car="LagoonCar" data-secret="1" data-style="Handbrake, Drift, Platform" data-unlock="144" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Kiribati -->
-            <frame pos="146.14 -70.77" data-mapuid="l656czpY_cuFdowrpvBteTHoQA4" data-trailer="https://www.youtube.com/watch?v=Y3PtXEZ9zeE" data-location="Pacific Ocean, Kiribati" data-car="CanyonCar" data-secret="1" data-style="Fullspeed, Tech" data-unlock="144" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Planetarium -->
-            <frame pos="32.21 -38.02" data-mapuid="V_SjT2HAmznYoRSUpNwpLNGLGN7" data-trailer="https://www.youtube.com/watch?v=nZSgjFf9j9g" data-location="Turkey" data-car="StadiumCar" data-secret="1" data-style="Fullspeed, Nodrift, Tech" data-unlock="152" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Infested Sewers -->
-            <frame pos="-75.58 -35.58" data-mapuid="o7Q6iUOxmQtTm2sNUcyQyL8HVv5" data-trailer="https://www.youtube.com/watch?v=ZTrDzC83R5c" data-location="USA, Chicago" data-car="ValleyCar" data-secret="1" data-style="Precision, Tight, Brake" data-unlock="152" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Timeless Mist -->
-            <frame pos="-56.97 -73.98" data-mapuid="EsPF3q3dVmjsISzNSRSI8DFDep8" data-trailer="https://www.youtube.com/watch?v=UTR4ZGA3G30" data-location="Brazil, Amazonas" data-car="LagoonCar" data-secret="1" data-style="Rollercoaster, Fullspeed" data-unlock="160" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Tomb Of White Serpent -->
-            <frame pos="11.65 -70.00" data-mapuid="JTuklS_vYqGojPPNGd8FdcOrtr3" data-trailer="https://www.youtube.com/watch?v=mT9verdUWlQ" data-location="Africa, Kongo" data-car="CanyonCar" data-secret="1" data-style="Fullspeed, Offroad, Tech" data-unlock="160" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Sanctuary Of Elements -->
-            <frame pos="67.00 -51.64" data-mapuid="0MOBzvFck6RTi8erVfL07_tBxa7" data-trailer="https://www.youtube.com/watch?v=LQeL6Qv6K3I" data-location="India" data-car="LagoonCar" data-secret="1" data-style="Fullspeed, Platform" data-unlock="168" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Astral Rift -->
-            <frame pos="22.82 -16.61" data-mapuid="f4rWWXixebbz901VMEkbmmJiI32" data-trailer="https://www.youtube.com/watch?v=Nk2s_-aOsOY" data-location="Europe, Finland" data-car="ValleyCar" data-secret="1" data-style="Offroad, Fullspeed" data-unlock="168" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Shattered Worlds -->
-            <frame pos="100.67 -71.99" data-mapuid="GLZ7pHW53gQWAfElr_duOAErlSa" data-trailer="https://www.youtube.com/watch?v=ITKNGPulf9M" data-location="Indonesia" data-car="LagoonCar" data-secret="1" data-style="Fullspeed, Offroad, Rollercoaster" data-unlock="176" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Dystopia 2050 -->
-            <frame pos="-64.09 -38.48" data-mapuid="UK1CAfU1BB2gLPexSuGZRskKETa" data-trailer="https://www.youtube.com/watch?v=5Ign-7u_n4U" data-location="USA, New York" data-car="StadiumCar" data-secret="1" data-style="Tech" data-unlock="176" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Ocean Vortex -->
-            <frame pos="-36.90 -45.83" data-mapuid="rmw9AuOLxv6gsoycK6oL1VOrkMl" data-trailer="https://www.youtube.com/watch?v=5OEMyrD4aLk" data-location="Atlantic Ocean" data-car="LagoonCar" data-secret="1" data-style="Fullspeed, Rollercoaster, Wood" data-unlock="184" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Echoing Caves -->
-            <frame pos="-90.15 -20.58" data-mapuid="W2hoVPEqV6hVYMtBtklmf2GLRg6" data-trailer="https://www.youtube.com/watch?v=5JDgpbklnlo" data-location="Canada" data-car="CanyonCar" data-secret="1" data-style="Fullspeed, Tech, Wood" data-unlock="184" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- The Ancient Ruins -->
-            <frame pos="8.90 -18.75" data-mapuid="xprl_Xc8SBR835UW357OCoHNgmj" data-trailer="https://www.youtube.com/watch?v=msUp2h9dUcI" data-location="Europe, Norway" data-car="ValleyCar" data-secret="1" data-style="Offroad, Platform" data-unlock="192" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Botanical Gardens -->
-            <frame pos="-5.34 -37.72" data-mapuid="zA906S0ZRgGed5UAmE93agMUQVh" data-trailer="https://www.youtube.com/watch?v=seLXZuNPetE" data-location="Europe, Spain" data-car="StadiumCar" data-secret="1" data-style="Fullspeed, Tech" data-unlock="192" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Enymultek 2145 -->
-            <frame pos="109.41 -40.47" data-mapuid="Y8WavMgkTn1Vq1rrLtBXryD0Qd7" data-trailer="https://www.youtube.com/watch?v=YGQ_pcO52hc" data-location="South Korea" data-car="ValleyCar" data-secret="1" data-style="Fullspeed, Tech, Platform" data-unlock="200" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Singularity -->
-            <frame pos="47.42 -49.50" data-mapuid="oWpf2AcOYpif5sT_6EcYZEaR1ab" data-trailer="https://www.youtube.com/watch?v=je2prxbxEhM" data-location="UAE, Dubai" data-car="LagoonCar" data-secret="1" data-style="Fullspeed" data-unlock="200" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-            <!-- Atlantic City -->
-            <frame pos="-56.85 -54.70" data-mapuid="ZRMy2gjqz7D0EFRPKS0lNeL6OXc" data-trailer="https://www.youtube.com/watch?v=IucPjOrC6W0" data-location="Puerto Rico" data-car="LagoonCar" data-secretreward="1" data-style="Platform, Brake" data-unlock="0" hidden="1">
-                <frameinstance modelid="FramemodelWorldDiamond"/>
-            </frame>
-        </frame>
-    </frame>
-    <frame pos="0 -1.5" z-index="1" clip="1" clipsizen="320 130" clipposn="0 25">
-        <frame id="FrameCampaignGrid" pos="0 80">
-            <frame z-index="2" pos="0 -13" clip="1" clipsizen="309 106" clipposn="0 -53.25" scroll="1" scrollgrid="0 11" scrollmax="0 58.75" id="FrameCampaign">
-                <frame>
-                    <quad pos="0 0" z-index="-1" size="309 33" halign="center" scriptevents="1" style="Bgs1" substyle="BgWindow4" opacity="0.75" />
-                    <frameinstance modelid="FramemodelMapGroup" pos="-115 -9" />
-                    <frameinstance modelid="FramemodelMapGroup" pos="-38.25 -9" />
-                    <frameinstance modelid="FramemodelMapGroup" pos="38.25 -9" />
-                    <frameinstance modelid="FramemodelMapGroup" pos="115 -9" />
-                    <quad hidden="1" />
-                </frame>
-                <frame pos="0 -33">
-                    <quad pos="0 0" z-index="-1" size="309 33" halign="center" scriptevents="1" style="Bgs1" substyle="BgWindow4" opacity="0.75" colorize="0F0" />
-                    <frameinstance modelid="FramemodelMapGroup" pos="-115 -9" />
-                    <frameinstance modelid="FramemodelMapGroup" pos="-38.25 -9" />
-                    <frameinstance modelid="FramemodelMapGroup" pos="38.25 -9" />
-                    <frameinstance modelid="FramemodelMapGroup" pos="115 -9" />
-                    <quad hidden="1" />
-                </frame>
-                <frame pos="0 -66">
-                    <quad pos="0 0" z-index="-1" size="309 33" halign="center" scriptevents="1" style="Bgs1" substyle="BgWindow4" opacity="0.75" colorize="00F" />
-                    <frameinstance modelid="FramemodelMapGroup" pos="-115 -9" />
-                    <frameinstance modelid="FramemodelMapGroup" pos="-38.25 -9" />
-                    <frameinstance modelid="FramemodelMapGroup" pos="38.25 -9" />
-                    <frameinstance modelid="FramemodelMapGroup" pos="115 -9" />
-                    <quad hidden="1" />
-                </frame>
-                <frame pos="0 -99">
-                    <quad pos="0 0" z-index="-1" size="309 33" halign="center" scriptevents="1" style="Bgs1" substyle="BgWindow4" opacity="0.75" colorize="F00" />
-                    <frameinstance modelid="FramemodelMapGroup" pos="-115 -9" />
-                    <frameinstance modelid="FramemodelMapGroup" pos="-38.25 -9" />
-                    <frameinstance modelid="FramemodelMapGroup" pos="38.25 -9" />
-                    <frameinstance modelid="FramemodelMapGroup" pos="115 -9" />
-                    <quad hidden="1" />
-                </frame>
-                <frame pos="0 -132">
-                    <quad pos="0 0" z-index="-1" size="309 33" halign="center" scriptevents="1" style="Bgs1" substyle="BgWindow4" opacity="0.75" colorize="111" />
-                    <frameinstance modelid="FramemodelMapGroup" pos="-115 -9" />
-                    <frameinstance modelid="FramemodelMapGroup" pos="-38.25 -9" />
-                    <frameinstance modelid="FramemodelMapGroup" pos="38.25 -9" />
-                    <frameinstance modelid="FramemodelMapGroup" pos="115 -9" />
-                    <quad hidden="1" />
-                </frame>
-            </frame>
-        </frame>
-    </frame>
-    <frame pos="0 -1.5" z-index="2" clip="1" clipsizen="320 50" clipposn="0 -65">
-        <frame pos="-155 -41" id="FrameMapOverview">
-            <quad z-index="0" size="310 40" style="Bgs1" substyle="BgCardList"/>
-            <quad z-index="0" size="310 40" style="Bgs1" substyle="BgCardList"/>
-            <quad z-index="0" size="310 40" style="Bgs1" substyle="BgCardList"/>
-            <frame z-index="1">
-                <frame pos="25 -5">
-                    <label id="LabelSelectedMapName" z-index="0" size="45 10" text="0" halign="center" textsize="9" style="TextCardRaceRank" textfont="OswaldMono" textprefix="$o" autonewline="0" maxline="1" hidden="0" scriptevents="1"/>
-                    <frame pos="0 -12.5">
-                        <quad size="45 12" style="Bgs1" substyle="BgTitle" halign="center" opacity=".5" modulatecolor="0F0"/>
-                        <quad id="QuadPlay" size="45 11.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125"/>
-                        <label pos="0 -6.25" z-index="1" size="45 10" text="Play" valign="center2" textfont="RajdhaniMono" halign="center" textsize="4" textprefix="$t"/>
+    <!-- Takes the front half of the depth range so the main menu layer stays in front of the solo menu -->
+    <frame z-index="1"/>
+    <frame z-index="0">
+        <frame id="FrameWorldMapPanel" z-index="100" scale="0.7" hidden="1">
+            <quad id="QuadWorldMapPanelBackground" z-index="0" size="65 12" style="Bgs1" substyle="BgCardList" pos="0 4"/>
+            <quad id="QuadWorldMapPanelBackgroundOverlay" z-index="0" size="65 12" style="Bgs1" substyle="BgCardList" pos="0 4"/>
+            <frame id="FrameWorldMapPanelClip" z-index="1" clip="1" clipsizen="65 12" clipposn="32.5 -2">
+                <frame pos="3 0" z-index="1">
+                    <label id="LabelWorldMapName" size="60 5" text="Desert Catacombs" textfont="RajdhaniMono" valign="center" textsize="2"/>
+                    <label id="LabelWorldMapLocation" pos="0 -4.1" size="60 5" text="Africa, Mauritania" textfont="OswaldMono" valign="center" textsize="1"/>
+                    <quad id="QuadWorldMapMedalBronze" pos="56 -2" z-index="0" size="8 8" halign="center" valign="center" style="MedalsBig" substyle="MedalBronze"/>
+                    <quad id="QuadWorldMapMedalSilver" pos="55 -2" z-index="1" size="8 8" halign="center" valign="center" style="MedalsBig" substyle="MedalSilver"/>
+                    <quad id="QuadWorldMapMedalGold" pos="54 -2" z-index="2" size="8 8" halign="center" valign="center" style="MedalsBig" substyle="MedalGold"/>
+                    <quad id="QuadWorldMapMedalAuthor" pos="53 -2" z-index="3" size="8 8" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo"/>
+                    <quad id="QuadWorldMapThumbnail" pos="-0.3 -8.5" size="25 25" bgcolor="FFFA"/>
+                    <label id="LabelWorldMapEnvironment" pos="27 -11" size="35 5" text="Canyon" textfont="Oswald" textsize="1" valign="center2" textprefix="Environment: $o"/>
+                    <label id="LabelWorldMapVehicle" pos="27 -15" size="35 5" text="StadiumCar" textfont="Oswald" textsize="1" valign="center2" textprefix="Vehicle: $o"/>
+                    <label id="LabelWorldMapStyle" pos="27 -19" size="35 5" text="Style: $oOffroad" textfont="Oswald" textsize="1" valign="center2"/>
+                    <label id="LabelWorldMapTrackmaster" pos="27 -23" size="35 5" text="0.45.094" textfont="Oswald" textsize="1" valign="center2" textprefix="Trackmaster: $o"/>
+                    <label id="LabelWorldMapSecretPlace" pos="27 -27" size="35 5" text="Undiscovered" textfont="Oswald" textsize="1" valign="center2" textprefix="Secret Place: $o"/>
+                    <label id="LabelWorldMapTrailer" pos="27 -32" size="5 6" text="" textcolor="F00" valign="center2" scriptevents="1" textsize="2" style="TextCardRaceRank"/>
+                    <label id="LabelWorldMapWebsite" pos="32 -32" size="5 6" text="" valign="center2" scriptevents="1" textsize="2" style="TextCardMedium"/>
+                    <frame pos="28.5 -11" hidden="1">
+                        <quad z-index="0" size="4 4" halign="center" valign="center" image="file://Media/Images/Environments/Canyon.png"/>
+                        <label pos="2.7 -0.2" z-index="0" size="15 5" text="Canyon" textfont="Oswald" textsize="0.7" valign="center2" textprefix="$o"/>
                     </frame>
-                    <frame pos="0 -25">
-                        <quad size="45 8" halign="center" style="Bgs1InRace" substyle="BgCard" modulatecolor="036" opacity=".9"/>
-                        <quad id="QuadExplore" size="45 7.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="258"/>
-                        <label pos="0 -4.25" z-index="1" size="45 8" text="Explore" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t"/>
+                    <frame pos="28.5 -15" hidden="1">
+                        <quad z-index="0" size="4 4" halign="center" valign="center" image="file://Media/Images/Cars/StadiumCar.png"/>
+                        <label pos="2.7 -0.4" z-index="0" size="15 5" text="StadiumCar" textfont="Oswald" textsize="0.7" valign="center2" textprefix="$o"/>
+                    </frame>
+                    <frame pos="28.5 -19" hidden="1">
+                        <quad z-index="0" size="4 4" halign="center" valign="center" style="Icons128x128_1" substyle="Custom"/>
+                        <label pos="2.7 -0.4" z-index="0" size="15 5" text="Offroad" textfont="Oswald" textsize="0.7" valign="center2" textprefix="$o"/>
+                    </frame>
+                    <frame pos="28.5 -23.5" hidden="1">
+                        <quad z-index="0" size="3.5 3.5" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo"/>
+                        <label pos="2.7 -0.3" z-index="0" size="15 5" text="0:45.567" textfont="Oswald" textsize="0.7" valign="center2" textprefix="$o"/>
+                    </frame>
+                    <frame pos="27 -29" hidden="1">
+                        <label pos="0 -0.3" z-index="0" size="15 5" text="Secret Place:" textfont="Oswald" textsize="0.7" valign="center2"/>
+                        <label pos="0 -3.3" z-index="0" size="15 5" text="Undiscovered" textfont="Oswald" textsize="0.7" valign="center2" textprefix="$o"/>
                     </frame>
                 </frame>
-                <frame pos="62.5 -3" scale="0.6">
+            </frame>
+        </frame>
+        <frame pos="0 -1.5" clip="1" clipsizen="320 130" clipposn="0 25">
+            <frame pos="0 80" id="FrameCampaignOverview">
+                <frame pos="-140 7">
+                    <quad size="30 6" style="Bgs1" substyle="BgTitle" halign="center" opacity=".5" modulatecolor="0F0"/>
+                    <quad size="30 5.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" id="QuadQuickplay"/>
+                    <label pos="0 -3.3" z-index="1" size="55 10" text="Quickplay" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t"/>
+                </frame>
+                <frame pos="-100 7">
+                    <quad size="40 6" style="Bgs1" substyle="BgCardList" halign="center" modulatecolor="258" />
+                    <quad size="40 5.75" z-index="1" style="Bgs1" substyle="BgCardInventoryItem" colorize="258" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" id="QuadOfficialCampaign" styleselected="1" />
+                    <label pos="0 -3.3" z-index="2" size="55 10" text="Official campaign" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t" />
+                </frame>
+                <frame pos="-60 7">
+                    <quad size="40 6" style="Bgs1" substyle="BgCardList" halign="center" modulatecolor="258" />
+                    <quad size="40 5.75" z-index="1" style="Bgs1" substyle="BgCardInventoryItem" colorize="258" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" id="QuadVRCampaign" />
+                    <label id="LabelVRCampaign" pos="-2.5 -3.3" z-index="2" size="55 10" text="VR campaign" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t" />
+                    <quad id="QuadVROffzoneCampaign" size="5.5 5.5" pos="15 0" halign="center" style="UIConstruction_Buttons" substyle="OffZone" z-index="2" scriptevents="1" />
+                    <quad id="QuadVROffzoneDisabled" size="7 7" pos="15 1" halign="center" style="Icons64x64_1" substyle="QuitRace" z-index="3" colorize="F00" hidden="1"/>
+                </frame>
+                <frame pos="-20 7" z-index="1">
+                    <quad id="QuadOpreaxCampaignGlow" size="44 10.5" style="Bgs1InRace" substyle="BgButtonGlow" halign="center" colorize="DA0" pos="0 2.25" z-index="-1" />
+                    <label id="LabelOpreaxCampaignNew" pos="25.5 -1.75" z-index="0" size="20 5" text="$FD0NEW" style="TextTitle3" halign="center" textsize="1" hidden="1"/>
+                    <quad size="40 6.5" style="Bgs1" substyle="BgWindow4" halign="center" opacity=".75" colorize="DA0" pos="0 0.25" />
+                    <quad size="40 6.25" z-index="1" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" halign="center" pos="0 0.125" id="QuadOpreaxCampaign" opacity="0.3" />
+                    <label id="LabelOpreaxCampaign" pos="0 -3.3" z-index="2" size="55 10" text="World of Opreax" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t" />
+                </frame>
+                <frame pos="-36 7.5" hidden="1">
+                    <label id="LabelVROffzoneCountdown" pos="4 -3.75" z-index="2" size="55 10" text="0s" valign="center2" textfont="RajdhaniMono" textsize="1.6" />
+                </frame>
+                <frame pos="53 7">
+                    <quad z-index="0" size="30 6" style="Bgs1" substyle="BgCardList" halign="right"/>
+                    <label id="LabelSkillpoints" pos="-15 -2.7" z-index="1" size="30 6" text="?" halign="center" valign="center" textfont="RajdhaniMono" textprefix="$t" textsize="2" textcolor="0F0"/>
+                </frame>
+                <frame pos="84 7">
+                    <quad z-index="0" size="30 6" style="Bgs1" substyle="BgCardList" halign="right"/>
+                    <label id="LabelActivityPoints" pos="-15 -2.7" z-index="1" size="30 6" text="?" halign="center" valign="center" textfont="RajdhaniMono" textprefix="$t" textsize="2" textcolor="0FF"/>
+                </frame>
+                <frame pos="155 7">
+                    <quad z-index="0" size="70 6" style="Bgs1" substyle="BgCardList" halign="right"/>
+                    <label id="LabelCompletionPercentage" pos="-35 -2.7" z-index="1" size="70 6" text="Envimix $ff0Turbo$g completion: $o0%" halign="center" valign="center" textfont="OswaldMono" textprefix="$t" textsize="2"/>
+                </frame>
+                <quad z-index="0" size="310 120" style="Bgs1" substyle="BgCardList" halign="center"/>
+                <quad z-index="0" size="310 120" style="Bgs1" substyle="BgCardList" halign="center"/>
+                <frame id="FrameCampaignMaps" z-index="1">
+                    <quad pos="-115.5 0" z-index="1" size="78 40" halign="center" image="file://Media/Images/Menu/CanyonBg.png" />
+                    <quad pos="-38.25 0" z-index="1" size="76.5 40" halign="center" image="file://Media/Images/Menu/ValleyBg.png" />
+                    <quad pos="38.25 0" z-index="1" size="76.5 40" halign="center" image="file://Media/Images/Menu/LagoonBg.png" />
+                    <quad pos="115.5 0" z-index="1" size="78 40" halign="center" image="file://Media/Images/Menu/StadiumBg.png" />
+                    <label pos="-115 -6.5" z-index="2" size="75 8" text="Canyon Grand Drift" halign="center" valign="center" textsize="4" textfont="Oswald" textprefix="$t$o" />
+                    <label pos="-38.25 -6.5" z-index="2" size="75 8" text="Down &amp; Dirty Valley" halign="center" valign="center" textsize="4" textfont="Oswald" textprefix="$t$o" />
+                    <label pos="38.25 -6.5" z-index="2" size="75 8" text="Rollercoaster Lagoon" halign="center" valign="center" textsize="4" textfont="Oswald" textprefix="$t$o" />
+                    <label pos="115 -6.5" z-index="2" size="75 8" text="International Stadium" halign="center" valign="center" textsize="4" textfont="Oswald" textprefix="$t$o" />
+                </frame>
+                <frame id="FrameWorld" z-index="1" hidden="1">
+                    <quad class="WorldMapBackground" pos="0 -1" z-index="0" size="307.5 117.5" image="file://Media/Images/World.jpg" halign="center" scriptevents="1"/>
+                    <label id="LabelWorldUnlockProgress" pos="152 -112" z-index="1" size="150 5" text="...collect medals with the default car unlock more maps" halign="right" textfont="Oswald" textsize="0.7" />
+                    <label pos="152 -115" z-index="1" size="150 5" text="...report any default car cuts or suggest improvements on $l[https://discord.com/invite/Pb6WV22Xuh]the Opreax Discord server" halign="right" textfont="Oswald" textsize="0.7" />
+                    <frame pos="-153.5 -96.5" z-index="1">
+                        <gauge id="GaugeWorldNextUnlock" pos="0 -15" size="40 7.5" drawbg="0" valign="center" ratio="0"/>
+                        <label id="LabelWorldNextUnlockProgress" pos="39.5 -15" size="75 5" text="Next unlock: --" valign="center" textsize="0.7" textfont="OswaldMono" textprefix="$o"/>
+                        <gauge id="GaugeWorldCampaignProgress" pos="0 -18.5" size="40 7.5" drawbg="0" valign="center" ratio="0"/>
+                        <label id="LabelWorldCampaignProgress" pos="39.5 -18.5" size="75 5" text="Campaign: --" valign="center" textsize="0.7" textfont="OswaldMono" textprefix="$o"/>
+                        <quad pos="3.5 0" size="3 3" halign="center" valign="center" style="MedalsBig" substyle="MedalNadeo"/>
+                        <label pos="5.75 0.15" size="20 5" text="5 points" valign="center" textfont="OswaldMono" textsize="0.7"/>
+                        <quad pos="3.5 -3.5" size="3 3" halign="center" valign="center" style="MedalsBig" substyle="MedalGold"/>
+                        <label pos="5.75 -3.3" size="20 5" text="3 points" valign="center" textfont="OswaldMono" textsize="0.7"/>
+                        <quad pos="3.5 -7" size="3 3" halign="center" valign="center" style="MedalsBig" substyle="MedalSilver"/>
+                        <label pos="5.75 -6.85" size="20 5" text="2 points" valign="center" textfont="OswaldMono" textsize="0.7"/>
+                        <quad pos="3.5 -10.5" size="3 3" halign="center" valign="center" style="MedalsBig" substyle="MedalBronze"/>
+                        <label pos="5.75 -10.3" size="20 5" text="1 point" valign="center" textfont="OswaldMono" textsize="0.7"/>
+                    </frame>
+                </frame>
+            </frame>
+        </frame>
+        <frame pos="0 -1.5" z-index="1" clip="1" clipsizen="320 130" clipposn="0 25">
+            <frame id="FrameWorldDiamonds" pos="0 80" hidden="1">
+                <!-- Northern Pinewoods -->
+                <frame pos="-79.79 -31.75" data-mapuid="CoK2K1SrXgZ4n3geNHvhz8N6ak2" data-trailer="https://www.youtube.com/watch?v=FG6vsGEvkSw" data-location="USA, Minnesota" data-car="CanyonCar" data-secret="1" data-style="Offroad, Fullspeed" data-unlock="0">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Oak Hills -->
+                <frame pos="15.54 -29.46" data-mapuid="TmbrRy_QxcTPyLoFs4hiTh0o2md" data-trailer="https://www.youtube.com/watch?v=SzIKZdNgIm4" data-location="Europe, Slovakia" data-car="ValleyCar" data-secret="1" data-style="Fullspeed, Wood, Platform" data-unlock="0">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Yukinawa Mountains -->
+                <frame pos="122.03 -34.35" data-mapuid="y9hKJkHzBH7bGyU_Ult0txsjtE5" data-trailer="https://www.youtube.com/watch?v=1JPWBQIBnoc" data-location="Japan" data-car="LagoonCar" data-secret="1" data-style="Offroad, Fullspeed" data-unlock="8" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Vega Complex -->
+                <frame pos="128.50 -97.39" data-mapuid="s48VmJIi7vRYIRy1DorNNlIzeR4" data-trailer="https://www.youtube.com/watch?v=UqEw5W2aQ-E" data-location="Australia, Sydney" data-car="StadiumCar" data-secret="1" data-style="Tech" data-unlock="8" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Lava Power Plant -->
+                <frame pos="-84.97 -54.40" data-mapuid="YxSEpxOcVBniCbLJcEIToLAre01" data-trailer="https://www.youtube.com/watch?v=veU96_FEKsk" data-location="Mexico" data-car="CanyonCar" data-secret="1" data-style="Fullspeed, Tech" data-unlock="16" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- The Apex Trail -->
+                <frame pos="88.69 -34.96" data-mapuid="2fJ6sA5FeC_zzKOCOyLmNPsnO_g" data-trailer="https://www.youtube.com/watch?v=FXEt-D-L7BE" data-location="Mongolia" data-car="ValleyCar" data-secret="1" data-style="Precision, Tight, Platform" data-unlock="16" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Swamp Of Sorrows -->
+                <frame pos="42.89 -23.03" data-mapuid="3QAI3e38MF7CA94dGfTR2HQARD3" data-trailer="https://www.youtube.com/watch?v=f-0-5rKXsUo" data-location="Russia" data-car="CanyonCar" data-secret="1" data-style="Fullspeed, Offroad" data-unlock="24" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Jungle Of The Setting Sun -->
+                <frame pos="40.14 -85.45" data-mapuid="420oxrqDl6RDaMIQF969GsSOgF6" data-trailer="https://www.youtube.com/watch?v=go2gsZz74no" data-location="Africa, Madagascar" data-car="LagoonCar" data-secret="1" data-style="Offroad, Fullspeed" data-unlock="24" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- The Biofarm -->
+                <frame pos="-91.93 -40.78" data-mapuid="gZTMJ9yHCXZFQNmciCfsW0devee" data-trailer="https://www.youtube.com/watch?v=W_PtUv3Glog" data-location="USA, Colorado" data-car="CanyonCar" data-secret="1" data-style="Offroad, Fullspeed" data-unlock="32" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Sky Net -->
+                <frame pos="-132.06 -17.52" data-mapuid="UJbNzVWI0v_mx0DPQsmr0EIFQnb" data-trailer="https://www.youtube.com/watch?v=CurPKUPKHzQ" data-location="USA, Alaska" data-car="StadiumCar" data-secret="1" data-style="Fullspeed, Nodrift" data-unlock="32" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Metropolis -->
+                <frame pos="99.53 -94.79" data-mapuid="BQBJicP5twORuaF3JXpRkQlcXIh" data-trailer="https://www.youtube.com/watch?v=wUcbs5SGXCw" data-location="Australia, Perth" data-car="LagoonCar" data-secret="1" data-style="Fullspeed, Platform" data-unlock="40" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Upstream -->
+                <frame pos="92.41 -58.68" data-mapuid="OBEZ97UMcXasFLiqLfRaPm3wY91" data-trailer="https://www.youtube.com/watch?v=lIgS_DeS53Q" data-location="Vietnam" data-car="ValleyCar" data-secret="1" data-style="Fullspeed, Precision, Tight" data-unlock="40" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Altima -->
+                <frame pos="93.54 -45.52" data-mapuid="txuUnyAR_p5V_uop31PaoibbU26" data-trailer="https://www.youtube.com/watch?v=uMsfsZA3Qvk" data-location="China" data-car="CanyonCar" data-secret="1" data-style="Fullspeed, Tech, Platform" data-unlock="48" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Augmented Reality -->
+                <frame pos="-39.33 -87.60" data-mapuid="gzkrRYRd9AWTqACJGqWGwwGaMcm" data-trailer="https://www.youtube.com/watch?v=mvWEmtJIrH0" data-location="Brazil, Sao Paulo" data-car="StadiumCar" data-secret="1" data-style="Fullspeed, Platform, Nodrift" data-unlock="48" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Cargo Isles -->
+                <frame pos="-66.52 -49.50" data-mapuid="o6SOwSGUylfbTROCOHqTm_eEkDe" data-trailer="https://www.youtube.com/watch?v=Unybgt-dclo" data-location="Bahamas" data-car="LagoonCar" data-secret="1" data-style="Fullspeed" data-unlock="56" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Zenlands -->
+                <frame pos="1.29 -31.75" data-mapuid="2E8U5zKkYv_GyDoGyEjzqxQt1Lb" data-trailer="https://www.youtube.com/watch?v=ocsFFn0hoD4" data-location="Europe, France" data-car="ValleyCar" data-secret="1" data-style="Offroad, Fullspeed" data-unlock="56" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Desert Catacombs -->
+                <frame pos="-7.28 -53.02" data-mapuid="CG12yY4wUAqiVSRXzJjFP6CWmfi" data-trailer="https://www.youtube.com/watch?v=WGtBMnGZF7g" data-location="Africa, Mauritania" data-car="StadiumCar" data-secret="1" data-unlock="64" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Raven Island -->
+                <frame pos="-63.93 -106.57" data-mapuid="7WW9Lzx5LidyV0JV_8CbzojfEmk" data-trailer="https://www.youtube.com/watch?v=wLosdUqC3V0" data-location="South America, Chile" data-car="LagoonCar" data-secret="1" data-style="Offroad, Fullspeed" data-unlock="64" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Toxic Foundry -->
+                <frame pos="76.55 -26.24" data-mapuid="gzJ0EVAz71xL39gr7uIGHO6k0H1" data-trailer="https://www.youtube.com/watch?v=OxFn-x6olO8" data-location="Russia" data-car="CanyonCar" data-secret="1" data-style="Fullspeed, Platform, Tech" data-unlock="72" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Xenon Station -->
+                <frame pos="-36.41 -10.33" data-mapuid="v8blcMwxvpT62rUTIKs3eOATvQf" data-trailer="https://www.youtube.com/watch?v=O7qkyQCqyfE" data-location="Orbit above Greenland" data-car="StadiumCar" data-secret="1" data-style="Fullspeed, Nodrift" data-unlock="72" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Zenith -->
+                <frame pos="55.35 -33.13" data-mapuid="lSw0W6WMb13k_RhL1qUlQ1HIN1e" data-trailer="https://www.youtube.com/watch?v=7rRGwTGBLWo" data-location="Kazakhstan" data-car="ValleyCar" data-secret="1" data-unlock="80" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Fortress Of The Legends -->
+                <frame pos="17.48 -79.79" data-mapuid="ajwMsBW_crWC_iwmTnDQjlJHara" data-trailer="https://www.youtube.com/watch?v=NwVUSQDUE2Y" data-location="Africa, Angola" data-car="LagoonCar" data-secret="1" data-style="Brake, Platform" data-unlock="80" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Trinity Of Spectrum -->
+                <frame pos="-98.72 -41.39" data-mapuid="BETU0u7eWzwE3xF3HzZTMwcIl86" data-trailer="https://www.youtube.com/watch?v=0C4PsPqxyfE" data-location="USA, Los Angeles" data-car="StadiumCar" data-secret="1" data-style="Tech" data-unlock="88" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Tempest Rocks -->
+                <frame pos="13.43 -36.49" data-mapuid="FUwKmAszyFCLSxO4RMedImJSFS1" data-trailer="https://www.youtube.com/watch?v=HvbcSyUbF7M" data-location="Europe, Italy" data-car="CanyonCar" data-secret="1" data-style="Fullspeed, Tech" data-unlock="88" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Tokyo -->
+                <frame pos="119.28 -40.63" data-mapuid="qgAYPF6PGhCnfbMSrGHHvl_Cug1" data-trailer="https://www.youtube.com/watch?v=1aeh065po4k" data-location="Japan, Tokyo" data-car="CanyonCar" data-secret="1" data-style="Tech, Fullspeed, Platform" data-unlock="96" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Forest Tribe -->
+                <frame pos="-47.74 -96.16" data-mapuid="e6ribk2a6jbS0ty0gL2bjBvFExg" data-trailer="https://www.youtube.com/watch?v=Y7Qr8pt23Yg" data-location="South America, Uruguay" data-car="ValleyCar" data-secret="1" data-style="Offroad, Brake" data-unlock="96" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Castle On The Jade Peak -->
+                <frame pos="7.93 -31.45" data-mapuid="UP6i7J9FUXaxymirvtv_CmFfJO1" data-trailer="https://www.youtube.com/watch?v=T0hwzbPPR1E" data-location="Europe, Switzerland" data-car="ValleyCar" data-secret="1" data-style="Offroad, Gravel" data-unlock="104" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Wetlands -->
+                <frame pos="98.24 -66.18" data-mapuid="F0K6gX67q7uh0DaX68uBfdvype2" data-trailer="https://www.youtube.com/watch?v=93GN9X0YN78" data-location="Malaysia" data-car="LagoonCar" data-secret="1" data-style="Fullspeed, Wood" data-unlock="104" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Glacial Cavern -->
+                <frame pos="-16.02 -17.22" data-mapuid="sPn6o4YBm2kiGFLUrY8VNKabQu7" data-trailer="https://www.youtube.com/watch?v=gudOkakbOmY" data-location="Iceland" data-car="StadiumCar" data-secret="1" data-style="Fullspeed" data-unlock="112" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- The Portal -->
+                <frame pos="144.69 -106.11" data-mapuid="Q5bBcyZqKLSBShoBF3jQl7aSZbf" data-trailer="https://www.youtube.com/watch?v=8_BTUPYh6rs" data-location="New Zealand" data-car="LagoonCar" data-secret="1" data-style="Fullspeed, Platform" data-unlock="112" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Oil Processing Rig -->
+                <frame pos="65.71 -94.94" data-mapuid="ejGj9aFoPyGweyAxvCTC17V9Hik" data-trailer="https://www.youtube.com/watch?v=b_vw47u_49E" data-location="Indian Ocean" data-car="CanyonCar" data-secret="1" data-style="Fullspeed, Tech" data-unlock="120" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Simulation Cube -->
+                <frame pos="101.64 -48.89" data-mapuid="iHT2VUImhNVig3wa89oNpTtXdg4" data-trailer="https://www.youtube.com/watch?v=dkNWBj7yUqM" data-location="China" data-car="LagoonCar" data-secret="1" data-style="Rollercoaster, Fullspeed" data-unlock="120" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Duplex -->
+                <frame pos="88.53 -68.16" data-mapuid="kh4Txjv4YkcSQBL0syOnjI1Zkw3" data-trailer="https://www.youtube.com/watch?v=93PmXUTFEj0" data-location="Singapore" data-car="StadiumCar" data-secret="1" data-style="Fullspeed, Nodrift" data-unlock="128" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Shadowhunter -->
+                <frame pos="22.17 -47.97" data-mapuid="iw6T3N6yyVmVLmoUigvnOvuzcc9" data-trailer="https://www.youtube.com/watch?v=S-dHJGWs9X0" data-location="Africa, Egypt" data-car="LagoonCar" data-secret="1" data-style="Fullspeed, Tech, Offroad" data-unlock="128" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Underground Research Facility -->
+                <frame pos="87.88 -13.70" data-mapuid="pcUs6xoYKY_FiY4BZf_wI2OD_x8" data-trailer="https://www.youtube.com/watch?v=AFqpJHh9KIs" data-location="Russia" data-car="CanyonCar" data-secret="1" data-style="Fullspeed, Tech" data-unlock="136" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Temple At Azure Summit -->
+                <frame pos="-3.24 -23.95" data-mapuid="8yi16qMhle9JVOf1JAhtkeltEYh" data-trailer="https://www.youtube.com/watch?v=Wwf5KlV1pbc" data-location="United Kingdom, Scotland" data-car="ValleyCar" data-secret="1" data-style="Platform" data-unlock="136" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Hong Kong District -->
+                <frame pos="96.78 -51.34" data-mapuid="PINMK3Lia630fD4OS13P_YyRygc" data-trailer="https://www.youtube.com/watch?v=xoQp5Ucb2kw" data-location="Hong Kong" data-car="LagoonCar" data-secret="1" data-style="Handbrake, Drift, Platform" data-unlock="144" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Kiribati -->
+                <frame pos="146.14 -70.77" data-mapuid="l656czpY_cuFdowrpvBteTHoQA4" data-trailer="https://www.youtube.com/watch?v=Y3PtXEZ9zeE" data-location="Pacific Ocean, Kiribati" data-car="CanyonCar" data-secret="1" data-style="Fullspeed, Tech" data-unlock="144" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Planetarium -->
+                <frame pos="32.21 -38.02" data-mapuid="V_SjT2HAmznYoRSUpNwpLNGLGN7" data-trailer="https://www.youtube.com/watch?v=nZSgjFf9j9g" data-location="Turkey" data-car="StadiumCar" data-secret="1" data-style="Fullspeed, Nodrift, Tech" data-unlock="152" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Infested Sewers -->
+                <frame pos="-75.58 -35.58" data-mapuid="o7Q6iUOxmQtTm2sNUcyQyL8HVv5" data-trailer="https://www.youtube.com/watch?v=ZTrDzC83R5c" data-location="USA, Chicago" data-car="ValleyCar" data-secret="1" data-style="Precision, Tight, Brake" data-unlock="152" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Timeless Mist -->
+                <frame pos="-56.97 -73.98" data-mapuid="EsPF3q3dVmjsISzNSRSI8DFDep8" data-trailer="https://www.youtube.com/watch?v=UTR4ZGA3G30" data-location="Brazil, Amazonas" data-car="LagoonCar" data-secret="1" data-style="Rollercoaster, Fullspeed" data-unlock="160" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Tomb Of White Serpent -->
+                <frame pos="11.65 -70.00" data-mapuid="JTuklS_vYqGojPPNGd8FdcOrtr3" data-trailer="https://www.youtube.com/watch?v=mT9verdUWlQ" data-location="Africa, Kongo" data-car="CanyonCar" data-secret="1" data-style="Fullspeed, Offroad, Tech" data-unlock="160" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Sanctuary Of Elements -->
+                <frame pos="67.00 -51.64" data-mapuid="0MOBzvFck6RTi8erVfL07_tBxa7" data-trailer="https://www.youtube.com/watch?v=LQeL6Qv6K3I" data-location="India" data-car="LagoonCar" data-secret="1" data-style="Fullspeed, Platform" data-unlock="168" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Astral Rift -->
+                <frame pos="22.82 -16.61" data-mapuid="f4rWWXixebbz901VMEkbmmJiI32" data-trailer="https://www.youtube.com/watch?v=Nk2s_-aOsOY" data-location="Europe, Finland" data-car="ValleyCar" data-secret="1" data-style="Offroad, Fullspeed" data-unlock="168" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Shattered Worlds -->
+                <frame pos="100.67 -71.99" data-mapuid="GLZ7pHW53gQWAfElr_duOAErlSa" data-trailer="https://www.youtube.com/watch?v=ITKNGPulf9M" data-location="Indonesia" data-car="LagoonCar" data-secret="1" data-style="Fullspeed, Offroad, Rollercoaster" data-unlock="176" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Dystopia 2050 -->
+                <frame pos="-64.09 -38.48" data-mapuid="UK1CAfU1BB2gLPexSuGZRskKETa" data-trailer="https://www.youtube.com/watch?v=5Ign-7u_n4U" data-location="USA, New York" data-car="StadiumCar" data-secret="1" data-style="Tech" data-unlock="176" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Ocean Vortex -->
+                <frame pos="-36.90 -45.83" data-mapuid="rmw9AuOLxv6gsoycK6oL1VOrkMl" data-trailer="https://www.youtube.com/watch?v=5OEMyrD4aLk" data-location="Atlantic Ocean" data-car="LagoonCar" data-secret="1" data-style="Fullspeed, Rollercoaster, Wood" data-unlock="184" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Echoing Caves -->
+                <frame pos="-90.15 -20.58" data-mapuid="W2hoVPEqV6hVYMtBtklmf2GLRg6" data-trailer="https://www.youtube.com/watch?v=5JDgpbklnlo" data-location="Canada" data-car="CanyonCar" data-secret="1" data-style="Fullspeed, Tech, Wood" data-unlock="184" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- The Ancient Ruins -->
+                <frame pos="8.90 -18.75" data-mapuid="xprl_Xc8SBR835UW357OCoHNgmj" data-trailer="https://www.youtube.com/watch?v=msUp2h9dUcI" data-location="Europe, Norway" data-car="ValleyCar" data-secret="1" data-style="Offroad, Platform" data-unlock="192" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Botanical Gardens -->
+                <frame pos="-5.34 -37.72" data-mapuid="zA906S0ZRgGed5UAmE93agMUQVh" data-trailer="https://www.youtube.com/watch?v=seLXZuNPetE" data-location="Europe, Spain" data-car="StadiumCar" data-secret="1" data-style="Fullspeed, Tech" data-unlock="192" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Enymultek 2145 -->
+                <frame pos="109.41 -40.47" data-mapuid="Y8WavMgkTn1Vq1rrLtBXryD0Qd7" data-trailer="https://www.youtube.com/watch?v=YGQ_pcO52hc" data-location="South Korea" data-car="ValleyCar" data-secret="1" data-style="Fullspeed, Tech, Platform" data-unlock="200" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Singularity -->
+                <frame pos="47.42 -49.50" data-mapuid="oWpf2AcOYpif5sT_6EcYZEaR1ab" data-trailer="https://www.youtube.com/watch?v=je2prxbxEhM" data-location="UAE, Dubai" data-car="LagoonCar" data-secret="1" data-style="Fullspeed" data-unlock="200" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+                <!-- Atlantic City -->
+                <frame pos="-56.85 -54.70" data-mapuid="ZRMy2gjqz7D0EFRPKS0lNeL6OXc" data-trailer="https://www.youtube.com/watch?v=IucPjOrC6W0" data-location="Puerto Rico" data-car="LagoonCar" data-secretreward="1" data-style="Platform, Brake" data-unlock="0" hidden="1">
+                    <frameinstance modelid="FramemodelWorldDiamond"/>
+                </frame>
+            </frame>
+        </frame>
+        <frame pos="0 -1.5" z-index="1" clip="1" clipsizen="320 130" clipposn="0 25">
+            <frame id="FrameCampaignGrid" pos="0 80">
+                <frame z-index="2" pos="0 -13" clip="1" clipsizen="309 106" clipposn="0 -53.25" scroll="1" scrollgrid="0 11" scrollmax="0 58.75" id="FrameCampaign">
                     <frame>
-                        <label pos="20 0" z-index="0" size="30 4" text="Difficulty" textsize="2.5" valign="center2" textfont="RajdhaniMono" halign="center" textprefix="$t"/>
-                        <label pos="55 0" z-index="0" size="30 4" text="Quality" textsize="2.5" valign="center2" textfont="RajdhaniMono" halign="center" textprefix="$t"/>
-                        <frame pos="0 -5" id="FrameRatingsCars">
-                            <label pos="0 0" z-index="0" size="20 4" text="CanyonCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
-                            <label pos="0 -5" z-index="0" size="20 4" text="StadiumCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
-                            <label pos="0 -10" z-index="0" size="20 4" text="ValleyCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
-                            <label pos="0 -15" z-index="0" size="20 4" text="LagoonCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
-                            <label pos="0 -20" z-index="0" size="20 4" text="TrafficCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
-                            <label pos="0 -25" z-index="0" size="20 4" text="DesertCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
-                            <label pos="0 -30" z-index="0" size="20 4" text="SnowCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
-                            <label pos="0 -35" z-index="0" size="20 4" text="RallyCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
-                            <label pos="0 -40" z-index="0" size="20 4" text="IslandCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
-                            <label pos="0 -45" z-index="0" size="20 4" text="BayCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
-                            <label pos="0 -50" z-index="0" size="20 4" text="CoastCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
-                        </frame>
-                        <frameinstance id="FrameDifficultyRatings" modelid="FramemodelRating" pos="2.5 -4.75" />
-                        <frameinstance id="FrameQualityRatings" modelid="FramemodelRating" pos="37.5 -4.75" />
-                        <frame id="FrameStars" pos="40 -4.5" z-index="1">
-                            <quad pos="0 0" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
-                            <quad pos="0 -5" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
-                            <quad pos="0 -10" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
-                            <quad pos="0 -15" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
-                            <quad pos="0 -20" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
-                            <quad pos="0 -25" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
-                            <quad pos="0 -30" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
-                            <quad pos="0 -35" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
-                            <quad pos="0 -40" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
-                            <quad pos="0 -45" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
-                            <quad pos="0 -50" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
-                        </frame>
+                        <quad pos="0 0" z-index="-1" size="309 33" halign="center" scriptevents="1" style="Bgs1" substyle="BgWindow4" opacity="0.75" />
+                        <frameinstance modelid="FramemodelMapGroup" pos="-115 -9" />
+                        <frameinstance modelid="FramemodelMapGroup" pos="-38.25 -9" />
+                        <frameinstance modelid="FramemodelMapGroup" pos="38.25 -9" />
+                        <frameinstance modelid="FramemodelMapGroup" pos="115 -9" />
+                        <quad hidden="1" />
                     </frame>
-                    <frame pos="100 0">
-                        <frame id="FrameCars">
-                            <label pos="-22.5 0" z-index="0" size="45 5" text="CanyonCar" textsize="2.5" valign="center2" textfont="RajdhaniMono"/>
-                            <label pos="22.5 0" z-index="0" size="45 5" text="StadiumCar" textsize="2.5" valign="center2" textfont="RajdhaniMono"/>
-                            <label pos="67.5 0" z-index="0" size="45 5" text="ValleyCar" textsize="2.5" valign="center2" textfont="RajdhaniMono"/>
-                            <label pos="112.5 0" z-index="0" size="45 5" text="LagoonCar" textsize="2.5" valign="center2" textfont="RajdhaniMono"/>
-                            <label pos="157.5 0" z-index="0" size="45 5" text="TrafficCar" textsize="2.5" valign="center2" textfont="RajdhaniMono"/>
-                            <label pos="202.5 0" z-index="0" size="45 5" text="HighlandsCar?" textsize="2.5" valign="center2" textfont="RajdhaniMono"/>
-                        </frame>
-                        <frame id="FrameRanks">
-                            <label pos="19 -0.1" z-index="0" size="45 5" text="-/-" textsize="1.5" halign="right" valign="center2" textfont="OswaldMono"/>
-                            <label pos="64 -0.1" z-index="0" size="45 5" text="-/-" textsize="1.5" halign="right" valign="center2" textfont="OswaldMono"/>
-                            <label pos="109 -0.1" z-index="0" size="45 5" text="-/-" textsize="1.5" halign="right" valign="center2" textfont="OswaldMono"/>
-                            <label pos="154 -0.1" z-index="0" size="45 5" text="-/-" textsize="1.5" halign="right" valign="center2" textfont="OswaldMono"/>
-                            <label pos="199 -0.1" z-index="0" size="45 5" text="-/-" textsize="1.5" halign="right" valign="center2" textfont="OswaldMono"/>
-                            <label pos="244 -0.1" z-index="0" size="45 5" text="-/-" textsize="1.5" halign="right" valign="center2" textfont="OswaldMono"/>
-                        </frame>
-                        <frame id="FrameValidations" pos="0 -5">
-                            <label pos="-22.5 0" z-index="0" size="44 5" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1"/>
-                            <label pos="22.5 0" z-index="0" size="44 8" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1"/>
-                            <label pos="67.5 0" z-index="0" size="44 8" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1"/>
-                            <label pos="112.5 0" z-index="0" size="44 8" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1"/>
-                            <label pos="157.5 0" z-index="0" size="44 8" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1"/>
-                            <label pos="202.5 0" z-index="0" size="44 8" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1"/>
-                        </frame>
-                        <frame id="FrameLeaderboards" pos="0 -10.25">
-                            <frameinstance modelid="FramemodelLeaderboard" pos="-22.5 0" />
-                            <frameinstance modelid="FramemodelLeaderboard" pos="22.5 0" />
-                            <frameinstance modelid="FramemodelLeaderboard" pos="67.5 0" />
-                            <frameinstance modelid="FramemodelLeaderboard" pos="112.5 0" />
-                            <frameinstance modelid="FramemodelLeaderboard" pos="157.5 0" />
-                            <frameinstance modelid="FramemodelLeaderboard" pos="202.5 0" hidden="1" />
-                        </frame>
+                    <frame pos="0 -33">
+                        <quad pos="0 0" z-index="-1" size="309 33" halign="center" scriptevents="1" style="Bgs1" substyle="BgWindow4" opacity="0.75" colorize="0F0" />
+                        <frameinstance modelid="FramemodelMapGroup" pos="-115 -9" />
+                        <frameinstance modelid="FramemodelMapGroup" pos="-38.25 -9" />
+                        <frameinstance modelid="FramemodelMapGroup" pos="38.25 -9" />
+                        <frameinstance modelid="FramemodelMapGroup" pos="115 -9" />
+                        <quad hidden="1" />
                     </frame>
-                </frame>
-                <frame pos="290 0">
-                    <frame pos="0 -2">
-                        <quad size="35 8" style="Bgs1" substyle="BgCardList" halign="center" modulatecolor="258"/>
-                        <quad size="35 7.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="258" styleselected="1" id="QuadTM2Cars"/>
-                        <quad pos="-12.5 -4" z-index="2" size="6 6" halign="center" valign="center" image="file://Media/Images/Cars/CanyonCar.png"/>
-                        <quad pos="-6.25 -4" z-index="2" size="6 6" halign="center" valign="center" image="file://Media/Images/Cars/StadiumCar.png"/>
-                        <quad pos="0 -4" z-index="2" size="6 6" halign="center" valign="center" image="file://Media/Images/Cars/ValleyCar.png"/>
-                        <quad pos="6.25 -4" z-index="2" size="6 6" halign="center" valign="center" image="file://Media/Images/Cars/LagoonCar.png"/>
-                        <quad pos="12.5 -4" z-index="2" size="6 6" halign="center" valign="center" image="file://Media/Images/Cars/TrafficCar.png"/>
+                    <frame pos="0 -66">
+                        <quad pos="0 0" z-index="-1" size="309 33" halign="center" scriptevents="1" style="Bgs1" substyle="BgWindow4" opacity="0.75" colorize="00F" />
+                        <frameinstance modelid="FramemodelMapGroup" pos="-115 -9" />
+                        <frameinstance modelid="FramemodelMapGroup" pos="-38.25 -9" />
+                        <frameinstance modelid="FramemodelMapGroup" pos="38.25 -9" />
+                        <frameinstance modelid="FramemodelMapGroup" pos="115 -9" />
+                        <quad hidden="1" />
                     </frame>
-                    <frame pos="0 -10">
-                        <quad size="35 8" style="Bgs1" substyle="BgCardList" halign="center" modulatecolor="258"/>
-                        <quad size="35 7.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="258" id="QuadTMUFCars"/>
-                        <quad pos="-13 -4" z-index="2" size="5 5" halign="center" valign="center" image="file://Media/Images/Cars/DesertCar.png"/>
-                        <quad pos="-7.75 -4" z-index="2" size="5 5" halign="center" valign="center" image="file://Media/Images/Cars/SnowCar.png"/>
-                        <quad pos="-2.75 -4" z-index="2" size="5 5" halign="center" valign="center" image="file://Media/Images/Cars/RallyCar.png"/>
-                        <quad pos="2.75 -4" z-index="2" size="5 5" halign="center" valign="center" image="file://Media/Images/Cars/IslandCar.png"/>
-                        <quad pos="7.75 -4" z-index="2" size="5 5" halign="center" valign="center" image="file://Media/Images/Cars/BayCar.png"/>
-                        <quad pos="13 -4" z-index="2" size="5 5" halign="center" valign="center" image="file://Media/Images/Cars/CoastCar.png"/>
+                    <frame pos="0 -99">
+                        <quad pos="0 0" z-index="-1" size="309 33" halign="center" scriptevents="1" style="Bgs1" substyle="BgWindow4" opacity="0.75" colorize="F00" />
+                        <frameinstance modelid="FramemodelMapGroup" pos="-115 -9" />
+                        <frameinstance modelid="FramemodelMapGroup" pos="-38.25 -9" />
+                        <frameinstance modelid="FramemodelMapGroup" pos="38.25 -9" />
+                        <frameinstance modelid="FramemodelMapGroup" pos="115 -9" />
+                        <quad hidden="1" />
                     </frame>
-                    <frame pos="0 -20">
-                        <quad size="35 8" style="Bgs1" substyle="BgCardList" halign="center" modulatecolor="258"/>
-                        <quad size="35 7.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="258" id="QuadLeaderboardZone"/>
-                        <label id="LabelLeaderboardZone" pos="0 -4.25" z-index="2" size="33 8" text="World" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t"/>
-                    </frame>
-                    <frame pos="0 -30">
-                        <quad size="35 8" style="Bgs1" substyle="BgTitle" halign="center" opacity="0.7" colorize="F00" z-index="1"/>
-                        <quad size="35 7.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="F00" id="QuadBack"/>
-                        <label pos="0 -4.25" z-index="2" size="35 8" text="Back to menu" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t"/>
+                    <frame pos="0 -132">
+                        <quad pos="0 0" z-index="-1" size="309 33" halign="center" scriptevents="1" style="Bgs1" substyle="BgWindow4" opacity="0.75" colorize="111" />
+                        <frameinstance modelid="FramemodelMapGroup" pos="-115 -9" />
+                        <frameinstance modelid="FramemodelMapGroup" pos="-38.25 -9" />
+                        <frameinstance modelid="FramemodelMapGroup" pos="38.25 -9" />
+                        <frameinstance modelid="FramemodelMapGroup" pos="115 -9" />
+                        <quad hidden="1" />
                     </frame>
                 </frame>
             </frame>
         </frame>
+        <frame pos="0 -1.5" z-index="2" clip="1" clipsizen="320 50" clipposn="0 -65">
+            <frame pos="-155 -41" id="FrameMapOverview">
+                <quad z-index="0" size="310 40" style="Bgs1" substyle="BgCardList"/>
+                <quad z-index="0" size="310 40" style="Bgs1" substyle="BgCardList"/>
+                <quad z-index="0" size="310 40" style="Bgs1" substyle="BgCardList"/>
+                <frame z-index="1">
+                    <frame pos="25 -5">
+                        <label id="LabelSelectedMapName" z-index="0" size="45 10" text="0" halign="center" textsize="9" style="TextCardRaceRank" textfont="OswaldMono" textprefix="$o" autonewline="0" maxline="1" hidden="0" scriptevents="1"/>
+                        <frame pos="0 -12.5">
+                            <quad size="45 12" style="Bgs1" substyle="BgTitle" halign="center" opacity=".5" modulatecolor="0F0"/>
+                            <quad id="QuadPlay" size="45 11.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125"/>
+                            <label pos="0 -6.25" z-index="1" size="45 10" text="Play" valign="center2" textfont="RajdhaniMono" halign="center" textsize="4" textprefix="$t"/>
+                        </frame>
+                        <frame pos="0 -25">
+                            <quad size="45 8" halign="center" style="Bgs1InRace" substyle="BgCard" modulatecolor="036" opacity=".9"/>
+                            <quad id="QuadExplore" size="45 7.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="258"/>
+                            <label pos="0 -4.25" z-index="1" size="45 8" text="Explore" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t"/>
+                        </frame>
+                    </frame>
+                    <frame pos="62.5 -3" scale="0.6">
+                        <frame>
+                            <label pos="20 0" z-index="0" size="30 4" text="Difficulty" textsize="2.5" valign="center2" textfont="RajdhaniMono" halign="center" textprefix="$t"/>
+                            <label pos="55 0" z-index="0" size="30 4" text="Quality" textsize="2.5" valign="center2" textfont="RajdhaniMono" halign="center" textprefix="$t"/>
+                            <frame pos="0 -5" id="FrameRatingsCars">
+                                <label pos="0 0" z-index="0" size="20 4" text="CanyonCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
+                                <label pos="0 -5" z-index="0" size="20 4" text="StadiumCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
+                                <label pos="0 -10" z-index="0" size="20 4" text="ValleyCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
+                                <label pos="0 -15" z-index="0" size="20 4" text="LagoonCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
+                                <label pos="0 -20" z-index="0" size="20 4" text="TrafficCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
+                                <label pos="0 -25" z-index="0" size="20 4" text="DesertCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
+                                <label pos="0 -30" z-index="0" size="20 4" text="SnowCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
+                                <label pos="0 -35" z-index="0" size="20 4" text="RallyCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
+                                <label pos="0 -40" z-index="0" size="20 4" text="IslandCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
+                                <label pos="0 -45" z-index="0" size="20 4" text="BayCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
+                                <label pos="0 -50" z-index="0" size="20 4" text="CoastCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
+                            </frame>
+                            <frameinstance id="FrameDifficultyRatings" modelid="FramemodelRating" pos="2.5 -4.75" />
+                            <frameinstance id="FrameQualityRatings" modelid="FramemodelRating" pos="37.5 -4.75" />
+                            <frame id="FrameStars" pos="40 -4.5" z-index="1">
+                                <quad pos="0 0" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
+                                <quad pos="0 -5" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
+                                <quad pos="0 -10" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
+                                <quad pos="0 -15" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
+                                <quad pos="0 -20" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
+                                <quad pos="0 -25" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
+                                <quad pos="0 -30" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
+                                <quad pos="0 -35" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
+                                <quad pos="0 -40" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
+                                <quad pos="0 -45" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
+                                <quad pos="0 -50" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
+                            </frame>
+                        </frame>
+                        <frame pos="100 0">
+                            <frame id="FrameCars">
+                                <label pos="-22.5 0" z-index="0" size="45 5" text="CanyonCar" textsize="2.5" valign="center2" textfont="RajdhaniMono"/>
+                                <label pos="22.5 0" z-index="0" size="45 5" text="StadiumCar" textsize="2.5" valign="center2" textfont="RajdhaniMono"/>
+                                <label pos="67.5 0" z-index="0" size="45 5" text="ValleyCar" textsize="2.5" valign="center2" textfont="RajdhaniMono"/>
+                                <label pos="112.5 0" z-index="0" size="45 5" text="LagoonCar" textsize="2.5" valign="center2" textfont="RajdhaniMono"/>
+                                <label pos="157.5 0" z-index="0" size="45 5" text="TrafficCar" textsize="2.5" valign="center2" textfont="RajdhaniMono"/>
+                                <label pos="202.5 0" z-index="0" size="45 5" text="HighlandsCar?" textsize="2.5" valign="center2" textfont="RajdhaniMono"/>
+                            </frame>
+                            <frame id="FrameRanks">
+                                <label pos="19 -0.1" z-index="0" size="45 5" text="-/-" textsize="1.5" halign="right" valign="center2" textfont="OswaldMono"/>
+                                <label pos="64 -0.1" z-index="0" size="45 5" text="-/-" textsize="1.5" halign="right" valign="center2" textfont="OswaldMono"/>
+                                <label pos="109 -0.1" z-index="0" size="45 5" text="-/-" textsize="1.5" halign="right" valign="center2" textfont="OswaldMono"/>
+                                <label pos="154 -0.1" z-index="0" size="45 5" text="-/-" textsize="1.5" halign="right" valign="center2" textfont="OswaldMono"/>
+                                <label pos="199 -0.1" z-index="0" size="45 5" text="-/-" textsize="1.5" halign="right" valign="center2" textfont="OswaldMono"/>
+                                <label pos="244 -0.1" z-index="0" size="45 5" text="-/-" textsize="1.5" halign="right" valign="center2" textfont="OswaldMono"/>
+                            </frame>
+                            <frame id="FrameValidations" pos="0 -5">
+                                <label pos="-22.5 0" z-index="0" size="44 5" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1"/>
+                                <label pos="22.5 0" z-index="0" size="44 8" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1"/>
+                                <label pos="67.5 0" z-index="0" size="44 8" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1"/>
+                                <label pos="112.5 0" z-index="0" size="44 8" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1"/>
+                                <label pos="157.5 0" z-index="0" size="44 8" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1"/>
+                                <label pos="202.5 0" z-index="0" size="44 8" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1"/>
+                            </frame>
+                            <frame id="FrameLeaderboards" pos="0 -10.25">
+                                <frameinstance modelid="FramemodelLeaderboard" pos="-22.5 0" />
+                                <frameinstance modelid="FramemodelLeaderboard" pos="22.5 0" />
+                                <frameinstance modelid="FramemodelLeaderboard" pos="67.5 0" />
+                                <frameinstance modelid="FramemodelLeaderboard" pos="112.5 0" />
+                                <frameinstance modelid="FramemodelLeaderboard" pos="157.5 0" />
+                                <frameinstance modelid="FramemodelLeaderboard" pos="202.5 0" hidden="1" />
+                            </frame>
+                        </frame>
+                    </frame>
+                    <frame pos="290 0">
+                        <frame pos="0 -2">
+                            <quad size="35 8" style="Bgs1" substyle="BgCardList" halign="center" modulatecolor="258"/>
+                            <quad size="35 7.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="258" styleselected="1" id="QuadTM2Cars"/>
+                            <quad pos="-12.5 -4" z-index="2" size="6 6" halign="center" valign="center" image="file://Media/Images/Cars/CanyonCar.png"/>
+                            <quad pos="-6.25 -4" z-index="2" size="6 6" halign="center" valign="center" image="file://Media/Images/Cars/StadiumCar.png"/>
+                            <quad pos="0 -4" z-index="2" size="6 6" halign="center" valign="center" image="file://Media/Images/Cars/ValleyCar.png"/>
+                            <quad pos="6.25 -4" z-index="2" size="6 6" halign="center" valign="center" image="file://Media/Images/Cars/LagoonCar.png"/>
+                            <quad pos="12.5 -4" z-index="2" size="6 6" halign="center" valign="center" image="file://Media/Images/Cars/TrafficCar.png"/>
+                        </frame>
+                        <frame pos="0 -10">
+                            <quad size="35 8" style="Bgs1" substyle="BgCardList" halign="center" modulatecolor="258"/>
+                            <quad size="35 7.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="258" id="QuadTMUFCars"/>
+                            <quad pos="-13 -4" z-index="2" size="5 5" halign="center" valign="center" image="file://Media/Images/Cars/DesertCar.png"/>
+                            <quad pos="-7.75 -4" z-index="2" size="5 5" halign="center" valign="center" image="file://Media/Images/Cars/SnowCar.png"/>
+                            <quad pos="-2.75 -4" z-index="2" size="5 5" halign="center" valign="center" image="file://Media/Images/Cars/RallyCar.png"/>
+                            <quad pos="2.75 -4" z-index="2" size="5 5" halign="center" valign="center" image="file://Media/Images/Cars/IslandCar.png"/>
+                            <quad pos="7.75 -4" z-index="2" size="5 5" halign="center" valign="center" image="file://Media/Images/Cars/BayCar.png"/>
+                            <quad pos="13 -4" z-index="2" size="5 5" halign="center" valign="center" image="file://Media/Images/Cars/CoastCar.png"/>
+                        </frame>
+                        <frame pos="0 -20">
+                            <quad size="35 8" style="Bgs1" substyle="BgCardList" halign="center" modulatecolor="258"/>
+                            <quad size="35 7.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="258" id="QuadLeaderboardZone"/>
+                            <label id="LabelLeaderboardZone" pos="0 -4.25" z-index="2" size="33 8" text="World" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t"/>
+                        </frame>
+                        <frame pos="0 -30">
+                            <quad size="35 8" style="Bgs1" substyle="BgTitle" halign="center" opacity="0.7" colorize="F00" z-index="1"/>
+                            <quad size="35 7.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="F00" id="QuadBack"/>
+                            <label pos="0 -4.25" z-index="2" size="35 8" text="Back to menu" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t"/>
+                        </frame>
+                    </frame>
+                </frame>
+            </frame>
+        </frame>
+        <frame z-index="110" id="FrameTooltip" hidden="1">
+            <quad pos="0 0" z-index="-1" size="43.5 6" style="Bgs1" substyle="BgCardOnline" colorize="000" id="QuadTooltip"/>
+            <label pos="2 -3.1" z-index="0" size="43.5 6" text="https://discord.envimix.gbx.tools" valign="center2" textsize="1.5" textfont="BiryaniDemiBold" id="LabelText"/>
+        </frame>
     </frame>
-	<frame z-index="110" id="FrameTooltip" hidden="1">
-		<quad pos="0 0" z-index="-1" size="43.5 6" style="Bgs1" substyle="BgCardOnline" colorize="000" id="QuadTooltip"/>
-		<label pos="2 -3.1" z-index="0" size="43.5 6" text="https://discord.envimix.gbx.tools" valign="center2" textsize="1.5" textfont="BiryaniDemiBold" id="LabelText"/>
-	</frame>
 </manialink>
