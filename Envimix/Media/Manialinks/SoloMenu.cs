@@ -3077,9 +3077,14 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         return true;
     }
 
+    private bool HasAllWorldMapsUnlocked()
+    {
+        return LocalUser.Login == "bigbang1112";
+    }
+
     private bool IsSecretRewardLocked(CMlFrame location)
     {
-        return location.DataAttributeGet("secretreward") == "1" && !WorldSecretsFound;
+        return location.DataAttributeGet("secretreward") == "1" && !WorldSecretsFound && !HasAllWorldMapsUnlocked();
     }
 
     private void UpdateWorldUnlocks(int revealDelay)
@@ -3135,7 +3140,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
 
             var unlock = TextLib.ToInteger(location.DataAttributeGet("unlock"));
 
-            if (unlock > points)
+            if (unlock > points && !HasAllWorldMapsUnlocked())
             {
                 if (nextUnlock == -1 || unlock < nextUnlock)
                 {
@@ -3507,7 +3512,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             }
 
             var mapUid = location.DataAttributeGet("mapuid");
-            if (WorldMapMedals.ContainsKey(mapUid) && WorldMapUnlocks[mapUid] <= WorldMedalPoints && !IsSecretRewardLocked(location))
+            if (WorldMapMedals.ContainsKey(mapUid) && (WorldMapUnlocks[mapUid] <= WorldMedalPoints || HasAllWorldMapsUnlocked()) && !IsSecretRewardLocked(location))
             {
                 unlockedMapUids.Add(mapUid);
             }
