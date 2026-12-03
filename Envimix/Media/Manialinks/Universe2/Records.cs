@@ -168,6 +168,22 @@ public class Records : CTmMlScriptIngame, IContext
         }
     }
 
+    private float GetToggleRotation()
+    {
+        if (PanelClosed)
+        {
+            return 180f;
+        }
+        return 0f;
+    }
+
+    private void AnimateToggleRotation()
+    {
+        // opacity is included so a flushed fade-in doesn't leave the arrow half transparent
+        AnimMgr.Flush(QuadToggleRecords);
+        AnimMgr.Add(QuadToggleRecords, $"<quad rot=\"{GetToggleRotation()}\" opacity=\"1\"/>", 250, CAnimManager.EAnimManagerEasing.QuadOut);
+    }
+
     private void TogglePanel()
     {
         if (!IsVisible())
@@ -178,10 +194,9 @@ public class Records : CTmMlScriptIngame, IContext
         PanelClosed = !PanelClosed;
         var persistent_RecordsPanelClosed = Persistent<bool>.For(LocalUser);
         persistent_RecordsPanelClosed.Set(PanelClosed);
-        QuadToggleRecords.RelativeRotation = 0;
+        AnimateToggleRotation();
         if (PanelClosed)
         {
-            QuadToggleRecords.RelativeRotation = 180;
             EndScrollbarDrag();
             AnimMgr.Flush(FrameRecordsPanel);
             AnimMgr.Add(FrameRecordsPanel, "<frame pos=\"-200 -10\"/>", 250, CAnimManager.EAnimManagerEasing.QuadOut);
@@ -409,6 +424,53 @@ public class Records : CTmMlScriptIngame, IContext
         }
     }
 
+    private void FadeInRecordRow(CMlFrame row, int startTime)
+    {
+        var background = (row.Controls[0] as CMlQuad)!;
+        var highlight = (row.GetFirstChild("QuadPlayerRecordHighlight") as CMlQuad)!;
+        var nicknameFrame = (row.GetFirstChild("FrameRecordNickname") as CMlFrame)!;
+        var labelNickname = (nicknameFrame.GetFirstChild("LabelNickname") as CMlLabel)!;
+        var labelRank = (row.GetFirstChild("LabelRank") as CMlLabel)!;
+        var labelTime = (row.GetFirstChild("LabelTime") as CMlLabel)!;
+
+        foreach (var quad in new[] { background, highlight })
+        {
+            AnimMgr.Flush(quad);
+            quad.Opacity = 0;
+        }
+        // target opacities match the record framemodel
+        AnimMgr.Add(background, "<quad opacity=\"0.65\"/>", startTime, 250, CAnimManager.EAnimManagerEasing.QuadOut);
+        AnimMgr.Add(highlight, "<quad opacity=\"0.2\"/>", startTime, 250, CAnimManager.EAnimManagerEasing.QuadOut);
+
+        foreach (var label in new[] { labelRank, labelNickname, labelTime })
+        {
+            AnimMgr.Flush(label);
+            label.Opacity = 0;
+            AnimMgr.Add(label, "<label opacity=\"1\"/>", startTime, 250, CAnimManager.EAnimManagerEasing.QuadOut);
+        }
+    }
+
+    // all rows fade in at once
+    private void AnimateRecordsIn()
+    {
+        AnimMgr.Flush(LabelRecordsStatus);
+        LabelRecordsStatus.Opacity = 0;
+        AnimMgr.Add(LabelRecordsStatus, "<label opacity=\"1\"/>", 250, CAnimManager.EAnimManagerEasing.QuadOut);
+
+        foreach (var rows in new[] { FrameTopRecords, FrameNearbyRecords })
+        {
+            foreach (var control in rows.Controls)
+            {
+                if (control is not CMlFrame row)
+                {
+                    continue;
+                }
+
+                FadeInRecordRow(row, Now);
+            }
+        }
+    }
+
     private void UpdateRequest()
     {
         var car = Netread<string>.For(GUIPlayer);
@@ -447,6 +509,8 @@ public class Records : CTmMlScriptIngame, IContext
 
         if (RecordsRequest is not null && RecordsRequest.IsCompleted)
         {
+            // only animate when the list was empty, refreshing shown records (e.g. after a new best time) stays in place
+            var wasEmpty = Response.Records.Length == 0;
             SEnvimaniaRecordsResponse response = new();
             if (RecordsRequest.StatusCode == 200 && response.FromJson(RecordsRequest.Result))
             {
@@ -458,9 +522,13 @@ public class Records : CTmMlScriptIngame, IContext
                 }
                 SetRecords(status);
             }
-            else if (Response.Records.Length == 0)
+            else if (wasEmpty)
             {
                 SetRecords("Could not load records");
+            }
+            if (wasEmpty)
+            {
+                AnimateRecordsIn();
             }
             Http.Destroy(RecordsRequest);
             RecordsRequest = null;
@@ -473,6 +541,13 @@ public class Records : CTmMlScriptIngame, IContext
         {
             AnimMgr.Flush(quad);
             quad.Opacity = 0;
+        }
+
+        // the flush may have interrupted a rotation, so snap the arrow to its final direction
+        QuadToggleRecords.RelativeRotation = GetToggleRotation();
+
+        foreach (var quad in new[] { QuadToggleRecordsBackground, QuadToggleRecords })
+        {
             AnimMgr.Add(quad, "<quad opacity=\"1\"/>", 250, CAnimManager.EAnimManagerEasing.QuadOut);
         }
     }
