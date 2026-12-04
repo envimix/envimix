@@ -397,14 +397,8 @@ public class EnvimixSolo : Envimix
 
                 foreach (var car in DisplayedCars)
                 {
-                    var scoreContext = $"{ScoreContextPrefix}{car}";
-                    var isDefaultCar = false;
-
-                    if (MapPlayerModelName == car)
-                    {
-                        scoreContext = ScoreContextPrefix;
-                        isDefaultCar = true;
-                    }
+                    var scoreContext = GetScoreContext(car);
+                    var isDefaultCar = MapPlayerModelName == car;
 
                     // currently validation key, should be something else, but it is needed to retrieve the validation for extra activity points anyway
                     // so wtf if this mess either way
@@ -608,18 +602,23 @@ public class EnvimixSolo : Envimix
         return Players[0];
     }
 
+    // Distribution branches return here the score context the records of the car on this map are stored in
+    private string GetScoreContext(string car)
+    {
+        if (MapPlayerModelName == car)
+        {
+            return ScoreContextPrefix;
+        }
+        return $"{ScoreContextPrefix}{car}";
+    }
+
     private void RequestPersonalGhosts()
     {
         foreach (var car in DisplayedCars)
         {
             // alternatively, fetch personal best from envimix webapi
 
-            var scoreContext = $"{ScoreContextPrefix}{car}";
-
-            if (MapPlayerModelName == car)
-            {
-                scoreContext = ScoreContextPrefix;
-            }
+            var scoreContext = GetScoreContext(car);
 
             var key = ConstructFilterKey(car);
             var task = ScoreMgr.Map_GetRecordGhost(null, Map.MapInfo.MapUid, scoreContext);
@@ -950,12 +949,7 @@ public class EnvimixSolo : Envimix
 
         var car = Netwrite<string>.For(player);
 
-        var scoreContext = $"{ScoreContextPrefix}{car.Get()}";
-
-        if (MapPlayerModelName == car.Get())
-        {
-            scoreContext = ScoreContextPrefix;
-        }
+        var scoreContext = GetScoreContext(car.Get());
 
         NewRecordTask = ScoreMgr.Map_SetNewRecord(null, Map.MapInfo.MapUid, scoreContext, ghost);
 

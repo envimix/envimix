@@ -677,9 +677,15 @@ public class EditorsMenu : CManiaAppTitleLayer, IContext
         return formatted;
     }
 
+    // Distribution branches return here the score context the records of the car are stored in
+    private string GetScoreContext(string car)
+    {
+        return $"{car}{ScoreContextPrefix}";
+    }
+
     private void SetTimeLabel(CMlLabel label, string car, string mapUid)
     {
-        var time = ScoreMgr.Map_GetRecord(null, mapUid, $"{car}{ScoreContextPrefix}");
+        var time = ScoreMgr.Map_GetRecord(null, mapUid, GetScoreContext(car));
 
         if (time < 0)
         {
