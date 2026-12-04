@@ -236,6 +236,8 @@ public class MainMenu : CManiaAppTitle, IContext
 
     public string ScoreContextPrefix = "";
     public string ScoreContextSuffix = "";
+    // Campaigns come in sets of one campaign per score context: the map's default car, if the distribution offers it, and every car
+    public int CampaignSetSize = 12;
 
     public ImmutableArray<string> Cars;
 
@@ -1281,7 +1283,7 @@ public class MainMenu : CManiaAppTitle, IContext
         RestoreRecordsRequest = Http.CreatePost($"{EnvimixWebAPI}/envimania/restore-records", "", $"Authorization: Bearer {EnvimixTurboUserToken}");
     }
 
-    // Distribution branches return here when the campaigns starting at index campaignSetNum * 12 were released (Unix seconds)
+    // Distribution branches return here when the campaigns starting at index campaignSetNum * CampaignSetSize were released (Unix seconds)
     // Validations are rewarded only in campaigns with a known release
     private string GetCampaignReleasedAt(int campaignSetNum)
     {
@@ -1298,9 +1300,9 @@ public class MainMenu : CManiaAppTitle, IContext
         var skillpointsTotal = 0;
         var activityPointsTotal = 0;
 
-        for (var i = 0; i < DataFileMgr.Campaigns.Count / 12; i++)
+        for (var i = 0; i < DataFileMgr.Campaigns.Count / CampaignSetSize; i++)
         {
-            var campaign = DataFileMgr.Campaigns[i * 12];
+            var campaign = DataFileMgr.Campaigns[i * CampaignSetSize];
 
             var campaignReleaseAt = GetCampaignReleasedAt(i);
 
