@@ -406,7 +406,7 @@ public class EnvimixSolo : Envimix
                     var key = $"{car}_0_{GetLaps()}";
                     var pbTime = ScoreMgr.Map_GetRecord(null, Map.MapInfo.MapUid, scoreContext);
 
-                    if (!EnableDefaultCar && pbTime != -1 && MapPlayerModelName != car)
+                    if (!EnableDefaultCar && IsDefaultCarUnlockable() && pbTime != -1 && MapPlayerModelName != car)
                     {
                         OverrideEnableDefaultCar = true;
                     }
@@ -669,21 +669,36 @@ public class EnvimixSolo : Envimix
         LeaderboardRequest = Http.CreateGet($"{EnvimixWebAPI}/envimania/records/{Map.MapInfo.MapUid}/{car.Get()}?gravity={gravity.Get()}&laps={GetLaps()}", false, $"Authorization: Bearer {envimixTurboUserToken.Get()}");
     }
 
+    // Distribution branches return false here when completing a different car must not unlock a disabled default car
+    private bool IsDefaultCarUnlockable()
+    {
+        return false;
+    }
+
+    private string GetDisabledCarMessage()
+    {
+        if (IsDefaultCarUnlockable())
+        {
+            return DisabledCarMessage;
+        }
+        return DefaultDisabledCarMessage;
+    }
+
     private bool TrySpawnEnvimixSoloPlayer(CTmPlayer player, bool frozen)
     {
         bool spawned;
 
         if (frozen)
         {
-            spawned = TrySpawnEnvimixPlayer(player, frozen, DisabledCarMessage);
+            spawned = TrySpawnEnvimixPlayer(player, frozen, GetDisabledCarMessage());
         }
         else if (CustomCountdown < 0)
         {
-            spawned = TrySpawnEnvimixPlayer(player, -1, DisabledCarMessage);
+            spawned = TrySpawnEnvimixPlayer(player, -1, GetDisabledCarMessage());
         }
         else
         {
-            spawned = TrySpawnEnvimixPlayer(player, Now + CustomCountdown, DisabledCarMessage);
+            spawned = TrySpawnEnvimixPlayer(player, Now + CustomCountdown, GetDisabledCarMessage());
         }
 
         SpawnPersonalGhost(player);
@@ -708,7 +723,7 @@ public class EnvimixSolo : Envimix
             spawned = SpawnEnvimixPlayer(player, car, Now + CustomCountdown);
         }
 
-        UpdateDisabledCarNotice(player, DisabledCarMessage);
+        UpdateDisabledCarNotice(player, GetDisabledCarMessage());
 
         SpawnPersonalGhost(player);
 

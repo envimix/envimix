@@ -107,7 +107,7 @@ public class Envimix : UniverseModeBase
     public bool EnableCustomCars = false;
 
     [Setting(As = "Enable default car", CallOnChange = nameof(UpdateDefaultCarAvailability))]
-    public bool EnableDefaultCar = true;
+    public bool EnableDefaultCar = false;
 
     [Setting(As = "* Enable Stadium envimix")]
     public bool EnableStadiumEnvimix = true; // Wrong usage can crash scripts
