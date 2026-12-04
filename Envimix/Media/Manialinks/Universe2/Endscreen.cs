@@ -199,6 +199,8 @@ public class Endscreen : CTmMlScriptIngame, IContext
     public CAudioSource AudioGold;
     public CAudioSource AudioNadeo;
     public CAudioSource AudioDuck;
+    // Distribution branches pick here the environment icons, loaded from Media/Images/Environments/{Environment}{EnvironmentImageVariant}.png
+    public string EnvironmentImageVariant = "";
 
     [Netread] public required Dictionary<string, int> Skillpoints { get; set; }
     [Netread] public required Dictionary<string, int> ActivityPoints { get; set; }
@@ -381,7 +383,7 @@ public class Endscreen : CTmMlScriptIngame, IContext
         SetSlidingText(FrameLabelMapName, Map.MapInfo.Name);
         LabelAuthor.Value = Map.MapInfo.AuthorNickName;
         LabelEnvironment.Value = Map.CollectionName;
-        QuadEnvironment.ChangeImageUrl($"file://Media/Images/Environments/{Map.CollectionName}TMT.png");
+        QuadEnvironment.ChangeImageUrl($"file://Media/Images/Environments/{Map.CollectionName}{EnvironmentImageVariant}.png");
 
         FrameDiscordUsers = new[] { FrameDiscordUser1, FrameDiscordUser2 };
 
