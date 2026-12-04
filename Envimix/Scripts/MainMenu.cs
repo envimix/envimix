@@ -235,6 +235,7 @@ public class MainMenu : CManiaAppTitle, IContext
     public CHttpRequest? TitleReleaseRequest;
 
     public string ScoreContextPrefix = "";
+    public string ScoreContextSuffix = "2";
 
     public ImmutableArray<string> Cars;
 
@@ -1169,9 +1170,9 @@ public class MainMenu : CManiaAppTitle, IContext
     }
 
     // Distribution branches return here the score context the records of the car on the map are stored in
-    private string GetScoreContext(CMapInfo mapInfo, string car, string prefix)
+    private string GetScoreContext(CMapInfo mapInfo, string car)
     {
-        return $"{car}2";
+        return $"{ScoreContextPrefix}{car}{ScoreContextSuffix}";
     }
 
     // Distribution branches list here the campaigns of their solo menu whose maps are submitted
@@ -1306,7 +1307,7 @@ public class MainMenu : CManiaAppTitle, IContext
                 {
                     foreach (var car in Cars)
                     {
-                        var scoreContext = GetScoreContext(mapInfo, car, ScoreContextPrefix);
+                        var scoreContext = GetScoreContext(mapInfo, car);
                         var isDefaultCar = IsDefaultCar(mapInfo, car);
 
                         var pbTime = ScoreMgr.Map_GetRecord(null, mapInfo.MapUid, scoreContext);

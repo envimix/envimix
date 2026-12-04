@@ -127,6 +127,7 @@ public class EnvimixSolo : Envimix
     [Netwrite] public bool ForceQuit { get; set; }
 
     public const string ScoreContextPrefix = "";
+    public const string ScoreContextSuffix = "2";
     public const string DisabledCarMessage = "Default car is disabled until completing a different car.";
 
     public bool EnqueuedRespawn;
@@ -605,7 +606,7 @@ public class EnvimixSolo : Envimix
     // Distribution branches return here the score context the records of the car on this map are stored in
     private string GetScoreContext(string car)
     {
-        return $"{car}2";
+        return $"{ScoreContextPrefix}{car}{ScoreContextSuffix}";
     }
 
     private void RequestPersonalGhosts()

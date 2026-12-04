@@ -15,6 +15,9 @@ public class ViewGhost : CTmMode, IContext
     [Setting(As = "Car")] public string Car = "";
     [Setting(As = "Ghost URL")] public string GhostUrl = "";
 
+    public const string ScoreContextPrefix = "";
+    public const string ScoreContextSuffix = "2";
+
     [Netwrite] public required int RaceStartTime { get; set; }
     [Netwrite] public required int CurrentNbLaps { get; set; }
 
@@ -59,7 +62,7 @@ public class ViewGhost : CTmMode, IContext
     // Distribution branches return here the score context the records of the car on this map are stored in
     private string GetScoreContext(string car)
     {
-        return $"{car}2";
+        return $"{ScoreContextPrefix}{car}{ScoreContextSuffix}";
     }
 
     // Distribution branches register their own vehicle items here

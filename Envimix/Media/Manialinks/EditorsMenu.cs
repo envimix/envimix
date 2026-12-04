@@ -40,6 +40,7 @@ public class EditorsMenu : CManiaAppTitleLayer, IContext
     public IList<string> ReplaySelectedFilePaths;
 
     public string ScoreContextPrefix = "";
+    public string ScoreContextSuffix = "2";
 
     public bool HoldScrollbar;
     public float HoldScrollbarPos;
@@ -677,15 +678,32 @@ public class EditorsMenu : CManiaAppTitleLayer, IContext
         return formatted;
     }
 
-    // Distribution branches return here the score context the records of the car are stored in
-    private string GetScoreContext(string car)
+    private string GetDefaultCar(CMapInfo mapInfo)
     {
-        return $"{car}2";
+        var mapDefaultCars = Local<Dictionary<string, string>>.For(LocalUser);
+        if (mapDefaultCars.Get().ContainsKey(mapInfo.MapUid))
+        {
+            return mapDefaultCars.Get()[mapInfo.MapUid];
+        }
+
+        // Maps without explicit metadata retain the legacy collection default.
+        return $"{mapInfo.CollectionName}Car";
     }
 
-    private void SetTimeLabel(CMlLabel label, string car, string mapUid)
+    private bool IsDefaultCar(CMapInfo mapInfo, string car)
     {
-        var time = ScoreMgr.Map_GetRecord(null, mapUid, GetScoreContext(car));
+        return car == GetDefaultCar(mapInfo);
+    }
+
+    // Distribution branches return here the score context the records of the car on the map are stored in
+    private string GetScoreContext(CMapInfo mapInfo, string car)
+    {
+        return $"{ScoreContextPrefix}{car}{ScoreContextSuffix}";
+    }
+
+    private void SetTimeLabel(CMlLabel label, string car, CMapInfo mapInfo)
+    {
+        var time = ScoreMgr.Map_GetRecord(null, mapInfo.MapUid, GetScoreContext(mapInfo, car));
 
         if (time < 0)
         {
