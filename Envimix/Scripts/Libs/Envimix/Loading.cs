@@ -97,6 +97,7 @@ public static class Loading
             "TIP: Submarine is a trick to gather as much speed as possible in the water. It is a technique used to overcome larger obstacles.",
             "TIP: Stars are manually-given ratings of interesting combinations. It's worth checking them out!",
             "FUN FACT: Nadeo Envimix is a challenge invented by Poutrel and MrLag in 2014.",
+            "FUN FACT: The red medal is called Duck Medal and refers to the riolu's record on the map.",
         };
 
         foreach (var tip in GetDistributionTips())
