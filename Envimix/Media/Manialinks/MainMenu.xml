@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<manialink version="3" xmlns="manialink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="manialink https://raw.githubusercontent.com/reaby/manialink-xsd/main/manialink_v3_ns.xsd">
+    <frame z-index="1">
+        <label pos="-158 -89" size="160 5" text="" textsize="2" valign="bottom" textcolor="F00" textfont="Oswald" id="LabelBanReason"/>
+        <frame pos="90 75" scale="1.2" id="FrameMainMenu">
+            <quad z-index="0" size="70 120" style="Bgs1" substyle="BgCardList" halign="center"/>
+            <quad z-index="0" size="70 120" style="Bgs1" substyle="BgCardList" halign="center"/>
+            <frame z-index="1">
+                <quad pos="0 -15" z-index="0" size="60 25" halign="center" valign="center" style="TitleLogos" substyle="Title" scale="0.9"/>
+                <label pos="30.5 -3" z-index="0" size="30 5" text="" textsize="1" textfont="OswaldMono" valign="center2" url="https://envimix.gbx.tools" style="TextCardMedium" />
+                <frame pos="0 -25">
+                    <quad size="65 15" style="Bgs1" substyle="BgTitle" halign="center" opacity=".5" modulatecolor="0F0"/>
+                    <quad size="65 14.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" id="QuadSolo"/>
+                    <label pos="0 -7.75" z-index="1" size="55 10" text="Play Solo" valign="center2" textfont="RajdhaniMono" halign="center" textsize="5" textprefix="$t"/>
+                </frame>
+                <frame pos="0 -41">
+                    <quad size="65 8" halign="center" style="Bgs1InRace" substyle="BgCard" modulatecolor="036" opacity=".9" />
+                    <quad id="QuadLeaderboards" size="65 7.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="258"/>
+                    <label pos="0 -4.25" z-index="1" size="55 8" text="Leaderboards" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t"/>
+                </frame>
+                <frame pos="0 -52">
+                    <quad size="65 25" style="Bgs1" substyle="BgCardList" halign="center" modulatecolor="258" opacity="0.9"/>
+                    <quad pos="0 -12.5" size="15 15" halign="center" valign="center" style="BgRaceScore2" substyle="SandTimer" class="LOADING" id="QuadTotdLoading" z-index="1"/>
+                    <label id="LabelTotdNotAvailable" pos="0 -12.5" z-index="1" size="55 5" text="in offline mode" halign="center" valign="center2" textfont="RajdhaniMono" autonewline="1" textprefix="Track of the Day not available " hidden="1"/>
+                    <frame z-index="1" hidden="1" id="FrameTotd">
+                    	<quad id="QuadTotd" size="65 24.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="258" />
+                    	<quad id="QuadTotdThumbnail" pos="-30 -12.25" z-index="1" size="20 20" valign="center"/>
+                    	<label id="LabelTotdName" pos="-7.2 -2.5" z-index="1" size="37 6" text="005" textfont="OswaldMono" textsize="5" />
+                    	<label id="LabelTotdEnv" pos="-7 -9.5" z-index="1" size="20 4" text="Canyon" textfont="RajdhaniMono" textsize="2" />
+                    	<label id="LabelTotdNextAt" pos="-7 -14.75" z-index="1" size="37 3" text="" textfont="RajdhaniMono" textsize="0.5" />
+                    	<label pos="-7 -20.5" z-index="1" size="37 10" text="Track of the Day" valign="center2" textfont="RajdhaniMono" textsize="2" textprefix="$t" />
+    				</frame>
+                </frame>
+                <frame pos="0 -80">
+                    <quad size="65 8" style="Bgs1" substyle="BgCardList" halign="center" modulatecolor="258" opacity=".9"/>
+                    <quad size="65 7.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="258" id="QuadLocal"/>
+                    <label pos="0 -4.25" z-index="1" size="55 8" text="Local Play" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t"/>
+                </frame>
+                <frame pos="0 -89">
+                    <quad size="65 8" style="Bgs1" substyle="BgCardList" halign="center" modulatecolor="258" opacity=".9"/>
+                    <quad size="65 7.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="258" id="QuadInternet"/>
+                    <label pos="0 -4.25" z-index="1" size="55 8" text="Online Play" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t"/>
+                </frame>
+                <frame pos="0 -98">
+                    <quad size="65 8" style="Bgs1" substyle="BgCardList" halign="center" modulatecolor="258" opacity=".9"/>
+                    <quad size="65 7.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="258" id="QuadEditor"/>
+                    <label pos="0 -4.25" z-index="1" size="55 8" text="Editors" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t"/>
+                </frame>
+                <frame pos="0 -110">
+                    <quad size="65 8" style="Bgs1" substyle="BgTitle" halign="center" opacity="0.7" colorize="F00" z-index="1"/>
+                    <quad size="65 7.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="F00" id="QuadQuit"/>
+                    <label pos="0 -4.25" z-index="2" size="35 8" text="Quit to ManiaPlanet" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t"/>
+                </frame>
+            </frame>
+            <frame pos="0 -120.5">
+                <quad z-index="0" size="70 6" style="Bgs1" substyle="BgCardList" halign="center" />
+                <quad z-index="0" size="70 6" style="Bgs1" substyle="BgCardList" halign="center" />
+                <quad pos="35 -2.5" z-index="1" size="28 8" style="TitleLogos" substyle="Author" valign="center" halign="right"/>
+                <label id="LabelBuild" pos="-32 -2.75" z-index="1" size="20 5" text="unknown build" valign="center" textsize="1" textfont="Oswald"/>
+            </frame>
+            <label pos="33 2.5" z-index="0" size="50 5" text="Support me on Ko-fi" style="TextButtonBig" scriptevents="1" valign="center2" textcolor="F42" textemboss="1" url="https://ko-fi.com/bigbang1112" textsize="0.5" halign="right" />
+            <label id="LabelRestoreRecords" pos="40 -13" z-index="-1" size="20 5" text="Restore records" halign="center" style="CardButtonSmall" scriptevents="1" rot="90" scale="0.7"/>
+            <label id="LabelSubmitTitle" pos="40 -39" z-index="-1" size="20 5" text="Submit title pack" halign="center" style="CardButtonSmall" scriptevents="1" rot="90" scale="0.7"/>
+            <label id="LabelSubmitCampaignMaps" pos="40 -65" z-index="-1" size="20 5" text="Submit campaign maps" halign="center" style="CardButtonSmall" scriptevents="1"  rot="90" scale="0.7"/>
+        </frame>
+    </frame>
+    <!-- Takes the back half of the depth range so the main menu stays in front of the solo menu layer -->
+    <frame z-index="0"/>
+</manialink>
