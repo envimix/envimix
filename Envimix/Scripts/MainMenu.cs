@@ -229,6 +229,7 @@ public class MainMenu : CManiaAppTitle, IContext
     public CHttpRequest? StatsSkillpointsRequest;
     public CHttpRequest? StatsActivityPointsRequest;
     public CHttpRequest? StatsCompletionRequest;
+    public int StatsRequestedAt = -1;
     public Dictionary<string, Dictionary<string, CHttpRequest>> LeaderboardRequests;
     public CHttpRequest? RestoreRecordsRequest;
     public CHttpRequest? TitleReleaseRequest;
@@ -851,6 +852,15 @@ public class MainMenu : CManiaAppTitle, IContext
         LayerCustomEvent(MainMenuLayer, "PlayMenuChanged", new[] { menu });
     }
 
+    private void RequestStats()
+    {
+        StatsRequestedAt = Now;
+        StatsGeneralRequest = Http.CreateGet($"{EnvimixWebAPI}/titles/{LoadedTitle.TitleId}/stats/general");
+        StatsSkillpointsRequest = Http.CreateGet($"{EnvimixWebAPI}/titles/{LoadedTitle.TitleId}/stats/skillpoints");
+        StatsActivityPointsRequest = Http.CreateGet($"{EnvimixWebAPI}/titles/{LoadedTitle.TitleId}/stats/activity-points");
+        StatsCompletionRequest = Http.CreateGet($"{EnvimixWebAPI}/titles/{LoadedTitle.TitleId}/stats/completion");
+    }
+
     private void SwitchToLeaderboards()
     {
         Log("Switching to Leaderboards...");
@@ -860,10 +870,17 @@ public class MainMenu : CManiaAppTitle, IContext
         LayerCustomEvent(LocalPlayMenuLayer, "AnimateClose", new[] { "" });
         LayerCustomEvent(OnlinePlayMenuLayer, "AnimateClose", new[] { "" });
         LayerCustomEvent(EditorsMenuLayer, "AnimateClose", new[] { "" });
+
+        // the solo menu may refresh the stats too, so they are only requested when they are older than a minute
+        if (StatsRequestedAt == -1 || Now - StatsRequestedAt > 60000)
+        {
+            RequestStats();
+        }
     }
 
     public bool PlayMapInProgress;
 
+    // Distribution branches decide here which campaigns of their solo menu can be played yet
     private bool IsCampaignAccessible(CCampaign campaign)
     {
         for (var i = 36; i < MathLib.Min(48, DataFileMgr.Campaigns.Count); i++)
@@ -896,6 +913,7 @@ public class MainMenu : CManiaAppTitle, IContext
         PlayMapInProgress = false;
     }
 
+    // Distribution branches return here the campaign selected in their solo menu
     private CCampaign GetCampaignForMaps()
     {
         var selectedCampaign = Local<string>.For(SoloMenuLayer.LocalPage);
@@ -1193,6 +1211,41 @@ public class MainMenu : CManiaAppTitle, IContext
         return $"{prefix}{car}";
     }
 
+    // Distribution branches list here the campaigns of their solo menu whose maps are submitted
+    private ImmutableArray<CCampaign> GetSubmittedCampaigns()
+    {
+        ImmutableArray<CCampaign> campaigns = new();
+        campaigns.Add(DataFileMgr.Campaigns[0]);
+        campaigns.Add(DataFileMgr.Campaigns[12]);
+        campaigns.Add(DataFileMgr.Campaigns[24]);
+        if (DataFileMgr.Campaigns.Count > 36)
+        {
+            campaigns.Add(DataFileMgr.Campaigns[36]);
+        }
+        return campaigns;
+    }
+
+    // Distribution branches name here the submitted campaigns, the main campaign has an empty name
+    private string GetCampaignName(CCampaign campaign)
+    {
+        if (campaign == DataFileMgr.Campaigns[12])
+        {
+            return "VR";
+        }
+
+        if (campaign == DataFileMgr.Campaigns[24])
+        {
+            return "VROffzone";
+        }
+
+        if (DataFileMgr.Campaigns.Count > 36 && campaign == DataFileMgr.Campaigns[36])
+        {
+            return "Opreax";
+        }
+
+        return "";
+    }
+
     private SMapInfo AddOpreaxMapMetadata(SMapInfo mapInfo)
     {
         var result = mapInfo;
@@ -1230,6 +1283,17 @@ public class MainMenu : CManiaAppTitle, IContext
         return result;
     }
 
+    // Distribution branches add here their own metadata to a submitted map
+    // An empty DefaultCar in the result cancels the submission
+    private SMapInfo AddDistributionMapMetadata(SMapInfo mapInfo)
+    {
+        if (mapInfo.Campaign == "Opreax")
+        {
+            return AddOpreaxMapMetadata(mapInfo);
+        }
+        return mapInfo;
+    }
+
     private void SubmitCampaignMaps()
     {
         SSubmitMapsRequest request = new()
@@ -1242,38 +1306,16 @@ public class MainMenu : CManiaAppTitle, IContext
             return;
         }
 
-        ImmutableArray<CCampaign> campaigns = new();
-        campaigns.Add(DataFileMgr.Campaigns[0]);
-        campaigns.Add(DataFileMgr.Campaigns[12]);
-        campaigns.Add(DataFileMgr.Campaigns[24]);
-        if (DataFileMgr.Campaigns.Count > 36)
-        {
-            campaigns.Add(DataFileMgr.Campaigns[36]);
-        }
+        var campaigns = GetSubmittedCampaigns();
 
         foreach (var campaign in campaigns)
         {
+            var campaignName = GetCampaignName(campaign);
             var order = 0;
             foreach (var group in campaign.MapGroups)
             {
                 foreach (var map in group.MapInfos)
                 {
-                    var campaignName = "";
-                    if (campaign == DataFileMgr.Campaigns[12])
-                    {
-                        campaignName = "VR";
-                    }
-
-                    if (campaign == DataFileMgr.Campaigns[24])
-                    {
-                        campaignName = "VROffzone";
-                    }
-
-                    if (DataFileMgr.Campaigns.Count > 36 && campaign == DataFileMgr.Campaigns[36])
-                    {
-                        campaignName = "Opreax";
-                    }
-
                     SMapInfo mapInfo = new()
                     {
                         Name = map.Name,
@@ -1290,14 +1332,11 @@ public class MainMenu : CManiaAppTitle, IContext
                         DefaultCar = GetDefaultCar(map),
                         MedalPoints = 0,
                     };
-                    if (campaignName == "Opreax")
+                    mapInfo = AddDistributionMapMetadata(mapInfo);
+                    if (mapInfo.DefaultCar == "")
                     {
-                        mapInfo = AddOpreaxMapMetadata(mapInfo);
-                        if (mapInfo.DefaultCar == "")
-                        {
-                            Log($"Campaign submission cancelled: missing Opreax car or medal points for {mapInfo.Uid}.");
-                            return;
-                        }
+                        Log($"Campaign submission cancelled: missing car or medal points for {mapInfo.Uid}.");
+                        return;
                     }
                     if (map.TMObjective_IsLapRace)
                     {
@@ -1331,17 +1370,26 @@ public class MainMenu : CManiaAppTitle, IContext
         TitleReleaseRequest = Http.CreateGet($"{EnvimixWebAPI}/titles/{LoadedTitle.TitleId}/release");
     }
 
-    private void RequestStats()
-    {
-        StatsGeneralRequest = Http.CreateGet($"{EnvimixWebAPI}/titles/{LoadedTitle.TitleId}/stats/general");
-        StatsSkillpointsRequest = Http.CreateGet($"{EnvimixWebAPI}/titles/{LoadedTitle.TitleId}/stats/skillpoints");
-        StatsActivityPointsRequest = Http.CreateGet($"{EnvimixWebAPI}/titles/{LoadedTitle.TitleId}/stats/activity-points");
-        StatsCompletionRequest = Http.CreateGet($"{EnvimixWebAPI}/titles/{LoadedTitle.TitleId}/stats/completion");
-    }
-
     private void RestoreRecords()
     {
         RestoreRecordsRequest = Http.CreatePost($"{EnvimixWebAPI}/envimania/restore-records", "", $"Authorization: Bearer {EnvimixTurboUserToken}");
+    }
+
+    // Distribution branches return here when the campaigns starting at index campaignSetNum * 12 were released (Unix seconds)
+    // Validations are rewarded only in campaigns with a known release
+    private string GetCampaignReleasedAt(int campaignSetNum)
+    {
+        if (campaignSetNum == 0)
+        {
+            return "1764349200";
+        }
+
+        if (campaignSetNum == 1 && CampaignsReleasedAt.ContainsKey("VR"))
+        {
+            return CampaignsReleasedAt["VR"];
+        }
+
+        return "";
     }
 
     private void EvaluateOfflinePoints(STitleGeneralStats stats)
@@ -1358,15 +1406,7 @@ public class MainMenu : CManiaAppTitle, IContext
         {
             var campaign = DataFileMgr.Campaigns[i * 12];
 
-            var campaignReleaseAt = "";
-            if (i == 0)
-            {
-                campaignReleaseAt = "1764349200";
-            }
-            else if (i == 1 && CampaignsReleasedAt.ContainsKey("VR"))
-            {
-                campaignReleaseAt = CampaignsReleasedAt["VR"];
-            }
+            var campaignReleaseAt = GetCampaignReleasedAt(i);
 
             foreach (var mapGroup in campaign.MapGroups)
             {
@@ -1601,6 +1641,9 @@ public class MainMenu : CManiaAppTitle, IContext
         }
     }
 
+    // Plays a random map of the campaign selected in the solo menu
+    // unlockedMapUids limits the choice to those maps, when the solo menu sends an empty list every map can be played
+    // Distribution branches can replace this to match their solo menu
     private void Quickplay(IList<string> unlockedMapUids)
     {
         var selectedCampaign = Local<string>.For(SoloMenuLayer.LocalPage);
