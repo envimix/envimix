@@ -59,6 +59,8 @@ public class LocalPlayMenu : CManiaAppTitleLayer, IContext
 
     public string ScoreContextPrefix = "";
     public string ScoreContextSuffix = "";
+    // Distribution branches pick here the environment icons, loaded from Media/Images/Environments/{Environment}{EnvironmentImageVariant}.png
+    public string EnvironmentImageVariant = "TMT";
 
     public bool HoldScrollbar;
     public float HoldScrollbarPos;
@@ -620,7 +622,7 @@ public class LocalPlayMenu : CManiaAppTitleLayer, IContext
                 quadIcon.Style = "";
                 quadIcon.Substyle = "";
                 quadIcon.ChangeImageUrl($"file://Thumbnails/MapUid/{mapUid}");
-                quadEnv.ChangeImageUrl($"file://Media/Images/Environments/{environment}TMT.png");
+                quadEnv.ChangeImageUrl($"file://Media/Images/Environments/{environment}{EnvironmentImageVariant}.png");
                 quadItem.DataAttributeSet("folder", "");
                 quadItem.DataAttributeSet("file", filePath);
                 quadItem.StyleSelected = SelectedFilePath == filePath;
@@ -704,7 +706,7 @@ public class LocalPlayMenu : CManiaAppTitleLayer, IContext
                 {
                     QuadPanelMapThumbnail.ChangeImageUrl($"file://Thumbnails/MapUid/{mapInfo.MapUid}");
                     QuadPanelMapThumbnail.Show();
-                    QuadPanelMapEnvironment.ChangeImageUrl($"file://Media/Images/Environments/{mapInfo.CollectionName}TMT.png");
+                    QuadPanelMapEnvironment.ChangeImageUrl($"file://Media/Images/Environments/{mapInfo.CollectionName}{EnvironmentImageVariant}.png");
                     LabelPanelMapName.Value = mapInfo.Name;
                     LabelPanelAuthor.Value = mapInfo.AuthorNickName;
                     LabelPanelCost.Value = $"{mapInfo.CopperPrice}cc";
