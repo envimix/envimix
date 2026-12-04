@@ -56,6 +56,12 @@ public class ViewGhost : CTmMode, IContext
         checkpoint.Set(resetCp);
     }
 
+    // Distribution branches return here the score context the records of the car on this map are stored in
+    private string GetScoreContext(string car)
+    {
+        return car;
+    }
+
     // Distribution branches register their own vehicle items here
     private void AddDistributionItems()
     {
@@ -117,7 +123,7 @@ public class ViewGhost : CTmMode, IContext
         CTaskResult_Ghost ghostTask;
         if (GhostUrl == "")
         {
-            ghostTask = ScoreMgr.Map_GetRecordGhost(null, Map.MapInfo.MapUid, Car);
+            ghostTask = ScoreMgr.Map_GetRecordGhost(null, Map.MapInfo.MapUid, GetScoreContext(Car));
         }
         else
         {
