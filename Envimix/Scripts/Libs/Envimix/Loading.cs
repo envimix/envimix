@@ -60,7 +60,10 @@ public static class Loading
     // Distribution branches list here the tips that only apply to their title pack
     private static ImmutableArray<string> GetDistributionTips()
     {
-        ImmutableArray<string> tips = new();
+        ImmutableArray<string> tips = new()
+        {
+            "FUN FACT: Track of the Day in the Nadeo Envimix title pack was introduced in 2018, 2 years before Nadeo included Track of the Days in the latest Trackmania.",
+        };
         return tips;
     }
 
