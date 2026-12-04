@@ -57,6 +57,23 @@ public static class Loading
         return Opacities;
     }
 
+    // Distribution branches list here the tips that only apply to their title pack
+    private static ImmutableArray<string> GetDistributionTips()
+    {
+        ImmutableArray<string> tips = new()
+        {
+            "FUN FACT: Trackmania Turbo envimix is directly possible without this ManiaPlanet port, however, the leaderboard features are limited and TMUF cars are not possible without the GameData exploit.",
+            "FUN FACT: Item set includes two non-functioning helicopter rotors, one of which represents a simulation of a humongous tornado hitting the Stadium buildings.",
+            "FUN FACT: This is the first title pack fully written in C# (translated to ManiaScript using ManiaScriptSharp).",
+            "FUN FACT: Players have already driven over 6 GB of ghost data in ENVIMIX Turbo.",
+            "FUN FACT: The red medal is called Duck Medal and refers to the riolu's record on the map.",
+            "FUN FACT: The soundtrack is called ENVIMIX b4 2018 and features music ideas initialized before the release of the Nadeo Envimix title pack in July 2018. All of the music ideas are more than 8 years old.",
+            "FUN FACT: Track of the Day in the Nadeo Envimix title pack was introduced in 2018, 2 years before Nadeo included Track of the Days in the latest Trackmania. It was included in ENVIMIX Turbo as a reminder of the possible inspiration.",
+            "FUN FACT: Helicopter drops the car 10 degrees lower than in Trackmania Turbo for smoother landings. This was a last minute change done 2 days before the release.",
+        };
+        return tips;
+    }
+
     public static string GetTip()
     {
         ImmutableArray<string> tips = new()
@@ -71,31 +88,28 @@ public static class Loading
             "TIP: By validating maps, you receive extra activity points. The bonus becomes bigger with the age of the title pack. But be careful, someone who doesn't care about the points can grab your desired validation if you wait for too long.",
             "TIP: Think of the difficulty/quality rating bar as more filled => more difficult/superior.",
             "TIP: Skillpoints are rank-based. Just move up the leaderboard to receive exponentially more skillpoints. Improvement without a new rank doesn't count!",
-            "FUN FACT: Trackmania Turbo envimix is directly possible without this ManiaPlanet port, however, the leaderboard features are limited and TMUF cars are not possible without the GameData exploit.",
             "FUN FACT: Envimix is a slightly incorrect naming of the project. It's a signature name taken from TMUF environment mixing map bases that were a lot popular outside of TMUnlimiter. Carmix would be the correct challenge name, especially with the latest TM2020 updates.",
             "TIP: All combinations are playable! The maps are validated using the default car and the gamemode just changes the car on the fly. Validate them yourself!",
             "FUN FACT: All envimix replays driven in Envimix title packs are invalid! The validation test is trying to use the default car instead of the car specified in the replay file.",
             "FUN FACT: Nadeo disallowed changing the default car of a map in Summer 2024 update of TM2020. It was restored by the Editor++ plugin 2 months later. The official restriction is there to this day.",
             "TIP: Reaching 100% envimix completion is impossible. Start with lower goals and set the final one to 90%-95% to keep the motivation going.",
             "TIP: Completion percentage and Track of the Day finishes don't count towards the activity points.",
-            "FUN FACT: Item set includes two non-functioning helicopter rotors, one of which represents a simulation of a humongous tornado hitting the Stadium buildings.",
             "FUN FACT: Several ingame UI pieces are taken straight from the Challenge title pack project.",
-            "FUN FACT: This is the first title pack fully written in C# (translated to ManiaScript using ManiaScriptSharp).",
             "FUN FACT: If you see a vistamix somewhere, that's not us. :P",
             "TIP: To stay sane, prefer not calling Canyon 'Red Island', Valley 'Green Coast', and Lagoon 'Blue Bay'. Keep those Sunrise environments in their homes.",
             "TIP: Give yourself a rest after doing a hard validation. We don't want you burned out!",
             "TIP: You can use pad controls or keyboard keys to navigate the main menu now.",
-            "FUN FACT: Players have already driven over 6 GB of ghost data in ENVIMIX Turbo.",
             "TIP: Install the Replay Unlimiter OpenPlanet plugin to preserve data in your replays after the 1 hour 40 minute mark!",
             "TIP: Medals are not given for envimix combinations, but you can view your theoretical envimix medals in the ingame menu per car.",
-            "FUN FACT: The red medal is called Duck Medal and refers to the riolu's record on the map.",
-            "FUN FACT: The soundtrack is called ENVIMIX b4 2018 and features music ideas initialized before the release of the Nadeo Envimix title pack in July 2018. All of the music ideas are more than 8 years old.",
             "TIP: Submarine is a trick to gather as much speed as possible in the water. It is a technique used to overcome larger obstacles.",
-            "FUN FACT: Track of the Day in the Nadeo Envimix title pack was introduced in 2018, 2 years before Nadeo included Track of the Days in the latest Trackmania. It was included in ENVIMIX Turbo as a reminder of the possible inspiration.",
             "TIP: Stars are manually-given ratings of interesting combinations. It's worth checking them out!",
             "FUN FACT: Nadeo Envimix is a challenge invented by Poutrel and MrLag in 2014.",
-            "FUN FACT: Helicopter drops the car 10 degrees lower than in Trackmania Turbo for smoother landings. This was a last minute change done 2 days before the release.",
         };
+
+        foreach (var tip in GetDistributionTips())
+        {
+            tips.Add(tip);
+        }
 
         var randomIndex = MathLib.Rand(0, tips.Length - 1);
         return tips[randomIndex];
