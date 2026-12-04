@@ -58,6 +58,7 @@ public class LocalPlayMenu : CManiaAppTitleLayer, IContext
     public string SelectedFilePath;
 
     public string ScoreContextPrefix = "";
+    public string ScoreContextSuffix = "";
 
     public bool HoldScrollbar;
     public float HoldScrollbarPos;
@@ -661,18 +662,18 @@ public class LocalPlayMenu : CManiaAppTitleLayer, IContext
     }
 
     // Distribution branches return here the score context the records of the car on the map are stored in
-    private string GetScoreContext(CMapInfo mapInfo, string car, string prefix)
+    private string GetScoreContext(CMapInfo mapInfo, string car)
     {
         if (IsDefaultCar(mapInfo, car))
         {
-            return prefix;
+            return $"{ScoreContextPrefix}{ScoreContextSuffix}";
         }
-        return $"{prefix}{car}";
+        return $"{ScoreContextPrefix}{car}{ScoreContextSuffix}";
     }
 
     private void SetTimeLabel(CMlLabel label, string car, CMapInfo mapInfo)
     {
-        var scoreContext = GetScoreContext(mapInfo, car, ScoreContextPrefix);
+        var scoreContext = GetScoreContext(mapInfo, car);
 
         var time = ScoreMgr.Map_GetRecord(null, mapInfo.MapUid, scoreContext);
 

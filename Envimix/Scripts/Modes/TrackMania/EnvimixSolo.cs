@@ -127,6 +127,7 @@ public class EnvimixSolo : Envimix
     [Netwrite] public bool ForceQuit { get; set; }
 
     public const string ScoreContextPrefix = "";
+    public const string ScoreContextSuffix = "";
     public const string DisabledCarMessage = "Default car is disabled until completing a different car.";
 
     public bool EnqueuedRespawn;
@@ -607,9 +608,9 @@ public class EnvimixSolo : Envimix
     {
         if (MapPlayerModelName == car)
         {
-            return ScoreContextPrefix;
+            return $"{ScoreContextPrefix}{ScoreContextSuffix}";
         }
-        return $"{ScoreContextPrefix}{car}";
+        return $"{ScoreContextPrefix}{car}{ScoreContextSuffix}";
     }
 
     private void RequestPersonalGhosts()
