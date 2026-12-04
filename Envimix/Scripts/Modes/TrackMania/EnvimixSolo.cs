@@ -605,11 +605,7 @@ public class EnvimixSolo : Envimix
     // Distribution branches return here the score context the records of the car on this map are stored in
     private string GetScoreContext(string car)
     {
-        if (MapPlayerModelName == car)
-        {
-            return ScoreContextPrefix;
-        }
-        return $"{ScoreContextPrefix}{car}";
+        return $"{car}2";
     }
 
     private void RequestPersonalGhosts()

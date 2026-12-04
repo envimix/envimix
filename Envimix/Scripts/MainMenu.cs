@@ -1171,11 +1171,7 @@ public class MainMenu : CManiaAppTitle, IContext
     // Distribution branches return here the score context the records of the car on the map are stored in
     private string GetScoreContext(CMapInfo mapInfo, string car, string prefix)
     {
-        if (IsDefaultCar(mapInfo, car))
-        {
-            return prefix;
-        }
-        return $"{prefix}{car}";
+        return $"{car}2";
     }
 
     // Distribution branches list here the campaigns of their solo menu whose maps are submitted

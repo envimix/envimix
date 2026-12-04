@@ -663,11 +663,7 @@ public class LocalPlayMenu : CManiaAppTitleLayer, IContext
     // Distribution branches return here the score context the records of the car on the map are stored in
     private string GetScoreContext(CMapInfo mapInfo, string car, string prefix)
     {
-        if (IsDefaultCar(mapInfo, car))
-        {
-            return prefix;
-        }
-        return $"{prefix}{car}";
+        return $"{car}2";
     }
 
     private void SetTimeLabel(CMlLabel label, string car, CMapInfo mapInfo)

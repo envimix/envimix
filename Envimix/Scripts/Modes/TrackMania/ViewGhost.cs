@@ -59,7 +59,7 @@ public class ViewGhost : CTmMode, IContext
     // Distribution branches return here the score context the records of the car on this map are stored in
     private string GetScoreContext(string car)
     {
-        return car;
+        return $"{car}2";
     }
 
     // Distribution branches register their own vehicle items here
