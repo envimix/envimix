@@ -66,7 +66,6 @@ public static class Loading
             "FUN FACT: Item set includes two non-functioning helicopter rotors, one of which represents a simulation of a humongous tornado hitting the Stadium buildings.",
             "FUN FACT: This is the first title pack fully written in C# (translated to ManiaScript using ManiaScriptSharp).",
             "FUN FACT: Players have already driven over 6 GB of ghost data in ENVIMIX Turbo.",
-            "FUN FACT: The red medal is called Duck Medal and refers to the riolu's record on the map.",
             "FUN FACT: The soundtrack is called ENVIMIX b4 2018 and features music ideas initialized before the release of the Nadeo Envimix title pack in July 2018. All of the music ideas are more than 8 years old.",
             "FUN FACT: Track of the Day in the Nadeo Envimix title pack was introduced in 2018, 2 years before Nadeo included Track of the Days in the latest Trackmania. It was included in ENVIMIX Turbo as a reminder of the possible inspiration.",
             "FUN FACT: Helicopter drops the car 10 degrees lower than in Trackmania Turbo for smoother landings. This was a last minute change done 2 days before the release.",
