@@ -1359,9 +1359,15 @@ public class MainMenu : CManiaAppTitle, IContext
         SubmitMapsRequest = Http.CreatePost($"{EnvimixWebAPI}/maps", request.ToJson(), $"Authorization: Bearer {EnvimixTurboUserToken}\nContent-Type: application/json");
     }
 
+    // Distribution branches return here the Track of the Day URL their API expects
+    private string GetTotdUrl()
+    {
+        return $"{EnvimixWebAPI}/totd/{LoadedTitle.TitleId}";
+    }
+
     private void RequestTotd()
     {
-        TotdRequest = Http.CreateGet($"{EnvimixWebAPI}/totd/{LoadedTitle.TitleId}");
+        TotdRequest = Http.CreateGet(GetTotdUrl());
     }
 
     private void RequestTitleRelease()
