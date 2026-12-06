@@ -191,6 +191,38 @@ public class Envimix : UniverseModeBase
 
     public required Dictionary<string, int> PokeCooldowns;
 
+    // Distribution branches register their own vehicle items here
+    private void AddBackwardsCompatibleItems()
+    {
+        // Default United car models, which ghosts of the united vehicle items can refer to
+        ItemList_Add("DesertCar");
+        ItemList_Add("SnowCar");
+        ItemList_Add("RallyCar");
+        ItemList_Add("BayCar");
+        ItemList_Add("IslandCar");
+        ItemList_Add("CoastCar");
+
+        // Previous vehicle items, kept for backwards compatibility
+        ItemList_Add("CanyonVehicle.Item.Gbx");
+        ItemList_Add("StadiumVehicle.Item.Gbx");
+        ItemList_Add("ValleyVehicle.Item.Gbx");
+        ItemList_Add("LagoonVehicle.Item.Gbx");
+
+        ItemList_Add("DesertCarNew.Item.Gbx");
+        ItemList_Add("SnowCarNew.Item.Gbx");
+        ItemList_Add("RallyCarNew.Item.Gbx");
+        ItemList_Add("BayCarNew.Item.Gbx");
+        ItemList_Add("IslandCarNew.Item.Gbx");
+        ItemList_Add("CoastCarNew.Item.Gbx");
+
+        ItemList_Add("DesertCarOnStadium.Item.Gbx");
+        ItemList_Add("SnowCarOnStadium.Item.Gbx");
+        ItemList_Add("RallyCarOnStadium.Item.Gbx");
+        ItemList_Add("BayCarOnStadium.Item.Gbx");
+        ItemList_Add("IslandCarOnStadium.Item.Gbx");
+        ItemList_Add("CoastCarOnStadium.Item.Gbx");
+    }
+
     public override void OnServerInit()
     {
         Log(nameof(Envimix), "Initializing server...");
@@ -340,6 +372,8 @@ public class Envimix : UniverseModeBase
         }
 
         ItemCars = itemCars;
+
+        AddBackwardsCompatibleItems();
 
         ItemList_End();
 
