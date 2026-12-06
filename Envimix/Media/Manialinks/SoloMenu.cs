@@ -239,7 +239,8 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
     // Glyph widths don't scale exactly linearly with the text size and a single line label clips text as wide as itself,
     // so shrink with a margin and measure again until the text fits.
     // prefix must match the label's textprefix (e.g. "$o" or "$t"), ComputeWidth doesn't apply it.
-    private void ShrinkLabelText(CMlLabel label, string text, string prefix)
+    // fitWidth can be narrower than the label, so a text a bit wider than estimated overhangs instead of wrapping its last word away
+    private void ShrinkLabelText(CMlLabel label, string text, string prefix, float fitWidth)
     {
         // Mono fonts (OswaldMono, RajdhaniMono) draw every glyph (spaces and narrow letters too) as wide as a digit,
         // measuring only the text underestimates texts with many spaces or narrow letters.
@@ -252,7 +253,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             probeLength += 1;
         }
 
-        var maxWidth = (float)label.Size.X * 0.92f;
+        var maxWidth = fitWidth * 0.92f;
         var textWidth = MathLib.Max(label.ComputeWidth($"{prefix}{text}"), label.ComputeWidth($"{prefix}{monoProbe}"));
         var attempts = 0;
 
@@ -932,7 +933,8 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         {
             LabelSelectedMapName.SetText(map.Name);
             LabelSelectedMapName.TextSizeReal = 9;
-            ShrinkLabelText(LabelSelectedMapName, map.Name, "$o");
+            // Fit the name a bit narrower than the Play button below it
+            ShrinkLabelText(LabelSelectedMapName, map.Name, "$o", (float)QuadPlay.Size.X - 4f);
             // The label is top aligned, so move a shrunk name down to keep it centered on the full size text
             // (Envimix Turbo moves its size 3 names down by 3 from the size 9 position).
             LabelSelectedMapName.RelativePosition_V3.Y = -(9f - LabelSelectedMapName.TextSizeReal) / 2f;

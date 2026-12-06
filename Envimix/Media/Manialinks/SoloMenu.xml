@@ -154,7 +154,7 @@
                 <quad z-index="0" size="310 40" style="Bgs1" substyle="BgCardList"/>
                 <frame z-index="1">
                     <frame pos="25 -5">
-                        <label id="LabelSelectedMapName" z-index="0" size="45 10" text="..." halign="center" textsize="9" style="TextCardRaceRank" textfont="OswaldMono" textprefix="$o" autonewline="0" maxline="1" hidden="0" scriptevents="1"/>
+                        <label id="LabelSelectedMapName" z-index="0" size="60 10" text="..." halign="center" textsize="9" style="TextCardRaceRank" textfont="OswaldMono" textprefix="$o" autonewline="0" maxline="1" hidden="0" scriptevents="1"/>
                         <frame pos="0 -12.5">
                             <quad size="45 12" style="Bgs1" substyle="BgTitle" halign="center" opacity=".5" modulatecolor="0F0"/>
                             <quad id="QuadPlay" size="45 11.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125"/>
