@@ -847,7 +847,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             viewport.ScrollOffset.Y = 0;
             if (unavailable)
             {
-                status.SetText("unavailable");
+                status.SetText("");
             }
             else if (map is null || MapConfirmedAt == -1)
             {
