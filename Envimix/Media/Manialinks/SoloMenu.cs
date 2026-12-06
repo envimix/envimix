@@ -1,0 +1,1405 @@
+using System.Collections.Immutable;
+
+namespace Envimix.Media.Manialinks;
+
+public class SoloMenu : CManiaAppTitleLayer, IContext
+{
+    private const int CampaignSetSize = 11;
+    private const int Columns = 5;
+    private const int ViewportHeight = 106;
+    private const int GroupBarHeight = 11;
+    private const int MapRowHeight = 45;
+    private const string ScoreContextSuffix = "2";
+
+    public struct STitleUserInfo
+    {
+        public string N;
+        public string Z;
+    }
+
+    public struct SCombinationStat
+    {
+        public string VL;
+        public string VD;
+        public float D;
+        public float Q;
+        public IList<int> S;
+    }
+
+    public struct SEnvimaniaRecordsFilter
+    {
+        public string Car;
+        public int Gravity;
+        public int Laps;
+        public string Type;
+    }
+
+    public struct SUserInfo
+    {
+        public string Login;
+        public string Nickname;
+        public string Zone;
+        public string AvatarUrl;
+        public string Language;
+        public string Description;
+        public Vec3 Color;
+        public string SteamUserId;
+        public int FameStars;
+        public float LadderPoints;
+    }
+
+    public struct SEnvimaniaRecord
+    {
+        public SUserInfo User;
+        public int Time;
+        public int Score;
+        public int NbRespawns;
+        public float Distance;
+        public float Speed;
+        public bool Verified;
+        public bool Projected;
+        public string GhostUrl;
+        public string DrivenAt;
+        public bool Removed;
+    }
+
+    public struct SEnvimaniaRecordsResponse
+    {
+        public SEnvimaniaRecordsFilter Filter;
+        public string Zone;
+        public ImmutableArray<SEnvimaniaRecord> Records;
+        public ImmutableArray<SEnvimaniaRecord> Validation;
+        public ImmutableArray<int> Skillpoints;
+        public string TitlePackReleaseTimestamp;
+    }
+
+    public struct SGridRow
+    {
+        public int GroupIndex;
+        public int FirstMapIndex;
+        public float Top;
+        public int Height;
+    }
+
+    [ManialinkControl] public required CMlFrame FrameCampaignOverview;
+    [ManialinkControl] public required CMlFrame FrameCampaignList;
+    [ManialinkControl] public required CMlFrame FrameCampaignViewport;
+    [ManialinkControl] public required CMlFrame FrameCampaignSelectors;
+    [ManialinkControl] public required CMlFrame FrameCampaignGrid;
+    [ManialinkControl] public required CMlQuad QuadGridScrollArea;
+    [ManialinkControl] public required CMlQuad QuadScrollbarTrack;
+    [ManialinkControl] public required CMlQuad QuadScrollbar;
+    [ManialinkControl] public required CMlLabel LabelCampaignTitle;
+    [ManialinkControl] public required CMlLabel LabelEmptyCampaign;
+    [ManialinkControl] public required CMlLabel LabelSkillpoints;
+    [ManialinkControl] public required CMlLabel LabelActivityPoints;
+    [ManialinkControl] public required CMlLabel LabelCompletionPercentage;
+    [ManialinkControl] public required CMlQuad QuadQuickplay;
+
+    [ManialinkControl] public required CMlFrame FrameMapOverview;
+    [ManialinkControl] public required CMlLabel LabelSelectedMapName;
+    [ManialinkControl] public required CMlQuad QuadPlay;
+    [ManialinkControl] public required CMlQuad QuadExplore;
+    [ManialinkControl] public required CMlFrame FrameCars;
+    [ManialinkControl] public required CMlFrame FrameRanks;
+    [ManialinkControl] public required CMlFrame FrameValidations;
+    [ManialinkControl] public required CMlFrame FrameLeaderboards;
+    [ManialinkControl] public required CMlFrame FrameRatingsCars;
+    [ManialinkControl] public required CMlFrame FrameDifficultyRatings;
+    [ManialinkControl] public required CMlFrame FrameQualityRatings;
+    [ManialinkControl] public required CMlFrame FrameStars;
+    [ManialinkControl] public required CMlQuad QuadTM2Cars;
+    [ManialinkControl] public required CMlQuad QuadTMUFCars;
+    [ManialinkControl] public required CMlQuad QuadLeaderboardZone;
+    [ManialinkControl] public required CMlLabel LabelLeaderboardZone;
+    [ManialinkControl] public required CMlQuad QuadBack;
+    [ManialinkControl] public required CMlFrame FrameTooltip;
+
+    public ImmutableArray<string> Cars;
+    public ImmutableArray<string> CampaignNames;
+    public ImmutableArray<string> GroupNames;
+    public ImmutableArray<Vec3> GroupColors;
+    public IList<SGridRow> Rows;
+    public CCampaign? Campaign;
+    public CMapInfo? SelectedMap;
+    public CMlControl? GhostSelection;
+    public int CampaignIndex;
+    public int CampaignCount;
+    public int SelectedRow = -1;
+    public int SelectedColumn;
+    public int FirstRenderedRow = -1;
+    public int SidebarFocus = -1;
+    public int MapConfirmedAt = -1;
+    public bool MapPreviewByKeyboard;
+    public int StatsRequestedAt = -1;
+    public bool DraggingScrollbar;
+    public float ScrollbarGrabOffset;
+    public bool IsTMUF;
+    public bool ReceivedSkillpoints;
+    public bool ReceivedActivityPoints;
+    public int LeaderboardZoneIndex;
+    public string LeaderboardZone = "World";
+    public CAudioSource AudioClick;
+    public Dictionary<CMlControl, CMlFrame> MapTileArtwork;
+    public Dictionary<string, int> FinishedCars;
+    public Dictionary<string, Dictionary<string, string>> TitleStars;
+    public Dictionary<string, Dictionary<string, SCombinationStat>> TitleCombinations;
+    public Dictionary<string, STitleUserInfo> SoloUserInfos;
+    public Dictionary<string, SEnvimaniaRecordsResponse> Leaderboards;
+    public Dictionary<string, int> LeaderboardErrors;
+    public Dictionary<string, int> LeaderboardRequestedAt;
+    public Dictionary<CMlFrame, float> LeaderboardScrollOffsets;
+
+    private bool IsCarAvailable(CMapInfo map, string car)
+    {
+        return car != $"{map.CollectionName}Car";
+    }
+
+    private string ScoreContext(string car)
+    {
+        return $"{car}{ScoreContextSuffix}";
+    }
+
+    private string CarAtColumn(int column)
+    {
+        if (IsTMUF)
+        {
+            return Cars[column + 5];
+        }
+        return Cars[column];
+    }
+
+    private int VisibleCarColumns()
+    {
+        if (IsTMUF)
+        {
+            return 6;
+        }
+        return 5;
+    }
+
+    private int GetLaps(CMapInfo map)
+    {
+        if (map.TMObjective_IsLapRace)
+        {
+            return MathLib.Max(1, map.TMObjective_NbLaps);
+        }
+        return 1;
+    }
+
+    private string FormatTime(int time)
+    {
+        var formatted = TextLib.TimeToText(time, true);
+        IList<string> parts = TextLib.Split(".", formatted);
+        if (parts.Count > 1 && TextLib.Length(parts[1]) == 2)
+        {
+            return $"{formatted}{MathLib.Abs(time % 10)}";
+        }
+        return formatted;
+    }
+
+    private string CampaignName(int index)
+    {
+        if (index < CampaignNames.Length)
+        {
+            return CampaignNames[index];
+        }
+
+        return $"Campaign {index + 1}";
+    }
+
+    private void PlayClickSound()
+    {
+        AudioClick.Stop();
+        AudioClick.Play();
+    }
+
+    private void FitLabelText(CMlLabel label, string value, float size)
+    {
+        label.SetText(value);
+        label.TextSizeReal = size;
+        while (label.TextSizeReal > 1.5f && label.ComputeWidth(value) > label.Size.X - 1)
+        {
+            label.TextSizeReal -= .25f;
+        }
+    }
+
+    private void ShowTooltip(string text)
+    {
+        var label = (FrameTooltip.GetFirstChild("LabelText") as CMlLabel)!;
+        var background = (FrameTooltip.GetFirstChild("QuadTooltip") as CMlQuad)!;
+        label.Size.X = label.ComputeWidth(text) + 1;
+        background.Size.X = label.Size.X + 4;
+        label.SetText(text);
+        FrameTooltip.Show();
+    }
+
+    private void UpdateCompletion()
+    {
+        if (CampaignCount == 0)
+        {
+            return;
+        }
+
+        FinishedCars.Clear();
+        var finished = 0;
+        var total = 0;
+        for (var set = 0; set < CampaignCount; set++)
+        {
+            foreach (var group in DataFileMgr.Campaigns[set * CampaignSetSize].MapGroups)
+            {
+                foreach (var map in group.MapInfos)
+                {
+                    if (FinishedCars.ContainsKey(map.MapUid))
+                    {
+                        continue;
+                    }
+
+                    var mapFinished = 0;
+                    foreach (var car in Cars)
+                    {
+                        if (!IsCarAvailable(map, car))
+                        {
+                            continue;
+                        }
+
+                        total += 1;
+                        if (ScoreMgr.Map_GetRecord(null, map.MapUid, ScoreContext(car)) > 0)
+                        {
+                            finished += 1;
+                            mapFinished += 1;
+                        }
+                    }
+                    FinishedCars[map.MapUid] = mapFinished;
+                }
+            }
+        }
+
+        if (total == 0)
+        {
+            LabelCompletionPercentage.SetText("—");
+        }
+        else
+        {
+            LabelCompletionPercentage.SetText($"{TextLib.FormatReal(100f * finished / total, 2, false, true)}%");
+        }
+    }
+
+    private void DrawMapTile(CMlFrame tile, CMlFrame selector, CMapInfo map, int row, int column)
+    {
+        var button = (selector.GetFirstChild("QuadMapButton") as CMlQuad)!;
+        var thumbnail = (tile.GetFirstChild("QuadMapThumbnail") as CMlQuad)!;
+        var name = (tile.GetFirstChild("LabelMapName") as CMlLabel)!;
+        var laps = (tile.GetFirstChild("LabelMapLaps") as CMlLabel)!;
+        var complete = tile.GetFirstChild("QuadMapComplete");
+
+        selector.RelativePosition_V3.X = tile.RelativePosition_V3.X;
+        MapTileArtwork[button] = tile;
+        var rowText = row.ToString();
+        var columnText = column.ToString();
+        var thumbnailUrl = $"file://Thumbnails/MapUid/{map.MapUid}";
+        if (button.DataAttributeGet("Row") != rowText || button.DataAttributeGet("Column") != columnText || thumbnail.ImageUrl != thumbnailUrl)
+        {
+            AnimMgr.Flush(tile);
+            AnimMgr.Flush(selector);
+            tile.RelativeScale = 1;
+            selector.RelativeScale = 1;
+            button.DataAttributeSet("Row", rowText);
+            button.DataAttributeSet("Column", columnText);
+        }
+        button.StyleSelected = row == SelectedRow && column == SelectedColumn && (MapConfirmedAt != -1 || MapPreviewByKeyboard);
+        if (thumbnail.ImageUrl != thumbnailUrl)
+        {
+            thumbnail.ChangeImageUrl(thumbnailUrl);
+        }
+
+        FitLabelText(name, map.Name, 2.6f);
+        var lapCount = GetLaps(map);
+        laps.SetText($"{lapCount} laps");
+        laps.Visible = lapCount > 1;
+        var availableCars = Cars.Length;
+        if (Cars.Contains($"{map.CollectionName}Car"))
+        {
+            availableCars -= 1;
+        }
+        complete.Visible = FinishedCars.ContainsKey(map.MapUid) && FinishedCars[map.MapUid] == availableCars;
+    }
+
+    private void DrawGrid(bool redraw)
+    {
+        var offset = (float)FrameCampaignViewport.ScrollOffset.Y;
+        var firstRow = 0;
+        while (firstRow < Rows.Count && Rows[firstRow].Top + Rows[firstRow].Height <= offset)
+        {
+            firstRow += 1;
+        }
+        if (!redraw && firstRow == FirstRenderedRow)
+        {
+            return;
+        }
+        FirstRenderedRow = firstRow;
+
+        // A fixed set of frameinstances is recycled as rows enter the clipped viewport.
+        for (var slot = 0; slot < FrameCampaignGrid.Controls.Count; slot++)
+        {
+            var rowIndex = firstRow + slot;
+            var rowFrame = (FrameCampaignGrid.Controls[slot] as CMlFrame)!;
+            var selectorRow = (FrameCampaignSelectors.Controls[slot] as CMlFrame)!;
+            if (Campaign is null || rowIndex >= Rows.Count)
+            {
+                rowFrame.Hide();
+                selectorRow.Hide();
+                continue;
+            }
+
+            rowFrame.Show();
+            var row = Rows[rowIndex];
+            var group = Campaign.MapGroups[row.GroupIndex];
+            rowFrame.RelativePosition_V3.Y = -row.Top;
+            var groupBar = (rowFrame.GetFirstChild("FrameGroupBar") as CMlFrame)!;
+            var mapRow = (rowFrame.GetFirstChild("FrameMapRow") as CMlFrame)!;
+            groupBar.Visible = row.FirstMapIndex == -1;
+            mapRow.Visible = row.FirstMapIndex != -1;
+            selectorRow.Visible = row.FirstMapIndex != -1;
+            if (groupBar.Visible)
+            {
+                var accent = (groupBar.GetFirstChild("QuadGroupAccent") as CMlQuad)!;
+                var groupName = (groupBar.GetFirstChild("LabelGroupName") as CMlLabel)!;
+                var mapCount = (groupBar.GetFirstChild("LabelGroupMapCount") as CMlLabel)!;
+                if (row.GroupIndex < GroupNames.Length)
+                {
+                    groupName.SetText(GroupNames[row.GroupIndex]);
+                    accent.BgColor = GroupColors[row.GroupIndex];
+                }
+                else
+                {
+                    groupName.SetText($"Group {row.GroupIndex + 1}");
+                    accent.BgColor = new Vec3(.6f, .75f, .9f);
+                }
+                mapCount.SetText($"{group.MapInfos.Count} maps");
+            }
+            else
+            {
+                selectorRow.RelativePosition_V3.Y = rowFrame.RelativePosition_V3.Y + mapRow.RelativePosition_V3.Y;
+                for (var column = 0; column < mapRow.Controls.Count; column++)
+                {
+                    var tile = (mapRow.Controls[column] as CMlFrame)!;
+                    var selector = (selectorRow.Controls[column] as CMlFrame)!;
+                    var mapIndex = row.FirstMapIndex + column;
+                    var hasMap = mapIndex < group.MapInfos.Count;
+                    tile.Visible = hasMap;
+                    selector.Visible = hasMap;
+                    if (hasMap)
+                    {
+                        DrawMapTile(tile, selector, group.MapInfos[mapIndex], rowIndex, column);
+                    }
+                }
+            }
+        }
+    }
+
+    private void UpdateGridScroll()
+    {
+        var max = (float)FrameCampaignViewport.ScrollMax.Y;
+        if (DraggingScrollbar && MouseLeftButton && max > 0)
+        {
+            var trackTop = (float)QuadScrollbarTrack.AbsolutePosition_V3.Y;
+            var travel = ViewportHeight - (float)QuadScrollbar.Size.Y;
+            var thumbOffset = MathLib.Clamp(trackTop - MouseY - ScrollbarGrabOffset, 0f, travel);
+            FrameCampaignViewport.ScrollOffset.Y = max * thumbOffset / travel;
+        }
+        else
+        {
+            DraggingScrollbar = false;
+        }
+
+        var offset = (float)FrameCampaignViewport.ScrollOffset.Y;
+        if (max > 0)
+        {
+            QuadScrollbar.RelativePosition_V3.Y = -offset / max * (ViewportHeight - QuadScrollbar.Size.Y);
+        }
+        QuadGridScrollArea.RelativePosition_V3.Y = -offset;
+        DrawGrid(false);
+    }
+
+    private void BuildGrid()
+    {
+        Rows.Clear();
+        var top = 0f;
+        if (Campaign is not null && Campaign.MapGroups.Count > 0)
+        {
+            for (var groupIndex = 0; groupIndex < Campaign.MapGroups.Count; groupIndex++)
+            {
+                var mapCount = Campaign.MapGroups[groupIndex].MapInfos.Count;
+                if (mapCount == 0)
+                {
+                    continue;
+                }
+
+                SGridRow groupRow = new() { GroupIndex = groupIndex, FirstMapIndex = -1, Top = top, Height = GroupBarHeight };
+                Rows.Add(groupRow);
+                top += GroupBarHeight;
+                var mapIndex = 0;
+                while (mapIndex < mapCount)
+                {
+                    SGridRow mapRow = new() { GroupIndex = groupIndex, FirstMapIndex = mapIndex, Top = top, Height = MapRowHeight };
+                    Rows.Add(mapRow);
+                    top += MapRowHeight;
+                    mapIndex += Columns;
+                }
+            }
+        }
+        LabelEmptyCampaign.Visible = Rows.Count == 0;
+        QuadQuickplay.Parent.Visible = Rows.Count > 0;
+        FrameCampaignViewport.ScrollMax.Y = MathLib.Max(0f, top - ViewportHeight);
+        FrameCampaignViewport.ScrollOffset.Y = 0;
+        DraggingScrollbar = false;
+        QuadScrollbar.Visible = top > ViewportHeight;
+        QuadScrollbarTrack.Visible = QuadScrollbar.Visible;
+        if (QuadScrollbar.Visible)
+        {
+            QuadScrollbar.Size.Y = MathLib.Clamp(ViewportHeight * ViewportHeight / top, 12f, ViewportHeight - 1f);
+            QuadScrollbar.RelativePosition_V3.Y = 0;
+        }
+        DrawGrid(true);
+    }
+
+    private void UpdateCampaignList()
+    {
+        for (var i = 0; i < FrameCampaignList.Controls.Count; i++)
+        {
+            var entry = (FrameCampaignList.Controls[i] as CMlFrame)!;
+            entry.Visible = i < CampaignCount;
+            if (!entry.Visible)
+            {
+                continue;
+            }
+
+            var button = (entry.GetFirstChild("QuadCampaignButton") as CMlQuad)!;
+            var artFrame = (entry.GetFirstChild("FrameCampaignArt") as CMlFrame)!;
+            var art = (artFrame.GetFirstChild("QuadCampaignArt") as CMlQuad)!;
+            var label = (entry.GetFirstChild("LabelCampaignEntry") as CMlLabel)!;
+            var name = CampaignName(i);
+            button.DataAttributeSet("Campaign", i.ToString());
+            button.StyleSelected = i == CampaignIndex || i == SidebarFocus;
+            var hasArt = i < CampaignNames.Length;
+            artFrame.Visible = hasArt;
+            if (hasArt && art.ImageUrl == "")
+            {
+                art.ChangeImageUrl($"file://Media/{name}Button.jpg");
+            }
+            art.Opacity = .45f;
+            if (i == CampaignIndex)
+            {
+                art.Opacity = .85f;
+            }
+            label.SetText(name);
+        }
+        QuadQuickplay.StyleSelected = SidebarFocus == CampaignCount;
+    }
+
+    private string LeaderboardKey(CMapInfo map, string car, string zone)
+    {
+        return $"{map.MapUid}@{zone}@{car}";
+    }
+
+    private void ClearGhostSelection()
+    {
+        if (GhostSelection is not null)
+        {
+            if (GhostSelection.ControlId == "LabelPersonalBest")
+            {
+                var label = (GhostSelection as CMlLabel)!;
+                label.TextColor = new Vec3(1, 1, 1);
+            }
+            else
+            {
+                GhostSelection.Parent.Controls[1].Hide();
+            }
+            GhostSelection = null;
+        }
+    }
+
+    private void DrawCarStats(CMapInfo? map, CMlFrame board, int column)
+    {
+        var car = CarAtColumn(column);
+        var heading = (FrameCars.Controls[column] as CMlLabel)!;
+        var validation = (FrameValidations.Controls[column] as CMlLabel)!;
+        var rank = (FrameRanks.Controls[column] as CMlLabel)!;
+        var pb = (board.GetFirstChild("LabelPersonalBest") as CMlLabel)!;
+        var hasMap = map is not null;
+        var available = hasMap && IsCarAvailable(map!, car);
+        heading.SetText(car);
+        heading.TextColor = new Vec3(1, 1, 1);
+        validation.Visible = hasMap;
+        rank.Visible = available;
+        pb.Parent.Visible = !hasMap || available;
+        pb.DataAttributeSet("Car", car);
+        pb.DataAttributeSet("Time", "-1");
+        pb.SetText("--:--.---");
+
+        if (map is null)
+        {
+            return;
+        }
+        if (!available)
+        {
+            heading.TextColor = new Vec3(.65f, .65f, .65f);
+            validation.SetText("$888Default car disabled");
+            return;
+        }
+
+        var time = ScoreMgr.Map_GetRecord(null, map.MapUid, ScoreContext(car));
+        pb.DataAttributeSet("Time", time.ToString());
+        if (time > 0)
+        {
+            pb.SetText(FormatTime(time));
+        }
+
+        var combinationKey = $"{car}_0";
+        if (!TitleCombinations.ContainsKey(map.MapUid) || !TitleCombinations[map.MapUid].ContainsKey(combinationKey))
+        {
+            if (TitleCombinations.Count == 0)
+            {
+                validation.SetText("$888unknown validator");
+            }
+            else
+            {
+                validation.SetText("$888you can validate this!");
+            }
+            rank.SetText("-/0");
+            return;
+        }
+
+        var combination = TitleCombinations[map.MapUid][combinationKey];
+        var validator = combination.VL;
+        if (SoloUserInfos.ContainsKey(validator))
+        {
+            validator = SoloUserInfos[validator].N;
+        }
+        if (validator == "")
+        {
+            validation.SetText("$888unknown validator");
+        }
+        else
+        {
+            validation.SetText($"validated by {validator}");
+        }
+
+        var playerRank = 1;
+        var total = 0;
+        var i = 0;
+        while (i + 1 < combination.S.Count)
+        {
+            var count = combination.S[i + 1];
+            total += count;
+            if (combination.S[i] < time)
+            {
+                playerRank += count;
+            }
+            i += 2;
+        }
+        if (time > 0)
+        {
+            rank.SetText($"{playerRank}/{total}");
+        }
+        else
+        {
+            rank.SetText($"-/{total}");
+        }
+    }
+
+    private void DrawRatings(CMapInfo? map)
+    {
+        for (var i = 0; i < Cars.Length; i++)
+        {
+            var car = Cars[i];
+            var difficulty = (FrameDifficultyRatings.Controls[i] as CMlGauge)!;
+            var quality = (FrameQualityRatings.Controls[i] as CMlGauge)!;
+            var label = (FrameRatingsCars.Controls[i] as CMlLabel)!;
+            var star = FrameStars.Controls[i];
+            var combinationKey = $"{car}_0";
+            var starKey = $"{car}_0_Time";
+            var color = new Vec3(1, 1, 1);
+            difficulty.Ratio = 0;
+            quality.Ratio = 0;
+            star.Hide();
+            if (map is not null)
+            {
+                if (!IsCarAvailable(map, car))
+                {
+                    color = new Vec3(.55f, .55f, .55f);
+                }
+                else
+                {
+                    if (TitleCombinations.ContainsKey(map.MapUid) && TitleCombinations[map.MapUid].ContainsKey(combinationKey))
+                    {
+                        var combination = TitleCombinations[map.MapUid][combinationKey];
+                        difficulty.Ratio = MathLib.Max(0f, combination.D);
+                        quality.Ratio = MathLib.Max(0f, combination.Q);
+                    }
+                    else if (TitleCombinations.Count > 0)
+                    {
+                        color = new Vec3(1, 0, 0);
+                    }
+                    if (TitleStars.ContainsKey(map.MapUid) && TitleStars[map.MapUid].ContainsKey(starKey))
+                    {
+                        star.DataAttributeSet("Login", TitleStars[map.MapUid][starKey]);
+                        star.Show();
+                    }
+                }
+            }
+
+            difficulty.Color = color;
+            quality.Color = color;
+            label.TextColor = color;
+        }
+    }
+
+    private void DrawLeaderboard(CMlFrame board, string car)
+    {
+        var viewport = (board.GetFirstChild("FrameScrollRecords") as CMlFrame)!;
+        var records = (board.GetFirstChild("FrameRecords") as CMlFrame)!;
+        var status = (board.GetFirstChild("LabelStatus") as CMlLabel)!;
+        var loader = board.GetFirstChild("QuadLoadingLeaderboard");
+        var map = SelectedMap;
+        var unavailable = map is not null && !IsCarAvailable(map, car);
+        var key = "";
+        if (map is not null && !unavailable && MapConfirmedAt != -1)
+        {
+            key = LeaderboardKey(map, car, LeaderboardZone);
+        }
+
+        var hasRecords = key != "" && Leaderboards.ContainsKey(key);
+        var hasError = key != "" && LeaderboardErrors.ContainsKey(key);
+        var isLoading = key != "" && !hasRecords && !hasError;
+        viewport.Visible = hasRecords;
+        loader.Visible = isLoading;
+        status.Visible = !hasRecords && !isLoading;
+        if (!hasRecords)
+        {
+            viewport.ScrollMax.Y = 0;
+            viewport.ScrollOffset.Y = 0;
+            if (unavailable)
+            {
+                status.SetText("Leaderboard unavailable");
+            }
+            else if (map is null)
+            {
+                status.SetText("Select a map");
+            }
+            else if (MapConfirmedAt == -1)
+            {
+                status.SetText("Confirm map to load");
+            }
+            else if (hasError)
+            {
+                var error = LeaderboardErrors[key];
+                if (error == 10006)
+                {
+                    status.SetText("Offline mode");
+                }
+                else
+                {
+                    status.SetText($"Could not load ({error})");
+                }
+            }
+            return;
+        }
+
+        var entries = Leaderboards[key].Records;
+        viewport.ScrollMax.Y = MathLib.Max(0f, (entries.Length - records.Controls.Count) * 5f);
+        var offset = MathLib.Clamp((float)viewport.ScrollOffset.Y, 0f, (float)viewport.ScrollMax.Y);
+        LeaderboardScrollOffsets[viewport] = offset;
+        records.RelativePosition_V3.Y = -offset;
+        viewport.GetFirstChild("QuadRecordsScrollArea").RelativePosition_V3.Y = 2 - offset;
+
+        var index = MathLib.NearestInteger(offset / 5);
+        var rank = index + 1;
+        var previous = index;
+        while (previous > 0 && previous < entries.Length && entries[previous].Time == entries[previous - 1].Time)
+        {
+            rank -= 1;
+            previous -= 1;
+        }
+
+        foreach (var control in records.Controls)
+        {
+            var recordFrame = (control as CMlFrame)!;
+            var label = (recordFrame.Controls[0] as CMlLabel)!;
+            recordFrame.Controls[1].Hide();
+            recordFrame.Visible = index < entries.Length || (entries.Length == 0 && index == 0);
+            label.Visible = recordFrame.Visible;
+            if (index < entries.Length)
+            {
+                var entry = entries[index];
+                if (index > 0 && entry.Time != entries[index - 1].Time)
+                {
+                    rank = index + 1;
+                }
+                label.SetText($"{TextLib.FormatInteger(rank, 2)} {FormatTime(entry.Time)}  {entry.User.Nickname}");
+                label.DataAttributeSet("Car", car);
+                label.DataAttributeSet("GhostUrl", entry.GhostUrl);
+                label.Opacity = 1;
+                if (entry.Removed)
+                {
+                    label.Opacity = .5f;
+                }
+                recordFrame.Controls[1].Visible = GhostSelection == label;
+            }
+            else if (recordFrame.Visible)
+            {
+                label.SetText("01 -:--.---  $i$888you could be here!");
+                label.DataAttributeSet("GhostUrl", "");
+                label.Opacity = 1;
+            }
+
+            index += 1;
+        }
+    }
+
+    private void UpdateMapOverview(bool resetScroll)
+    {
+        var map = SelectedMap;
+        if (map is null)
+        {
+            FitLabelText(LabelSelectedMapName, "Select a map", 4.5f);
+        }
+        else
+        {
+            FitLabelText(LabelSelectedMapName, map.Name, 8);
+        }
+        QuadPlay.Parent.Visible = map is not null;
+        QuadExplore.Parent.Visible = map is not null;
+        QuadTM2Cars.StyleSelected = !IsTMUF;
+        QuadTMUFCars.StyleSelected = IsTMUF;
+        DrawRatings(map);
+
+        for (var i = 0; i < FrameLeaderboards.Controls.Count; i++)
+        {
+            var board = (FrameLeaderboards.Controls[i] as CMlFrame)!;
+            var visible = IsTMUF || i < 5;
+            board.Visible = visible;
+            FrameCars.Controls[i].Visible = visible;
+            FrameValidations.Controls[i].Visible = visible;
+            FrameRanks.Controls[i].Visible = visible;
+            if (!visible)
+            {
+                continue;
+            }
+
+            if (resetScroll)
+            {
+                var viewport = (board.GetFirstChild("FrameScrollRecords") as CMlFrame)!;
+                viewport.ScrollOffset.Y = 0;
+            }
+            DrawCarStats(map, board, i);
+            DrawLeaderboard(board, CarAtColumn(i));
+        }
+    }
+
+    private void LoadLeaderboards()
+    {
+        if (SelectedMap is null || MapConfirmedAt == -1)
+        {
+            return;
+        }
+
+        ImmutableArray<string> carsToRequest = new();
+        var map = SelectedMap;
+        var columnCount = VisibleCarColumns();
+        for (var column = 0; column < columnCount; column++)
+        {
+            var car = CarAtColumn(column);
+            if (!IsCarAvailable(map, car))
+            {
+                continue;
+            }
+
+            var key = LeaderboardKey(map, car, LeaderboardZone);
+            if (!LeaderboardRequestedAt.ContainsKey(key) || Now - LeaderboardRequestedAt[key] >= 60000)
+            {
+                LeaderboardRequestedAt[key] = Now;
+                LeaderboardErrors.Remove(key);
+                carsToRequest.Add(car);
+            }
+        }
+
+        if (carsToRequest.Length > 0)
+        {
+            SendCustomEvent("LoadLeaderboards", new[] { map.MapUid, GetLaps(map).ToString(), carsToRequest.ToJson(), LeaderboardZone });
+        }
+    }
+
+    private void ProcessLeaderboard(string type, IList<string> data)
+    {
+        if (data.Count < 4)
+        {
+            return;
+        }
+        var mapUid = data[0];
+        var car = data[1];
+        var zone = data[3];
+        // The response identifies the map, car and zone. The lap count is fixed by the map.
+        var key = $"{mapUid}@{zone}@{car}";
+        if (type == "LeaderboardData")
+        {
+            SEnvimaniaRecordsResponse response = new();
+            if (response.FromJson(data[2]))
+            {
+                Leaderboards[key] = response;
+                LeaderboardErrors.Remove(key);
+            }
+            else
+            {
+                LeaderboardErrors[key] = 500;
+            }
+        }
+        else
+        {
+            LeaderboardErrors[key] = TextLib.ToInteger(data[2]);
+        }
+
+        if (MapConfirmedAt == -1 || SelectedMap is null || SelectedMap.MapUid != mapUid || LeaderboardZone != zone)
+        {
+            return;
+        }
+        var columnCount = VisibleCarColumns();
+        for (var i = 0; i < columnCount; i++)
+        {
+            if (CarAtColumn(i) == car)
+            {
+                var board = (FrameLeaderboards.Controls[i] as CMlFrame)!;
+                if (GhostSelection is not null && GhostSelection.ControlId != "LabelPersonalBest" && GhostSelection.DataAttributeGet("Car") == car)
+                {
+                    ClearGhostSelection();
+                }
+                DrawLeaderboard(board, car);
+                break;
+            }
+        }
+    }
+
+    private void SwitchCars(bool isTMUF)
+    {
+        ClearGhostSelection();
+        IsTMUF = isTMUF;
+        LoadLeaderboards();
+        UpdateMapOverview(true);
+    }
+
+    private string GetZonePath(IList<string> zones)
+    {
+        var path = zones[0];
+        var i = 1;
+        while (i <= LeaderboardZoneIndex)
+        {
+            path = $"{path}|{zones[i]}";
+            i += 1;
+        }
+        return path;
+    }
+
+    private void UpdateLeaderboardZone()
+    {
+        ClearGhostSelection();
+        IList<string> zones = TextLib.Split("|", LocalUser.ZonePath);
+        LeaderboardZoneIndex += 1;
+        if (LeaderboardZoneIndex >= zones.Count)
+        {
+            LeaderboardZoneIndex = 0;
+        }
+
+        LeaderboardZone = "World";
+        var zoneName = "World";
+        if (zones.Count > 0 && zones[LeaderboardZoneIndex] != "")
+        {
+            zoneName = zones[LeaderboardZoneIndex];
+            LeaderboardZone = GetZonePath(zones);
+        }
+        FitLabelText(LabelLeaderboardZone, zoneName, 2);
+        LoadLeaderboards();
+        UpdateMapOverview(true);
+    }
+
+    private void SelectCampaign(int index)
+    {
+        if (index < 0 || index >= CampaignCount)
+        {
+            return;
+        }
+
+        var soloCampaignIndex = Local<int>.For(Page);
+        soloCampaignIndex.Set(index * CampaignSetSize);
+        CampaignIndex = index;
+        Campaign = DataFileMgr.Campaigns[index * CampaignSetSize];
+        SelectedMap = null;
+        SelectedRow = -1;
+        MapConfirmedAt = -1;
+        MapPreviewByKeyboard = false;
+        LabelCampaignTitle.SetText($"{CampaignName(index)} campaign");
+        ClearGhostSelection();
+        UpdateCampaignList();
+        BuildGrid();
+        UpdateMapOverview(true);
+    }
+
+    private void SendMapAction(string type)
+    {
+        if (SelectedMap is null)
+        {
+            return;
+        }
+
+        var row = Rows[SelectedRow];
+        SendCustomEvent(type, new[] { row.GroupIndex.ToString(), (row.FirstMapIndex + SelectedColumn).ToString() });
+    }
+
+    private void SelectMap(int rowIndex, int column, bool confirm, bool keyboard)
+    {
+        if (Campaign is null || rowIndex < 0 || rowIndex >= Rows.Count)
+        {
+            return;
+        }
+
+        var row = Rows[rowIndex];
+        var group = Campaign.MapGroups[row.GroupIndex];
+        var mapIndex = row.FirstMapIndex + column;
+        if (row.FirstMapIndex < 0 || column < 0 || mapIndex >= group.MapInfos.Count)
+        {
+            return;
+        }
+
+        var redrawGrid = confirm || keyboard || MapConfirmedAt != -1 || MapPreviewByKeyboard;
+        MapConfirmedAt = -1;
+        if (confirm)
+        {
+            MapConfirmedAt = Now;
+        }
+        MapPreviewByKeyboard = keyboard && !confirm;
+        SelectedRow = rowIndex;
+        SelectedColumn = column;
+        SelectedMap = group.MapInfos[mapIndex];
+        ClearGhostSelection();
+        if (keyboard)
+        {
+            var offset = (float)FrameCampaignViewport.ScrollOffset.Y;
+            var min = MathLib.Max(0f, row.Top + row.Height - ViewportHeight);
+            FrameCampaignViewport.ScrollOffset.Y = MathLib.Clamp(offset, min, row.Top);
+        }
+        if (redrawGrid)
+        {
+            DrawGrid(true);
+        }
+        LoadLeaderboards();
+        UpdateMapOverview(true);
+    }
+
+    private void ClickMap(CMlControl control)
+    {
+        var row = TextLib.ToInteger(control.DataAttributeGet("Row"));
+        var column = TextLib.ToInteger(control.DataAttributeGet("Column"));
+        var alreadyConfirmed = MapConfirmedAt != -1 && row == SelectedRow && column == SelectedColumn;
+        if (alreadyConfirmed && Now - MapConfirmedAt < 500)
+        {
+            SendMapAction("PlayMap");
+            return;
+        }
+
+        Audio.PlaySoundEvent(CAudioManager.ELibSound.Valid, 0, 1);
+        SelectMap(row, column, !alreadyConfirmed, false);
+    }
+
+    private void Quickplay()
+    {
+        if (Rows.Count > 0)
+        {
+            PlayClickSound();
+            SendCustomEvent("Quickplay", new[] { "[]" });
+        }
+    }
+
+    private void HandleNavigation(CMlScriptEvent.EMenuNavAction action)
+    {
+        if (action == CMlScriptEvent.EMenuNavAction.Cancel)
+        {
+            SendCustomEvent("MainMenu", new[] { "" });
+            return;
+        }
+
+        if (SidebarFocus != -1)
+        {
+            switch (action)
+            {
+                case CMlScriptEvent.EMenuNavAction.Left:
+                    SidebarFocus = -1;
+                    break;
+                case CMlScriptEvent.EMenuNavAction.Up:
+                    SidebarFocus = MathLib.Max(0, SidebarFocus - 1);
+                    break;
+                case CMlScriptEvent.EMenuNavAction.Down:
+                    SidebarFocus = MathLib.Min(CampaignCount, SidebarFocus + 1);
+                    break;
+                case CMlScriptEvent.EMenuNavAction.Select:
+                    if (SidebarFocus == CampaignCount)
+                    {
+                        Quickplay();
+                    }
+                    else if (SidebarFocus != CampaignIndex)
+                    {
+                        SelectCampaign(SidebarFocus);
+                    }
+                    break;
+            }
+            UpdateCampaignList();
+            return;
+        }
+
+        if (Campaign is null || Rows.Count == 0)
+        {
+            SidebarFocus = CampaignIndex;
+            UpdateCampaignList();
+            return;
+        }
+        if (SelectedRow == -1)
+        {
+            SelectMap(1, 0, action == CMlScriptEvent.EMenuNavAction.Select, true);
+            return;
+        }
+
+        var rowIndex = SelectedRow;
+        var column = SelectedColumn;
+        switch (action)
+        {
+            case CMlScriptEvent.EMenuNavAction.Select:
+                if (MapConfirmedAt == -1)
+                {
+                    SelectMap(rowIndex, column, true, true);
+                }
+                else
+                {
+                    SendMapAction("PlayMap");
+                }
+                return;
+            case CMlScriptEvent.EMenuNavAction.Left:
+                column = MathLib.Max(0, column - 1);
+                break;
+            case CMlScriptEvent.EMenuNavAction.Right:
+                var row = Rows[rowIndex];
+                var rowEnd = MathLib.Min(Columns, Campaign.MapGroups[row.GroupIndex].MapInfos.Count - row.FirstMapIndex);
+                if (column + 1 == rowEnd)
+                {
+                    SidebarFocus = CampaignIndex;
+                    UpdateCampaignList();
+                    return;
+                }
+                column += 1;
+                break;
+            case CMlScriptEvent.EMenuNavAction.Up:
+                rowIndex -= 1;
+                if (rowIndex >= 0 && Rows[rowIndex].FirstMapIndex == -1)
+                {
+                    rowIndex -= 1;
+                }
+                break;
+            case CMlScriptEvent.EMenuNavAction.Down:
+                rowIndex += 1;
+                if (rowIndex < Rows.Count && Rows[rowIndex].FirstMapIndex == -1)
+                {
+                    rowIndex += 1;
+                }
+                break;
+        }
+
+        if (rowIndex >= 0 && rowIndex < Rows.Count && (rowIndex != SelectedRow || column != SelectedColumn))
+        {
+            var row = Rows[rowIndex];
+            column = MathLib.Min(column, Campaign.MapGroups[row.GroupIndex].MapInfos.Count - row.FirstMapIndex - 1);
+            SelectMap(rowIndex, column, false, true);
+        }
+    }
+
+    private void HandleGhostClick(CMlControl control)
+    {
+        if (SelectedMap is null)
+        {
+            return;
+        }
+
+        var car = control.DataAttributeGet("Car");
+        var ghostUrl = control.DataAttributeGet("GhostUrl");
+        var personalBest = control.ControlId == "LabelPersonalBest";
+        if (car == "" || !IsCarAvailable(SelectedMap, car)
+            || (personalBest && control.DataAttributeGet("Time") == "-1")
+            || (!personalBest && ghostUrl == ""))
+        {
+            return;
+        }
+
+        if (GhostSelection == control)
+        {
+            ClearGhostSelection();
+            var row = Rows[SelectedRow];
+            SendCustomEvent("ViewGhost", new[] { row.GroupIndex.ToString(), (row.FirstMapIndex + SelectedColumn).ToString(), car, ghostUrl });
+            return;
+        }
+
+        ClearGhostSelection();
+        GhostSelection = control;
+        if (personalBest)
+        {
+            var label = (control as CMlLabel)!;
+            label.TextColor = new Vec3(.5f, .8f, 1);
+        }
+        else
+        {
+            control.Parent.Controls[1].Show();
+        }
+    }
+
+    private void AnimateMapHover(CMlControl button, string scale)
+    {
+        var animation = $"<frame scale=\"{scale}\"/>";
+        AnimMgr.Add(button.Parent, animation, 120, CAnimManager.EAnimManagerEasing.QuadOut);
+        if (MapTileArtwork.ContainsKey(button))
+        {
+            AnimMgr.Add(MapTileArtwork[button], animation, 120, CAnimManager.EAnimManagerEasing.QuadOut);
+        }
+    }
+
+    public SoloMenu()
+    {
+        QuadBack.MouseClick += () =>
+        {
+            PlayClickSound();
+            SendCustomEvent("MainMenu", new[] { "" });
+        };
+        QuadPlay.MouseClick += () =>
+        {
+            PlayClickSound();
+            SendMapAction("PlayMap");
+        };
+        QuadExplore.MouseClick += () =>
+        {
+            PlayClickSound();
+            SendMapAction("ExploreMap");
+        };
+        QuadQuickplay.MouseClick += () => { Quickplay(); };
+        QuadTM2Cars.MouseClick += () => { SwitchCars(false); };
+        QuadTMUFCars.MouseClick += () => { SwitchCars(true); };
+        QuadLeaderboardZone.MouseClick += () => { UpdateLeaderboardZone(); };
+        QuadScrollbar.MouseClick += () =>
+        {
+            DraggingScrollbar = true;
+            ScrollbarGrabOffset = (float)QuadScrollbar.AbsolutePosition_V3.Y - MouseY;
+        };
+        QuadScrollbarTrack.MouseClick += () =>
+        {
+            DraggingScrollbar = true;
+            ScrollbarGrabOffset = (float)QuadScrollbar.Size.Y / 2;
+            UpdateGridScroll();
+        };
+
+        MouseClick += (control, id) =>
+        {
+            if (id == "QuadCampaignButton")
+            {
+                SidebarFocus = -1;
+                var index = TextLib.ToInteger(control.DataAttributeGet("Campaign"));
+                if (index != CampaignIndex)
+                {
+                    PlayClickSound();
+                    SelectCampaign(index);
+                }
+                UpdateCampaignList();
+            }
+            else if (id == "QuadMapButton")
+            {
+                SidebarFocus = -1;
+                UpdateCampaignList();
+                ClickMap(control);
+            }
+            else if (control == LabelSelectedMapName && SelectedMap is not null)
+            {
+                OpenLink($"https://envimix.gbx.tools/maps/{SelectedMap.MapUid}", CMlScript.LinkType.ExternalBrowser);
+            }
+            else if (id == "LabelPersonalBest" || id == "LabelGhostRecord")
+            {
+                HandleGhostClick(control);
+            }
+        };
+
+        MouseOver += (control, id) =>
+        {
+            if (id == "QuadMapButton")
+            {
+                if (MapConfirmedAt == -1)
+                {
+                    var row = TextLib.ToInteger(control.DataAttributeGet("Row"));
+                    var column = TextLib.ToInteger(control.DataAttributeGet("Column"));
+                    if (row != SelectedRow || column != SelectedColumn || MapPreviewByKeyboard)
+                    {
+                        SelectMap(row, column, false, false);
+                    }
+                }
+                AnimateMapHover(control, "1.04");
+                Audio.PlaySoundEvent(CAudioManager.ELibSound.Focus, 1, 1);
+            }
+            else if (control.Parent == FrameStars)
+            {
+                AnimMgr.Add(control, "<quad scale=\"1.2\"/>", 150, CAnimManager.EAnimManagerEasing.QuadOut);
+                var login = control.DataAttributeGet("Login");
+                var name = login;
+                if (SoloUserInfos.ContainsKey(login))
+                {
+                    name = SoloUserInfos[login].N;
+                }
+                ShowTooltip(name);
+            }
+        };
+
+        MouseOut += (control, id) =>
+        {
+            if (id == "QuadMapButton")
+            {
+                AnimateMapHover(control, "1");
+            }
+            else if (control.Parent == FrameStars)
+            {
+                AnimMgr.Add(control, "<quad scale=\"1\"/>", 150, CAnimManager.EAnimManagerEasing.QuadOut);
+                FrameTooltip.Hide();
+            }
+        };
+
+        MenuNavigation += (action) => { HandleNavigation(action); };
+
+        PluginCustomEvent += (type, data) =>
+        {
+            switch (type)
+            {
+                case "AnimateOpen":
+                    EnableMenuNavigationInputs = true;
+                    UpdateCompletion();
+                    DrawGrid(true);
+                    LoadLeaderboards();
+                    UpdateMapOverview(false);
+                    AnimMgr.Add(FrameCampaignOverview, "<frame pos=\"0 80\"/>", 600, CAnimManager.EAnimManagerEasing.QuadOut);
+                    AnimMgr.Add(FrameMapOverview, "<frame pos=\"-155 -41\"/>", 400, CAnimManager.EAnimManagerEasing.QuadOut);
+                    break;
+                case "AnimateClose":
+                    EnableMenuNavigationInputs = false;
+                    DraggingScrollbar = false;
+                    FrameTooltip.Hide();
+                    AnimMgr.Add(FrameCampaignOverview, "<frame pos=\"0 -50\"/>", 400, CAnimManager.EAnimManagerEasing.QuadOut);
+                    AnimMgr.Add(FrameMapOverview, "<frame pos=\"-155 10\"/>", 600, CAnimManager.EAnimManagerEasing.QuadOut);
+                    break;
+                case "GeneralStats":
+                    var titleStars = Local<Dictionary<string, Dictionary<string, string>>>.For(Page);
+                    var titleCombinations = Local<Dictionary<string, Dictionary<string, SCombinationStat>>>.For(Page);
+                    var soloUserInfos = Local<Dictionary<string, STitleUserInfo>>.For(Page);
+                    TitleStars = titleStars.Get();
+                    TitleCombinations = titleCombinations.Get();
+                    SoloUserInfos = soloUserInfos.Get();
+                    UpdateMapOverview(false);
+                    break;
+                case "Skillpoints":
+                    ReceivedSkillpoints = true;
+                    LabelSkillpoints.SetText(data[0]);
+                    break;
+                case "ActivityPoints":
+                    ReceivedActivityPoints = true;
+                    LabelActivityPoints.SetText(data[0]);
+                    break;
+                case "SetPoints":
+                    if (!ReceivedSkillpoints)
+                    {
+                        LabelSkillpoints.SetText(data[0]);
+                    }
+                    if (!ReceivedActivityPoints)
+                    {
+                        LabelActivityPoints.SetText(data[1]);
+                    }
+                    break;
+                case "LeaderboardData":
+                    ProcessLeaderboard(type, data);
+                    break;
+                case "LeaderboardError":
+                    ProcessLeaderboard(type, data);
+                    break;
+            }
+        };
+    }
+
+    public void Main()
+    {
+        Cars = new() { "CanyonCar", "StadiumCar", "ValleyCar", "LagoonCar", "TrafficCar", "DesertCar", "SnowCar", "RallyCar", "IslandCar", "BayCar", "CoastCar" };
+        CampaignNames = new() { "Canyon", "Stadium", "Valley", "Lagoon" };
+        GroupNames = new() { "White", "Green", "Blue", "Red", "Black" };
+        GroupColors = new()
+        {
+            new Vec3(.88f, .9f, .93f),
+            new Vec3(.4f, .78f, .48f),
+            new Vec3(.38f, .65f, .95f),
+            new Vec3(.88f, .4f, .4f),
+            new Vec3(.47f, .45f, .55f),
+        };
+
+        FrameMapOverview.RelativePosition_V3.Y = 10;
+        AudioClick = Audio.CreateSound("file://Media/Sounds/Click.wav");
+        Page.GetClassChildren("LOADING", Page.MainFrame, true);
+        CampaignCount = MathLib.Min(FrameCampaignList.Controls.Count, (DataFileMgr.Campaigns.Count + CampaignSetSize - 1) / CampaignSetSize);
+        if (CampaignCount > 0)
+        {
+            SelectCampaign(0);
+        }
+        else
+        {
+            UpdateCampaignList();
+            BuildGrid();
+            UpdateMapOverview(true);
+        }
+    }
+
+    public void Loop()
+    {
+        if (!EnableMenuNavigationInputs)
+        {
+            return;
+        }
+
+        UpdateGridScroll();
+        foreach (var control in Page.GetClassChildren_Result)
+        {
+            if (control.Visible)
+            {
+                control.RelativeRotation += Period * .2f;
+            }
+        }
+        if (FrameTooltip.Visible)
+        {
+            FrameTooltip.RelativePosition_V3 = new Vec2(MouseX, MouseY);
+        }
+
+        if (StatsRequestedAt == -1 || Now - StatsRequestedAt >= 60000)
+        {
+            StatsRequestedAt = Now;
+            SendCustomEvent("Stats", new[] { "" });
+            LoadLeaderboards();
+        }
+
+        var columnCount = VisibleCarColumns();
+        for (var i = 0; i < columnCount; i++)
+        {
+            var board = (FrameLeaderboards.Controls[i] as CMlFrame)!;
+            var viewport = (board.GetFirstChild("FrameScrollRecords") as CMlFrame)!;
+            if (viewport.Visible && LeaderboardScrollOffsets.ContainsKey(viewport) && viewport.ScrollOffset.Y != LeaderboardScrollOffsets[viewport])
+            {
+                if (GhostSelection is not null && GhostSelection.ControlId != "LabelPersonalBest" && GhostSelection.DataAttributeGet("Car") == CarAtColumn(i))
+                {
+                    ClearGhostSelection();
+                }
+                DrawLeaderboard(board, CarAtColumn(i));
+            }
+        }
+    }
+}

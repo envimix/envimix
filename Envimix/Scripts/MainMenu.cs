@@ -912,7 +912,13 @@ public class MainMenu : CManiaAppTitle, IContext
     // Distribution branches return here the campaign selected in their solo menu
     private CCampaign GetCampaignForMaps()
     {
-        return DataFileMgr.Campaigns[0];
+        var soloCampaignIndex = Local<int>.For(SoloMenuLayer.LocalPage);
+        var campaignIndex = soloCampaignIndex.Get();
+        if (campaignIndex < 0 || campaignIndex >= DataFileMgr.Campaigns.Count || campaignIndex % CampaignSetSize != 0)
+        {
+            return DataFileMgr.Campaigns[0];
+        }
+        return DataFileMgr.Campaigns[campaignIndex];
     }
 
     private void PlayMap(int mapGroupNum, int mapInfoNum)
@@ -1121,8 +1127,10 @@ public class MainMenu : CManiaAppTitle, IContext
 
         Log("Trying to open requested map UID: " + EnvimixOpenMapUid);
 
-        foreach (var campaign in DataFileMgr.Campaigns)
+        var campaignIndex = 0;
+        while (campaignIndex < DataFileMgr.Campaigns.Count)
         {
+            var campaign = DataFileMgr.Campaigns[campaignIndex];
             foreach (var mapGroup in campaign.MapGroups)
             {
                 for (var i = 0; i < mapGroup.MapInfos.Count; i++)
@@ -1131,11 +1139,12 @@ public class MainMenu : CManiaAppTitle, IContext
                     if (mapInfo.MapUid == EnvimixOpenMapUid)
                     {
                         EnvimixOpenMapUid = "";
-                        PlayMap(campaign.MapGroups.IndexOf(mapGroup), i);
+                        PlayMap(campaign, mapInfo);
                         return;
                     }
                 }
             }
+            campaignIndex += CampaignSetSize;
         }
 
         Log("Requested map UID not found: " + EnvimixOpenMapUid);
@@ -1302,7 +1311,8 @@ public class MainMenu : CManiaAppTitle, IContext
         var skillpointsTotal = 0;
         var activityPointsTotal = 0;
 
-        for (var i = 0; i < DataFileMgr.Campaigns.Count / CampaignSetSize; i++)
+        var campaignCount = (DataFileMgr.Campaigns.Count + CampaignSetSize - 1) / CampaignSetSize;
+        for (var i = 0; i < campaignCount; i++)
         {
             var campaign = DataFileMgr.Campaigns[i * CampaignSetSize];
 
@@ -1315,8 +1325,12 @@ public class MainMenu : CManiaAppTitle, IContext
                 {
                     foreach (var car in Cars)
                     {
+                        if (IsDefaultCar(mapInfo, car))
+                        {
+                            continue;
+                        }
+
                         var scoreContext = GetScoreContext(mapInfo, car);
-                        var isDefaultCar = IsDefaultCar(mapInfo, car);
 
                         var pbTime = ScoreMgr.Map_GetRecord(null, mapInfo.MapUid, scoreContext);
 
@@ -1394,7 +1408,7 @@ public class MainMenu : CManiaAppTitle, IContext
                         var validationLogin = combination.VL;
                         var validationTimestampInSeconds = combination.VD;
 
-                        if (!isDefaultCar && validationLogin == LocalUser.Login && validationTimestampInSeconds != "" && campaignReleaseAt != "")
+                        if (validationLogin == LocalUser.Login && validationTimestampInSeconds != "" && campaignReleaseAt != "")
                         {
                             var campaignReleaseTimestampInSeconds = campaignReleaseAt;
                             var validationAge = TimeLib.GetDelta(validationTimestampInSeconds, campaignReleaseTimestampInSeconds);
@@ -1428,6 +1442,7 @@ public class MainMenu : CManiaAppTitle, IContext
 
         LayerCustomEvent(SoloMenuLayer, "GeneralStats", new[] { "" });
         LayerCustomEvent(LeaderboardsLayer, "UserInfos", new[] { "" });
+        EvaluateOfflinePoints(stats);
     }
 
     private void ProcessTitleCompletionStats(STitleCompletionStats stats)

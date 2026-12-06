@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<manialink version="3" xmlns="manialink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="manialink https://raw.githubusercontent.com/reaby/manialink-xsd/main/manialink_v3_ns.xsd">
+    <framemodel id="FramemodelMapSelector">
+        <quad size="43 43" halign="center" valign="center" style="Bgs1" substyle="BgCardList" modulatecolor="258"/>
+        <quad id="QuadMapButton" size="43 43" halign="center" valign="center" style="Bgs1" substyle="BgCardInventoryItem" colorize="258" opacity=".75" z-index="1" scriptevents="1"/>
+    </framemodel>
+    <framemodel id="FramemodelMapSelectorRow">
+        <frameinstance modelid="FramemodelMapSelector"/>
+        <frameinstance modelid="FramemodelMapSelector"/>
+        <frameinstance modelid="FramemodelMapSelector"/>
+        <frameinstance modelid="FramemodelMapSelector"/>
+        <frameinstance modelid="FramemodelMapSelector"/>
+    </framemodel>
+    <framemodel id="FramemodelMap">
+        <quad id="QuadMapThumbnail" size="39 39" halign="center" valign="center" z-index="2"/>
+        <quad pos="0 -13" size="39 6.5" halign="center" bgcolor="111E" z-index="3"/>
+        <label id="LabelMapName" pos="-17 -16.3" size="30 5" textfont="OswaldMono" textsize="2.6" valign="center2" z-index="4"/>
+        <quad id="QuadMapComplete" pos="15 -16.25" size="4.25 4.25" halign="center" valign="center" style="Icons64x64_1" substyle="LvlGreen" z-index="4" hidden="1"/>
+        <label id="LabelMapLaps" pos="17 17" size="27 5" halign="right" textfont="RajdhaniMono" textsize="1.7" textemboss="1" z-index="4" hidden="1"/>
+    </framemodel>
+    <framemodel id="FramemodelGridRow">
+        <frame id="FrameGroupBar">
+            <quad size="230 9" style="Bgs1" substyle="BgCardList" modulatecolor="223"/>
+            <quad id="QuadGroupAccent" size="1.5 9" bgcolor="DDD" z-index="1"/>
+            <label id="LabelGroupName" pos="5 -4.7" size="85 7" textprefix="$t" textfont="RajdhaniMono" textsize="2.8" valign="center2" z-index="2"/>
+            <label id="LabelGroupMapCount" pos="225 -4.7" size="45 7" halign="right" textfont="Oswald" textsize="2" valign="center2" z-index="2"/>
+        </frame>
+        <frame id="FrameMapRow" pos="0 -22.5">
+            <frameinstance modelid="FramemodelMap" pos="25 0"/>
+            <frameinstance modelid="FramemodelMap" pos="70 0"/>
+            <frameinstance modelid="FramemodelMap" pos="115 0"/>
+            <frameinstance modelid="FramemodelMap" pos="160 0"/>
+            <frameinstance modelid="FramemodelMap" pos="205 0"/>
+        </frame>
+    </framemodel>
+    <framemodel id="FramemodelCampaignEntry">
+        <quad size="60 9.5" bgcolor="000B" valign="center"/>
+        <frame id="FrameCampaignArt" pos="30 0" clip="1" clipposn="0 0" clipsizen="58 8" z-index="1">
+            <quad id="QuadCampaignArt" size="58 11.6" halign="center" valign="center" opacity=".75"/>
+        </frame>
+        <quad id="QuadCampaignButton" size="60 9.5" valign="center" style="Bgs1" substyle="BgCardInventoryItem" colorize="5AF" opacity=".7" scriptevents="1" z-index="2"/>
+        <label id="LabelCampaignEntry" pos="30 -.1" size="56 8" halign="center" valign="center2" style="TextTitle3" textsize="2.4" textemboss="1" z-index="3"/>
+    </framemodel>
+    <framemodel id="FramemodelRating">
+        <gauge pos="0 0" z-index="0" size="35 8" drawbg="0" valign="center"/>
+        <gauge pos="0 -5" z-index="0" size="35 8" drawbg="0" valign="center"/>
+        <gauge pos="0 -10" z-index="0" size="35 8" drawbg="0" valign="center"/>
+        <gauge pos="0 -15" z-index="0" size="35 8" drawbg="0" valign="center"/>
+        <gauge pos="0 -20" z-index="0" size="35 8" drawbg="0" valign="center"/>
+        <gauge pos="0 -25" z-index="0" size="35 8" drawbg="0" valign="center"/>
+        <gauge pos="0 -30" z-index="0" size="35 8" drawbg="0" valign="center"/>
+        <gauge pos="0 -35" z-index="0" size="35 8" drawbg="0" valign="center"/>
+        <gauge pos="0 -40" z-index="0" size="35 8" drawbg="0" valign="center"/>
+        <gauge pos="0 -45" z-index="0" size="35 8" drawbg="0" valign="center"/>
+        <gauge pos="0 -50" z-index="0" size="35 8" drawbg="0" valign="center"/>
+    </framemodel>
+    <framemodel id="FramemodelRecord">
+        <label id="LabelGhostRecord" size="300 5" text="01 -:--.---  $i$888you could be here!" textfont="OswaldMono" textsize="2.2" valign="center2" hidden="1" style="TextCardRaceRank" scriptevents="1"/>
+        <quad pos="-1 0.2" z-index="0" size="44 5" valign="center" style="Bgs1" substyle="BgMetalBar" opacity="0.2" hidden="1"/>
+    </framemodel>
+    <framemodel id="FramemodelLeaderboard">
+        <frame id="FrameScrollRecords" clip="1" clipsizen="44 50" clipposn="21 -22" scroll="1" scrollgrid="0 5" scrollmax="0 0">
+            <quad id="QuadRecordsScrollArea" pos="0 2" size="44 50" scriptevents="1"/>
+            <frame id="FrameRecords" z-index="1">
+                <frameinstance modelid="FramemodelRecord"/>
+                <frameinstance modelid="FramemodelRecord" pos="0 -5"/>
+                <frameinstance modelid="FramemodelRecord" pos="0 -10"/>
+                <frameinstance modelid="FramemodelRecord" pos="0 -15"/>
+                <frameinstance modelid="FramemodelRecord" pos="0 -20"/>
+                <frameinstance modelid="FramemodelRecord" pos="0 -25"/>
+                <frameinstance modelid="FramemodelRecord" pos="0 -30"/>
+                <frameinstance modelid="FramemodelRecord" pos="0 -35"/>
+                <frameinstance modelid="FramemodelRecord" pos="0 -40"/>
+                <frameinstance modelid="FramemodelRecord" pos="0 -45"/>
+            </frame>
+        </frame>
+        <frame id="FramePersonalBest" pos="21.5 -52.5" scale="1.5">
+            <quad z-index="0" size="29 6" style="Bgs1" substyle="BgCardList" halign="center"/>
+            <quad z-index="0" size="29 6" style="Bgs1" substyle="BgCardList" halign="center" />
+            <label id="LabelPersonalBest" pos="0 -2.7" z-index="1" size="30 6" text="-:--.---" halign="center" valign="center" textfont="RajdhaniMono" textprefix="$t" textsize="2" style="TextCardRaceRank" scriptevents="1" />
+        </frame>
+        <quad id="QuadLoadingLeaderboard" pos="21 -20" z-index="0" size="20 20" halign="center" valign="center" style="BgRaceScore2" substyle="SandTimer" class="LOADING" hidden="1" />
+        <label id="LabelStatus" pos="21 -20" z-index="0" size="40 5" text="Select a map" halign="center" valign="center" textsize="2" textfont="BiryaniDemiBold"/>
+    </framemodel>
+
+    <!-- Reserve the front half of the depth range for the main menu layer. -->
+    <frame z-index="1"/>
+    <frame z-index="0">
+        <frame pos="0 -1.5" clip="1" clipsizen="320 130" clipposn="0 25">
+            <frame id="FrameCampaignOverview" pos="0 -50">
+                <frame pos="-155 0">
+                    <quad pos="0 1.5" size="241 121.5" style="Bgs1" substyle="BgCardList" modulatecolor="123"/>
+                    <quad pos="0 1.5" size="241 121.5" style="Bgs1" substyle="BgCardList"/>
+                    <label id="LabelCampaignTitle" pos="5 -5" size="185 9" textprefix="$t" textfont="RajdhaniMono" textsize="3.5" valign="center2" z-index="1"/>
+                    <label id="LabelEmptyCampaign" pos="120 -58" size="200 8" halign="center" valign="center2" text="No maps in this campaign" textfont="RajdhaniMono" z-index="1" hidden="1"/>
+                    <frame id="FrameCampaignViewport" pos="4 -11" z-index="1" clip="1" clipsizen="230 106" clipposn="115 -53" scroll="1" scrollgrid="0 9" scrollmax="0 0">
+                        <quad id="QuadGridScrollArea" size="230 106" scriptevents="1"/>
+                        <!-- Give the artwork and selectors separate depth ranges before the grid branches into tiles. -->
+                        <frame id="FrameCampaignSelectors" z-index="1">
+                            <frameinstance modelid="FramemodelMapSelectorRow"/>
+                            <frameinstance modelid="FramemodelMapSelectorRow"/>
+                            <frameinstance modelid="FramemodelMapSelectorRow"/>
+                            <frameinstance modelid="FramemodelMapSelectorRow"/>
+                            <frameinstance modelid="FramemodelMapSelectorRow"/>
+                            <frameinstance modelid="FramemodelMapSelectorRow"/>
+                        </frame>
+                        <frame id="FrameCampaignGrid" z-index="2">
+                            <frameinstance modelid="FramemodelGridRow"/>
+                            <frameinstance modelid="FramemodelGridRow"/>
+                            <frameinstance modelid="FramemodelGridRow"/>
+                            <frameinstance modelid="FramemodelGridRow"/>
+                            <frameinstance modelid="FramemodelGridRow"/>
+                            <frameinstance modelid="FramemodelGridRow"/>
+                        </frame>
+                    </frame>
+                    <frame pos="237.5 -11" z-index="2">
+                        <quad id="QuadScrollbarTrack" size="2.5 106" halign="center" style="Bgs1" substyle="BgMetalBar" modulatecolor="222" scriptevents="1"/>
+                        <quad id="QuadScrollbar" size="2.5 20" halign="center" style="Bgs1" substyle="BgWindow4" modulatecolor="8BC" scriptevents="1" z-index="1" hidden="1"/>
+                    </frame>
+                </frame>
+                <frame pos="89 0">
+                    <quad pos="0 1.5" size="66 121.5" style="Bgs1" substyle="BgCardList" modulatecolor="123"/>
+                    <quad pos="0 1.5" size="66 121.5" style="Bgs1" substyle="BgCardList"/>
+                    <label pos="33 -5" size="60 8" halign="center" valign="center2" text="Campaigns" textprefix="$t" textfont="RajdhaniMono" textsize="3.5" z-index="1"/>
+                    <frame id="FrameCampaignList" pos="3 -14.5" z-index="1">
+                        <frameinstance modelid="FramemodelCampaignEntry"/>
+                        <frameinstance modelid="FramemodelCampaignEntry" pos="0 -10"/>
+                        <frameinstance modelid="FramemodelCampaignEntry" pos="0 -20"/>
+                        <frameinstance modelid="FramemodelCampaignEntry" pos="0 -30"/>
+                        <frameinstance modelid="FramemodelCampaignEntry" pos="0 -40"/>
+                        <frameinstance modelid="FramemodelCampaignEntry" pos="0 -50"/>
+                        <frameinstance modelid="FramemodelCampaignEntry" pos="0 -60"/>
+                    </frame>
+                    <frame pos="3 -81" z-index="1">
+                        <quad size="60 .4" bgcolor="69A7"/>
+                        <label pos="1 -4.5" size="32 7" text="Skillpoints" textfont="RajdhaniMono" textsize="2.2" valign="center2"/>
+                        <label id="LabelSkillpoints" pos="59 -4.5" size="30 7" text="—" textfont="OswaldMono" textcolor="7F8" textsize="2.2" halign="right" valign="center2"/>
+                        <label pos="1 -10.5" size="32 7" text="Activity points" textfont="RajdhaniMono" textsize="2.2" valign="center2"/>
+                        <label id="LabelActivityPoints" pos="59 -10.5" size="30 7" text="—" textfont="OswaldMono" textcolor="7EF" textsize="2.2" halign="right" valign="center2"/>
+                        <label pos="1 -16.5" size="32 7" text="Completion" textfont="RajdhaniMono" textsize="2.2" valign="center2"/>
+                        <label id="LabelCompletionPercentage" pos="59 -16.5" size="30 7" text="—" textfont="OswaldMono" textsize="2.2" halign="right" valign="center2"/>
+                    </frame>
+                    <frame pos="33 -104" z-index="1">
+                        <quad size="60 12" halign="center" style="Bgs1" substyle="BgTitle" colorize="084" opacity=".65"/>
+                        <quad id="QuadQuickplay" size="60 12" halign="center" style="Bgs1" substyle="BgCardInventoryItem" colorize="4E8" scriptevents="1"/>
+                        <label pos="0 -6.25" size="54 9" halign="center" valign="center2" text="Quickplay" textprefix="$t" textfont="RajdhaniMono" textsize="3.2" z-index="1"/>
+                    </frame>
+                </frame>
+            </frame>
+        </frame>
+        <frame pos="0 -1.5" z-index="2" clip="1" clipsizen="320 50" clipposn="0 -65">
+            <frame pos="-155 -41" id="FrameMapOverview">
+                <quad z-index="0" size="310 40" style="Bgs1" substyle="BgCardList"/>
+                <quad z-index="0" size="310 40" style="Bgs1" substyle="BgCardList"/>
+                <quad z-index="0" size="310 40" style="Bgs1" substyle="BgCardList"/>
+                <frame z-index="1">
+                    <frame pos="25 -5">
+                        <label id="LabelSelectedMapName" z-index="0" size="45 10" text="Select a map" halign="center" textsize="4.5" style="TextCardRaceRank" textfont="OswaldMono" textprefix="$o" autonewline="0" maxline="1" hidden="0" scriptevents="1"/>
+                        <frame pos="0 -12.5">
+                            <quad size="45 12" style="Bgs1" substyle="BgTitle" halign="center" opacity=".5" modulatecolor="0F0"/>
+                            <quad id="QuadPlay" size="45 11.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125"/>
+                            <label pos="0 -6.25" z-index="1" size="45 10" text="Play" valign="center2" textfont="RajdhaniMono" halign="center" textsize="4" textprefix="$t"/>
+                        </frame>
+                        <frame pos="0 -25">
+                            <quad size="45 8" halign="center" style="Bgs1InRace" substyle="BgCard" modulatecolor="036" opacity=".9"/>
+                            <quad id="QuadExplore" size="45 7.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="258"/>
+                            <label pos="0 -4.25" z-index="1" size="45 8" text="Explore" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t"/>
+                        </frame>
+                    </frame>
+                    <frame pos="62.5 -3" scale="0.6">
+                        <frame>
+                            <label pos="20 0" z-index="0" size="30 4" text="Difficulty" textsize="2.5" valign="center2" textfont="RajdhaniMono" halign="center" textprefix="$t"/>
+                            <label pos="55 0" z-index="0" size="30 4" text="Quality" textsize="2.5" valign="center2" textfont="RajdhaniMono" halign="center" textprefix="$t"/>
+                            <frame pos="0 -5" id="FrameRatingsCars">
+                                <label pos="0 0" z-index="0" size="20 4" text="CanyonCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
+                                <label pos="0 -5" z-index="0" size="20 4" text="StadiumCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
+                                <label pos="0 -10" z-index="0" size="20 4" text="ValleyCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
+                                <label pos="0 -15" z-index="0" size="20 4" text="LagoonCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
+                                <label pos="0 -20" z-index="0" size="20 4" text="TrafficCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
+                                <label pos="0 -25" z-index="0" size="20 4" text="DesertCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
+                                <label pos="0 -30" z-index="0" size="20 4" text="SnowCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
+                                <label pos="0 -35" z-index="0" size="20 4" text="RallyCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
+                                <label pos="0 -40" z-index="0" size="20 4" text="IslandCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
+                                <label pos="0 -45" z-index="0" size="20 4" text="BayCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
+                                <label pos="0 -50" z-index="0" size="20 4" text="CoastCar" textsize="2" valign="center2" textfont="RajdhaniMono" halign="right"/>
+                            </frame>
+                            <frameinstance id="FrameDifficultyRatings" modelid="FramemodelRating" pos="2.5 -4.75" />
+                            <frameinstance id="FrameQualityRatings" modelid="FramemodelRating" pos="37.5 -4.75" />
+                            <frame id="FrameStars" pos="40 -4.5" z-index="1">
+                                <quad pos="0 0" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
+                                <quad pos="0 -5" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
+                                <quad pos="0 -10" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
+                                <quad pos="0 -15" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
+                                <quad pos="0 -20" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
+                                <quad pos="0 -25" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
+                                <quad pos="0 -30" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
+                                <quad pos="0 -35" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
+                                <quad pos="0 -40" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
+                                <quad pos="0 -45" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
+                                <quad pos="0 -50" size="5 5" halign="center" valign="center" style="BgRaceScore2" substyle="Fame" hidden="1" scriptevents="1"/>
+                            </frame>
+                        </frame>
+                        <frame pos="100 0">
+                            <frame id="FrameCars">
+                                <label pos="-22.5 0" z-index="0" size="45 5" text="CanyonCar" textsize="2.5" valign="center2" textfont="RajdhaniMono"/>
+                                <label pos="22.5 0" z-index="0" size="45 5" text="StadiumCar" textsize="2.5" valign="center2" textfont="RajdhaniMono"/>
+                                <label pos="67.5 0" z-index="0" size="45 5" text="ValleyCar" textsize="2.5" valign="center2" textfont="RajdhaniMono"/>
+                                <label pos="112.5 0" z-index="0" size="45 5" text="LagoonCar" textsize="2.5" valign="center2" textfont="RajdhaniMono"/>
+                                <label pos="157.5 0" z-index="0" size="45 5" text="TrafficCar" textsize="2.5" valign="center2" textfont="RajdhaniMono"/>
+                                <label pos="202.5 0" z-index="0" size="45 5" text="HighlandsCar?" textsize="2.5" valign="center2" textfont="RajdhaniMono"/>
+                            </frame>
+                            <frame id="FrameRanks">
+                                <label pos="19 -0.1" z-index="0" size="45 5" text="-/-" textsize="1.5" halign="right" valign="center2" textfont="OswaldMono"/>
+                                <label pos="64 -0.1" z-index="0" size="45 5" text="-/-" textsize="1.5" halign="right" valign="center2" textfont="OswaldMono"/>
+                                <label pos="109 -0.1" z-index="0" size="45 5" text="-/-" textsize="1.5" halign="right" valign="center2" textfont="OswaldMono"/>
+                                <label pos="154 -0.1" z-index="0" size="45 5" text="-/-" textsize="1.5" halign="right" valign="center2" textfont="OswaldMono"/>
+                                <label pos="199 -0.1" z-index="0" size="45 5" text="-/-" textsize="1.5" halign="right" valign="center2" textfont="OswaldMono"/>
+                                <label pos="244 -0.1" z-index="0" size="45 5" text="-/-" textsize="1.5" halign="right" valign="center2" textfont="OswaldMono"/>
+                            </frame>
+                            <frame id="FrameValidations" pos="0 -5">
+                                <label pos="-22.5 0" z-index="0" size="44 5" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1"/>
+                                <label pos="22.5 0" z-index="0" size="44 8" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1"/>
+                                <label pos="67.5 0" z-index="0" size="44 8" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1"/>
+                                <label pos="112.5 0" z-index="0" size="44 8" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1"/>
+                                <label pos="157.5 0" z-index="0" size="44 8" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1"/>
+                                <label pos="202.5 0" z-index="0" size="44 8" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1"/>
+                            </frame>
+                            <frame id="FrameLeaderboards" pos="0 -10.25">
+                                <frameinstance modelid="FramemodelLeaderboard" pos="-22.5 0" />
+                                <frameinstance modelid="FramemodelLeaderboard" pos="22.5 0" />
+                                <frameinstance modelid="FramemodelLeaderboard" pos="67.5 0" />
+                                <frameinstance modelid="FramemodelLeaderboard" pos="112.5 0" />
+                                <frameinstance modelid="FramemodelLeaderboard" pos="157.5 0" />
+                                <frameinstance modelid="FramemodelLeaderboard" pos="202.5 0" hidden="1" />
+                            </frame>
+                        </frame>
+                    </frame>
+                    <frame pos="290 0">
+                        <frame pos="0 -2">
+                            <quad size="35 8" style="Bgs1" substyle="BgCardList" halign="center" modulatecolor="258"/>
+                            <quad size="35 7.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="258" styleselected="1" id="QuadTM2Cars"/>
+                            <quad pos="-12.5 -4" z-index="2" size="6 6" halign="center" valign="center" image="file://Media/Images/Cars/CanyonCar.png"/>
+                            <quad pos="-6.25 -4" z-index="2" size="6 6" halign="center" valign="center" image="file://Media/Images/Cars/StadiumCar.png"/>
+                            <quad pos="0 -4" z-index="2" size="6 6" halign="center" valign="center" image="file://Media/Images/Cars/ValleyCar.png"/>
+                            <quad pos="6.25 -4" z-index="2" size="6 6" halign="center" valign="center" image="file://Media/Images/Cars/LagoonCar.png"/>
+                            <quad pos="12.5 -4" z-index="2" size="6 6" halign="center" valign="center" image="file://Media/Images/Cars/TrafficCar.png"/>
+                        </frame>
+                        <frame pos="0 -10">
+                            <quad size="35 8" style="Bgs1" substyle="BgCardList" halign="center" modulatecolor="258"/>
+                            <quad size="35 7.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="258" id="QuadTMUFCars"/>
+                            <quad pos="-13 -4" z-index="2" size="5 5" halign="center" valign="center" image="file://Media/Images/Cars/DesertCar.png"/>
+                            <quad pos="-7.75 -4" z-index="2" size="5 5" halign="center" valign="center" image="file://Media/Images/Cars/SnowCar.png"/>
+                            <quad pos="-2.75 -4" z-index="2" size="5 5" halign="center" valign="center" image="file://Media/Images/Cars/RallyCar.png"/>
+                            <quad pos="2.75 -4" z-index="2" size="5 5" halign="center" valign="center" image="file://Media/Images/Cars/IslandCar.png"/>
+                            <quad pos="7.75 -4" z-index="2" size="5 5" halign="center" valign="center" image="file://Media/Images/Cars/BayCar.png"/>
+                            <quad pos="13 -4" z-index="2" size="5 5" halign="center" valign="center" image="file://Media/Images/Cars/CoastCar.png"/>
+                        </frame>
+                        <frame pos="0 -20">
+                            <quad size="35 8" style="Bgs1" substyle="BgCardList" halign="center" modulatecolor="258"/>
+                            <quad size="35 7.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="258" id="QuadLeaderboardZone"/>
+                            <label id="LabelLeaderboardZone" pos="0 -4.25" z-index="2" size="33 8" text="World" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t"/>
+                        </frame>
+                        <frame pos="0 -30">
+                            <quad size="35 8" style="Bgs1" substyle="BgTitle" halign="center" opacity="0.7" colorize="F00" z-index="1"/>
+                            <quad size="35 7.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="F00" id="QuadBack"/>
+                            <label pos="0 -4.25" z-index="2" size="35 8" text="Back to menu" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t"/>
+                        </frame>
+                    </frame>
+                </frame>
+            </frame>
+        </frame>
+        <frame z-index="110" id="FrameTooltip" hidden="1">
+            <quad pos="0 0" z-index="-1" size="43.5 6" style="Bgs1" substyle="BgCardOnline" colorize="000" id="QuadTooltip"/>
+            <label pos="2 -3.1" z-index="0" size="43.5 6" text="https://discord.envimix.gbx.tools" valign="center2" textsize="1.5" textfont="BiryaniDemiBold" id="LabelText"/>
+        </frame>
+    </frame>
+</manialink>
