@@ -224,6 +224,43 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         }
     }
 
+    // Same fitting as Envimix Turbo's map name: shrinks the label's current text size until the text fits its width.
+    // Glyph widths don't scale exactly linearly with the text size and a single line label clips text as wide as itself,
+    // so shrink with a margin and measure again until the text fits.
+    // prefix must match the label's textprefix (e.g. "$o" or "$t"), ComputeWidth doesn't apply it.
+    private void ShrinkLabelText(CMlLabel label, string text, string prefix)
+    {
+        // Mono fonts (OswaldMono, RajdhaniMono) draw every glyph (spaces and narrow letters too) as wide as a digit,
+        // measuring only the text underestimates texts with many spaces or narrow letters.
+        var visibleLength = TextLib.Length(TextLib.StripFormatting(text));
+        var monoProbe = "";
+        var probeLength = 0;
+        while (probeLength < visibleLength)
+        {
+            monoProbe = $"{monoProbe}0";
+            probeLength += 1;
+        }
+
+        var maxWidth = (float)label.Size.X * 0.92f;
+        var textWidth = MathLib.Max(label.ComputeWidth($"{prefix}{text}"), label.ComputeWidth($"{prefix}{monoProbe}"));
+        var attempts = 0;
+
+        while (textWidth > maxWidth && attempts < 4)
+        {
+            label.TextSizeReal *= maxWidth / textWidth;
+            var newWidth = MathLib.Max(label.ComputeWidth($"{prefix}{text}"), label.ComputeWidth($"{prefix}{monoProbe}"));
+
+            // Stop if the measured width doesn't follow the text size, so the text isn't shrunk again for nothing.
+            if (newWidth >= textWidth)
+            {
+                break;
+            }
+
+            textWidth = newWidth;
+            attempts += 1;
+        }
+    }
+
     private void ShowTooltip(string text)
     {
         var label = (FrameTooltip.GetFirstChild("LabelText") as CMlLabel)!;
@@ -770,11 +807,18 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         var map = SelectedMap;
         if (map is null)
         {
-            FitLabelText(LabelSelectedMapName, "...", 9);
+            LabelSelectedMapName.SetText("...");
+            LabelSelectedMapName.TextSizeReal = 9;
+            LabelSelectedMapName.RelativePosition_V3.Y = 0;
         }
         else
         {
-            FitLabelText(LabelSelectedMapName, map.Name, 9);
+            LabelSelectedMapName.SetText(map.Name);
+            LabelSelectedMapName.TextSizeReal = 9;
+            ShrinkLabelText(LabelSelectedMapName, map.Name, "$o");
+            // The label is top aligned, so move a shrunk name down to keep it centered on the full size text
+            // (Envimix Turbo moves its size 3 names down by 3 from the size 9 position).
+            LabelSelectedMapName.RelativePosition_V3.Y = -(9f - LabelSelectedMapName.TextSizeReal) / 2f;
         }
         QuadPlay.Visible = map is not null;
         QuadExplore.Visible = map is not null;
@@ -1379,7 +1423,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
     public void Main()
     {
         Cars = new() { "CanyonCar", "StadiumCar", "ValleyCar", "LagoonCar", "TrafficCar", "DesertCar", "SnowCar", "RallyCar", "IslandCar", "BayCar", "CoastCar" };
-        CampaignNames = new() { "Canyon", "Stadium", "Valley", "Lagoon" };
+        CampaignNames = new() { "Canyon", "Stadium", "Valley", "Lagoon", "Platform" };
         GroupNames = new() { "White", "Green", "Blue", "Red", "Black" };
         GroupColors = new()
         {

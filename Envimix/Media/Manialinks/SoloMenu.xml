@@ -34,11 +34,11 @@
         </frame>
     </framemodel>
     <framemodel id="FramemodelCampaignEntry">
-        <quad size="62 9.5" bgcolor="000B" valign="center"/>
+        <quad size="62 9.5" valign="center" style="Bgs1" substyle="BgCardList" modulatecolor="258"/>
         <frame id="FrameCampaignArt" pos="31 0" clip="1" clipposn="0 0" clipsizen="60 8" z-index="1">
             <quad id="QuadCampaignArt" size="60 12" halign="center" valign="center" opacity=".75"/>
         </frame>
-        <quad id="QuadCampaignButton" size="62 9.5" valign="center" style="Bgs1" substyle="BgCardInventoryItem" colorize="5AF" opacity=".7" scriptevents="1" z-index="2"/>
+        <quad id="QuadCampaignButton" size="62 9.25" valign="center" style="Bgs1" substyle="BgCardInventoryItem" colorize="258" opacity=".75" scriptevents="1" z-index="2"/>
         <label id="LabelCampaignEntry" pos="31 -.1" size="58 8" halign="center" valign="center2" style="TextTitle3" textsize="2.4" textemboss="1" z-index="3"/>
     </framemodel>
     <framemodel id="FramemodelRating">
@@ -140,8 +140,8 @@
                         <label id="LabelCompletionPercentage" pos="61 -16.5" size="30 7" text="—" textfont="OswaldMono" textsize="2.2" halign="right" valign="center2"/>
                     </frame>
                     <frame pos="34 -104" z-index="1">
-                        <quad size="62 12" halign="center" style="Bgs1" substyle="BgTitle" colorize="084" opacity=".65"/>
-                        <quad id="QuadQuickplay" size="62 12" halign="center" style="Bgs1" substyle="BgCardInventoryItem" colorize="4E8" scriptevents="1"/>
+                        <quad size="62 12" halign="center" style="Bgs1" substyle="BgTitle" opacity=".5" modulatecolor="0F0"/>
+                        <quad id="QuadQuickplay" pos="0 -.125" size="62 11.75" halign="center" style="Bgs1" substyle="BgCardInventoryItem" opacity=".75" scriptevents="1"/>
                         <label pos="0 -6.25" size="56 9" halign="center" valign="center2" text="Quickplay" textprefix="$t" textfont="RajdhaniMono" textsize="3.2" z-index="1"/>
                     </frame>
                 </frame>
