@@ -92,7 +92,7 @@
                     <quad pos="0 1.5" size="241 121.5" style="Bgs1" substyle="BgCardList" modulatecolor="123"/>
                     <quad pos="0 1.5" size="241 121.5" style="Bgs1" substyle="BgCardList"/>
                     <label id="LabelEmptyCampaign" pos="120 -59.5" size="200 8" halign="center" valign="center2" text="No maps in this campaign" textfont="RajdhaniMono" z-index="1" hidden="1"/>
-                    <frame id="FrameCampaignViewport" pos="4 -2" z-index="1" clip="1" clipsizen="232.25 115" clipposn="116.125 -57.5" scroll="1" scrollgrid="0 9" scrollmax="0 0">
+                    <frame id="FrameCampaignViewport" pos="4 -2" z-index="1" clip="1" clipsizen="232.25 115" clipposn="116.125 -57.5" scroll="1" scrollgrid="0 15" scrollmax="0 0">
                         <quad id="QuadGridScrollArea" size="232.25 115" scriptevents="1"/>
                         <!-- Give the artwork and selectors separate depth ranges before the grid branches into tiles. -->
                         <frame id="FrameCampaignSelectors" z-index="1">

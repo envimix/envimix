@@ -117,6 +117,8 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
     [ManialinkControl] public required CMlFrame FrameTooltip;
 
     public ImmutableArray<string> Cars;
+    public ImmutableArray<string> FunnyCars;
+    public string FunnyCar = "";
     public ImmutableArray<string> CampaignNames;
     public ImmutableArray<string> GroupNames;
     public ImmutableArray<Vec3> GroupColors;
@@ -178,6 +180,12 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             return Cars[column + 5];
         }
         return Cars[column];
+    }
+
+    // Like Envimix Turbo, the empty sixth TM2 column asks for a car that doesn't exist, picked again on every switch to TM2 cars
+    private void PickFunnyCar()
+    {
+        FunnyCar = FunnyCars[MathLib.Rand(0, FunnyCars.Length - 1)] + "?";
     }
 
     private int VisibleCarColumns()
@@ -949,10 +957,18 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         {
             var board = (FrameLeaderboards.Controls[i] as CMlFrame)!;
             var visible = IsTMUF || i < 5;
+            var isFunnyCar = !IsTMUF && i == 5;
             board.Visible = visible;
-            FrameCars.Controls[i].Visible = visible;
-            FrameValidations.Controls[i].Visible = visible;
+            FrameCars.Controls[i].Visible = visible || isFunnyCar;
+            FrameValidations.Controls[i].Visible = visible || isFunnyCar;
             FrameRanks.Controls[i].Visible = visible;
+            if (isFunnyCar)
+            {
+                var heading = (FrameCars.Controls[i] as CMlLabel)!;
+                heading.SetText(FunnyCar);
+                heading.TextColor = new Vec3(1, 1, 1);
+                (FrameValidations.Controls[i] as CMlLabel)!.SetText("$888...send us suggestions!");
+            }
             if (!visible)
             {
                 continue;
@@ -1054,6 +1070,10 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
     {
         ClearGhostSelection();
         IsTMUF = isTMUF;
+        if (!isTMUF)
+        {
+            PickFunnyCar();
+        }
         LoadLeaderboards();
         UpdateMapOverview(true);
     }
@@ -1542,6 +1562,8 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
     public void Main()
     {
         Cars = new() { "CanyonCar", "StadiumCar", "ValleyCar", "LagoonCar", "TrafficCar", "DesertCar", "SnowCar", "RallyCar", "IslandCar", "BayCar", "CoastCar" };
+        FunnyCars = new() { "HighlandCar", "DumpsterCar", "ToasterCar", "FunnyCar" };
+        PickFunnyCar();
         CampaignNames = new() { "Canyon", "Stadium", "Valley", "Lagoon", "Platform" };
         GroupNames = new() { "White", "Green", "Blue", "Red", "Black" };
         GroupColors = new()
