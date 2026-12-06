@@ -137,6 +137,15 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
     public bool IsTMUF;
     public bool ReceivedSkillpoints;
     public bool ReceivedActivityPoints;
+    public int SkillpointsReceivedAt = -1;
+    public int ActivityPointsReceivedAt = -1;
+    public int CompletionUpdatedAt = -1;
+    public int CurrentSkillpoints;
+    public int CurrentActivityPoints;
+    public float CurrentCompletionPercentage;
+    public int ExpectedSkillpoints;
+    public int ExpectedActivityPoints;
+    public float ExpectedCompletionPercentage;
     public int LeaderboardZoneIndex;
     public string LeaderboardZone = "World";
     public CAudioSource AudioClick;
@@ -271,6 +280,113 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         FrameTooltip.Show();
     }
 
+    private string FormatNumberSpace(int number)
+    {
+        var txt = TextLib.ToText(number);
+        if (number < 0)
+        {
+            txt = TextLib.SubText(txt, 1, TextLib.Length(txt) - 1);
+        }
+        var result = "";
+        var len = TextLib.Length(txt);
+        var count = 0;
+
+        for (var i = 0; i < len; i++)
+        {
+            result = $"{TextLib.SubText(txt, len - 1 - i, 1)}{result}";
+            count += 1;
+
+            if (count == 3 && i < len - 1)
+            {
+                result = $" {result}";
+                count = 0;
+            }
+        }
+
+        if (number < 0)
+        {
+            result = $"-{result}";
+        }
+
+        return result;
+    }
+
+    private void PlayPointsIncreaseSound()
+    {
+        for (var i = 0; i < 10; i++)
+        {
+            Audio.PlaySoundEvent(CAudioManager.ELibSound.ScoreIncrease, SoundVariant: 0, VolumedB: 0.8f, Delay: i * 100);
+        }
+    }
+
+    private void SetSkillpoints(int skillpoints)
+    {
+        ExpectedSkillpoints = skillpoints;
+        SkillpointsReceivedAt = Now;
+        if (EnableMenuNavigationInputs && ExpectedSkillpoints > CurrentSkillpoints)
+        {
+            PlayPointsIncreaseSound();
+        }
+    }
+
+    private void SetActivityPoints(int activityPoints)
+    {
+        ExpectedActivityPoints = activityPoints;
+        ActivityPointsReceivedAt = Now;
+        if (EnableMenuNavigationInputs && ExpectedActivityPoints > CurrentActivityPoints)
+        {
+            PlayPointsIncreaseSound();
+        }
+    }
+
+    // Counts the points and the completion up to their new values like Envimix Turbo does
+    private void AnimateStats()
+    {
+        var duration = 1000;
+
+        if (CompletionUpdatedAt != -1)
+        {
+            var time = Now - CompletionUpdatedAt;
+            var percentageDiff = ExpectedCompletionPercentage - CurrentCompletionPercentage;
+            var percentage = AnimLib.EaseOutQuad(time, CurrentCompletionPercentage, percentageDiff, duration);
+            LabelCompletionPercentage.SetText($"Nadeo Envimix completion: $o{TextLib.FormatReal(percentage, 2, false, true)}%");
+
+            if (time >= duration)
+            {
+                CompletionUpdatedAt = -1;
+                CurrentCompletionPercentage = ExpectedCompletionPercentage;
+            }
+        }
+
+        if (SkillpointsReceivedAt != -1)
+        {
+            var time = Now - SkillpointsReceivedAt;
+            var skillpointsDiff = ExpectedSkillpoints - CurrentSkillpoints;
+            var skillpoints = MathLib.FloorInteger(AnimLib.EaseOutQuad(time, MathLib.ToReal(CurrentSkillpoints), MathLib.ToReal(skillpointsDiff), duration));
+            LabelSkillpoints.SetText(FormatNumberSpace(skillpoints));
+
+            if (time >= duration || skillpointsDiff == 0)
+            {
+                SkillpointsReceivedAt = -1;
+                CurrentSkillpoints = ExpectedSkillpoints;
+            }
+        }
+
+        if (ActivityPointsReceivedAt != -1)
+        {
+            var time = Now - ActivityPointsReceivedAt;
+            var activityPointsDiff = ExpectedActivityPoints - CurrentActivityPoints;
+            var activityPoints = MathLib.FloorInteger(AnimLib.EaseOutQuad(time, MathLib.ToReal(CurrentActivityPoints), MathLib.ToReal(activityPointsDiff), duration));
+            LabelActivityPoints.SetText(FormatNumberSpace(activityPoints));
+
+            if (time >= duration || activityPointsDiff == 0)
+            {
+                ActivityPointsReceivedAt = -1;
+                CurrentActivityPoints = ExpectedActivityPoints;
+            }
+        }
+    }
+
     private void UpdateCompletion()
     {
         if (CampaignCount == 0)
@@ -312,14 +428,12 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             }
         }
 
-        if (total == 0)
+        ExpectedCompletionPercentage = 0;
+        if (total > 0)
         {
-            LabelCompletionPercentage.SetText("—");
+            ExpectedCompletionPercentage = 100f * finished / total;
         }
-        else
-        {
-            LabelCompletionPercentage.SetText($"{TextLib.FormatReal(100f * finished / total, 2, false, true)}%");
-        }
+        CompletionUpdatedAt = Now;
     }
 
     private void DrawMapTile(CMlFrame tile, CMlFrame selector, CMapInfo map, int row, int column)
@@ -593,7 +707,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         if (!available)
         {
             heading.TextColor = new Vec3(.65f, .65f, .65f);
-            validation.SetText("$888Default car disabled");
+            validation.SetText("$888default car disabled");
             return;
         }
 
@@ -1394,20 +1508,20 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                     break;
                 case "Skillpoints":
                     ReceivedSkillpoints = true;
-                    LabelSkillpoints.SetText(data[0]);
+                    SetSkillpoints(TextLib.ToInteger(data[0]));
                     break;
                 case "ActivityPoints":
                     ReceivedActivityPoints = true;
-                    LabelActivityPoints.SetText(data[0]);
+                    SetActivityPoints(TextLib.ToInteger(data[0]));
                     break;
                 case "SetPoints":
                     if (!ReceivedSkillpoints)
                     {
-                        LabelSkillpoints.SetText(data[0]);
+                        SetSkillpoints(TextLib.ToInteger(data[0]));
                     }
                     if (!ReceivedActivityPoints)
                     {
-                        LabelActivityPoints.SetText(data[1]);
+                        SetActivityPoints(TextLib.ToInteger(data[1]));
                     }
                     break;
                 case "LeaderboardData":
@@ -1453,6 +1567,8 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
 
     public void Loop()
     {
+        AnimateStats();
+
         if (!EnableMenuNavigationInputs)
         {
             return;
