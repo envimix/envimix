@@ -161,6 +161,8 @@ public class Menu : CTmMlScriptIngame, IContext
     [ManialinkControl] public required CMlLabel LabelMapAuthor;
     [ManialinkControl] public required CMlFrame FrameMultiplayer;
     [ManialinkControl] public required CMlFrame FrameSingleplayer;
+    [ManialinkControl] public required CMlFrame FrameLeaderboard;
+    [ManialinkControl] public required CMlLabel LabelLeaderboardUnavailable;
     [ManialinkControl] public required CMlFrame FrameButtonManageServer;
     [ManialinkControl] public required CMlFrame FrameButtonChooseSkin;
     [ManialinkControl] public required CMlFrame FrameButtonAdvancedOptions;
@@ -2386,6 +2388,11 @@ public class Menu : CTmMlScriptIngame, IContext
         }
 
         var car = Netread<string>.For(GetPlayer());
+
+        // The default car has no leaderboard to show while it can't be driven
+        var leaderboardUnavailable = IsDefaultCar(car.Get()) && !EnableDefaultCar && !OverrideEnableDefaultCar;
+        FrameLeaderboard.Visible = !leaderboardUnavailable;
+        LabelLeaderboardUnavailable.Visible = leaderboardUnavailable;
 
         if (IsMenuOpen != IsMenuNavigationForeground)
         {
