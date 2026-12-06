@@ -8,7 +8,7 @@
         </frame>
     </framemodel>
     <frame z-index="100">
-        <quad id="QuadBlur" z-index="-1" size="320 180" halign="center" valign="center" style="Bgs1" substyle="BgDialogBlur"/>
+        <quad id="QuadBlur" z-index="-1" size="320 180" halign="center" valign="center" style="Bgs1" substyle="BgDialogBlur" scale="0" hidden="1"/>
         <frame id="FrameEndscreenInfo">
             <frame pos="-35 50" clip="1" clipsizen="139.3 45" clipposn="0 0.5">
                 <frame id="FrameTime">
