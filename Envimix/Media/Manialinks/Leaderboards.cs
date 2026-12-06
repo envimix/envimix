@@ -436,9 +436,9 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
 
             var playerCompletion = completionLeaderboard[index];
 
-            if (completionZone != "World" && leaderboardsUserInfos.ContainsKey(playerCompletion.L))
+            if (completionZone != "World")
             {
-                while (!TextLib.StartsWith(completionZone, leaderboardsUserInfos[playerCompletion.L].Z))
+                while (leaderboardsUserInfos.ContainsKey(playerCompletion.L) && !TextLib.StartsWith(completionZone, leaderboardsUserInfos[playerCompletion.L].Z))
                 {
                     index += 1;
                     if (index >= completionLeaderboard.Count)
@@ -667,9 +667,9 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
 
             var playerCompletion = completionLeaderboard[index];
 
-            if (completionZone != "World" && leaderboardsUserInfos.ContainsKey(playerCompletion.L))
+            if (completionZone != "World")
             {
-                while (!TextLib.StartsWith(completionZone, leaderboardsUserInfos[playerCompletion.L].Z))
+                while (leaderboardsUserInfos.ContainsKey(playerCompletion.L) && !TextLib.StartsWith(completionZone, leaderboardsUserInfos[playerCompletion.L].Z))
                 {
                     index += 1;
                     if (index >= completionLeaderboard.Count)
@@ -874,9 +874,9 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
 
             var playerScore = skillpointsLeaderboard[index];
 
-            if (skillpointsZone != "World" && leaderboardsUserInfos.ContainsKey(playerScore.L))
+            if (skillpointsZone != "World")
             {
-                while (!TextLib.StartsWith(skillpointsZone, leaderboardsUserInfos[playerScore.L].Z))
+                while (leaderboardsUserInfos.ContainsKey(playerScore.L) && !TextLib.StartsWith(skillpointsZone, leaderboardsUserInfos[playerScore.L].Z))
                 {
                     index += 1;
                     if (index >= skillpointsLeaderboard.Count)
@@ -1040,9 +1040,9 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
 
             var playerScore = activityPointsLeaderboard[index];
 
-            if (activityPointsZone != "World" && leaderboardsUserInfos.ContainsKey(playerScore.L))
+            if (activityPointsZone != "World")
             {
-                while (!TextLib.StartsWith(activityPointsZone, leaderboardsUserInfos[playerScore.L].Z))
+                while (leaderboardsUserInfos.ContainsKey(playerScore.L) && !TextLib.StartsWith(activityPointsZone, leaderboardsUserInfos[playerScore.L].Z))
                 {
                     index += 1;
                     if (index >= activityPointsLeaderboard.Count)
