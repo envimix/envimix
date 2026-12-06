@@ -1297,10 +1297,11 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
             activityPointsZone = GetFullZone(zones, ZoneIndexActivityPoints);
         }
 
+        // Widest score of all rows, a negative score can be wider than the first one
         var activityPointsOffsetX = 0f;
         var index = 0;
         var rank = 1;
-        var prevActivityPointsScore = -1;
+        var prevActivityPointsScore = 0;
         var rankOffset = 0;
         foreach (var control in FrameMostActivityPointsPlayers.Controls)
         {
@@ -1336,7 +1337,7 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
                 }
             }
 
-            if (prevActivityPointsScore == playerScore.S)
+            if (rank > 1 && prevActivityPointsScore == playerScore.S)
             {
                 rankOffset += 1;
             }
@@ -1351,13 +1352,7 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
             var labelRecord = (frame.GetFirstChild("LabelRecord") as CMlLabel)!;
             labelRecord.TextColor = new Vec3(0, 1, 1);
             labelRecord.SetText(FormatNumberSpace(playerScore.S));
-
-            if (rank == 1)
-            {
-                activityPointsOffsetX = labelRecord.ComputeWidth(labelRecord.Value);
-            }
-
-            labelRecord.RelativePosition_V3.X = activityPointsOffsetX + 2.5;
+            activityPointsOffsetX = MathLib.Max(activityPointsOffsetX, labelRecord.ComputeWidth(labelRecord.Value));
 
             var nickname = playerScore.L;
             if (playerScore.L == LocalUser.Login)
@@ -1371,7 +1366,6 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
 
             var labelNickname = (frame.GetFirstChild("LabelNickname") as CMlLabel)!;
             labelNickname.SetText(nickname);
-            labelNickname.RelativePosition_V3.X = activityPointsOffsetX + 5;
 
             frame.GetFirstChild("QuadHighlight")!.Visible = LocalUser.Login == playerScore.L;
 
@@ -1383,7 +1377,8 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
 
         // Update personal activity points stats
         var completionRank = 0;
-        var pointsScore = -1;
+        var hasPointsScore = false;
+        var pointsScore = 0;
         foreach (var player in activityPointsLeaderboard)
         {
             if (activityPointsZone != "World" && leaderboardsUserInfos.ContainsKey(player.L) && !TextLib.StartsWith(activityPointsZone, leaderboardsUserInfos[player.L].Z))
@@ -1394,13 +1389,14 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
             completionRank += 1;
             if (player.L == LocalUser.Login)
             {
+                hasPointsScore = true;
                 pointsScore = player.S;
                 break;
             }
         }
 
         var labelPersonalRank = (FramePersonalActivityPoints.GetFirstChild("LabelRank") as CMlLabel)!;
-        if (pointsScore == -1)
+        if (!hasPointsScore)
         {
             labelPersonalRank.SetText("--");
         }
@@ -1411,7 +1407,7 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
 
         var labelPersonalRecord = (FramePersonalActivityPoints.GetFirstChild("LabelRecord") as CMlLabel)!;
         labelPersonalRecord.TextColor = new Vec3(0, 1, 1);
-        if (pointsScore == -1)
+        if (!hasPointsScore)
         {
             labelPersonalRecord.SetText("-");
         }
@@ -1419,6 +1415,19 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
         {
             labelPersonalRecord.SetText(FormatNumberSpace(pointsScore));
         }
+        activityPointsOffsetX = MathLib.Max(activityPointsOffsetX, labelPersonalRecord.ComputeWidth(labelPersonalRecord.Value));
+
+        foreach (var control in FrameMostActivityPointsPlayers.Controls)
+        {
+            if (control is not CMlFrame frame)
+            {
+                continue;
+            }
+
+            frame.GetFirstChild("LabelRecord")!.RelativePosition_V3.X = activityPointsOffsetX + 2.5;
+            frame.GetFirstChild("LabelNickname")!.RelativePosition_V3.X = activityPointsOffsetX + 5;
+        }
+
         labelPersonalRecord.RelativePosition_V3.X = activityPointsOffsetX + 2.5;
 
         var labelPersonalNickname = (FramePersonalActivityPoints.GetFirstChild("LabelNickname") as CMlLabel)!;
