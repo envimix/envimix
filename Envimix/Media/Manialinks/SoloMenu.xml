@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <manialink version="3" xmlns="manialink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="manialink https://raw.githubusercontent.com/reaby/manialink-xsd/main/manialink_v3_ns.xsd">
     <framemodel id="FramemodelMapSelector">
-        <quad size="44 44" halign="center" valign="center" style="Bgs1" substyle="BgCardList" modulatecolor="258"/>
-        <quad id="QuadMapButton" size="44 44" halign="center" valign="center" style="Bgs1" substyle="BgCardInventoryItem" colorize="258" opacity=".75" z-index="1" scriptevents="1"/>
+        <quad size="44 44" halign="center" valign="center" style="Bgs1InRace" substyle="BgCardList" modulatecolor="258"/>
+        <quad id="QuadMapButton" size="44 44" halign="center" valign="center" style="Bgs1InRace" substyle="BgCardInventoryItem" colorize="258" opacity=".75" z-index="1" scriptevents="1"/>
     </framemodel>
     <framemodel id="FramemodelMapSelectorRow">
         <frameinstance modelid="FramemodelMapSelector"/>
@@ -21,7 +21,7 @@
     <framemodel id="FramemodelGridRow">
         <frame id="FrameGroupBar">
             <quad size="230 9" style="Bgs1" substyle="BgCardList" modulatecolor="223"/>
-            <quad id="QuadGroupAccent" size="1.5 9" bgcolor="DDD" z-index="1"/>
+            <quad id="QuadGroupAccent" size="1.5 9" z-index="1" style="Bgs1" substyle="BgMetalBar"/>
             <label id="LabelGroupName" pos="5 -4.7" size="85 7" textprefix="$t" textfont="RajdhaniMono" textsize="2.8" valign="center2" z-index="2"/>
             <label id="LabelGroupMapCount" pos="225 -4.7" size="45 7" halign="right" textfont="Oswald" textsize="2" valign="center2" z-index="2"/>
         </frame>

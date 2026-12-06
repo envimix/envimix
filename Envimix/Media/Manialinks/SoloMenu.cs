@@ -520,12 +520,12 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                 if (row.GroupIndex < GroupNames.Length)
                 {
                     groupName.SetText(GroupNames[row.GroupIndex]);
-                    accent.BgColor = GroupColors[row.GroupIndex];
+                    accent.ModulateColor = GroupColors[row.GroupIndex];
                 }
                 else
                 {
                     groupName.SetText($"Group {row.GroupIndex + 1}");
-                    accent.BgColor = new Vec3(.6f, .75f, .9f);
+                    accent.ModulateColor = new Vec3(.6f, .75f, .9f);
                 }
                 mapCount.SetText($"{group.MapInfos.Count} maps");
             }
