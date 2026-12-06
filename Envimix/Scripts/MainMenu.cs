@@ -1191,12 +1191,41 @@ public class MainMenu : CManiaAppTitle, IContext
     {
         ImmutableArray<CCampaign> campaigns = new();
         campaigns.Add(DataFileMgr.Campaigns[0]);
+        campaigns.Add(DataFileMgr.Campaigns[11]);
+        campaigns.Add(DataFileMgr.Campaigns[22]);
+        campaigns.Add(DataFileMgr.Campaigns[33]);
+        campaigns.Add(DataFileMgr.Campaigns[44]);
         return campaigns;
     }
 
     // Distribution branches name here the submitted campaigns, the main campaign has an empty name
     private string GetCampaignName(CCampaign campaign)
     {
+        if (campaign == DataFileMgr.Campaigns[0])
+        {
+            return "Canyon";
+        }
+
+        if (campaign == DataFileMgr.Campaigns[11])
+        {
+            return "Stadium";
+        }
+
+        if (campaign == DataFileMgr.Campaigns[22])
+        {
+            return "Valley";
+        }
+
+        if (campaign == DataFileMgr.Campaigns[33])
+        {
+            return "Lagoon";
+        }
+
+        if (campaign == DataFileMgr.Campaigns[44])
+        {
+            return "Platform";
+        }
+
         return "";
     }
 
