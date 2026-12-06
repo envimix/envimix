@@ -6,9 +6,9 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
 {
     private const int CampaignSetSize = 11;
     private const int Columns = 5;
-    private const int ViewportHeight = 106;
+    private const int ViewportHeight = 115;
     private const int GroupBarHeight = 11;
-    private const int MapRowHeight = 45;
+    private const int MapRowHeight = 46;
     private const string ScoreContextSuffix = "2";
 
     public struct STitleUserInfo
@@ -89,7 +89,6 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
     [ManialinkControl] public required CMlQuad QuadGridScrollArea;
     [ManialinkControl] public required CMlQuad QuadScrollbarTrack;
     [ManialinkControl] public required CMlQuad QuadScrollbar;
-    [ManialinkControl] public required CMlLabel LabelCampaignTitle;
     [ManialinkControl] public required CMlLabel LabelEmptyCampaign;
     [ManialinkControl] public required CMlLabel LabelSkillpoints;
     [ManialinkControl] public required CMlLabel LabelActivityPoints;
@@ -133,6 +132,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
     public bool MapPreviewByKeyboard;
     public int StatsRequestedAt = -1;
     public bool DraggingScrollbar;
+    public bool ScrollbarMouseOut;
     public float ScrollbarGrabOffset;
     public bool IsTMUF;
     public bool ReceivedSkillpoints;
@@ -398,6 +398,16 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         }
     }
 
+    private void ReleaseScrollbar()
+    {
+        if (DraggingScrollbar && ScrollbarMouseOut)
+        {
+            AnimMgr.Add(QuadScrollbar, "<quad opacity=\"0.8\"/>", 100, CAnimManager.EAnimManagerEasing.QuadOut);
+        }
+        DraggingScrollbar = false;
+        ScrollbarMouseOut = false;
+    }
+
     private void UpdateGridScroll()
     {
         var max = (float)FrameCampaignViewport.ScrollMax.Y;
@@ -408,9 +418,9 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             var thumbOffset = MathLib.Clamp(trackTop - MouseY - ScrollbarGrabOffset, 0f, travel);
             FrameCampaignViewport.ScrollOffset.Y = max * thumbOffset / travel;
         }
-        else
+        else if (DraggingScrollbar)
         {
-            DraggingScrollbar = false;
+            ReleaseScrollbar();
         }
 
         var offset = (float)FrameCampaignViewport.ScrollOffset.Y;
@@ -453,7 +463,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         QuadQuickplay.Parent.Visible = Rows.Count > 0;
         FrameCampaignViewport.ScrollMax.Y = MathLib.Max(0f, top - ViewportHeight);
         FrameCampaignViewport.ScrollOffset.Y = 0;
-        DraggingScrollbar = false;
+        ReleaseScrollbar();
         QuadScrollbar.Visible = top > ViewportHeight;
         QuadScrollbarTrack.Visible = QuadScrollbar.Visible;
         if (QuadScrollbar.Visible)
@@ -532,11 +542,12 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         heading.SetText(car);
         heading.TextColor = new Vec3(1, 1, 1);
         validation.Visible = hasMap;
-        rank.Visible = available;
+        rank.Visible = !hasMap || available;
         pb.Parent.Visible = !hasMap || available;
         pb.DataAttributeSet("Car", car);
         pb.DataAttributeSet("Time", "-1");
         pb.SetText("--:--.---");
+        rank.SetText("-/-");
 
         if (map is null)
         {
@@ -682,26 +693,22 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             viewport.ScrollOffset.Y = 0;
             if (unavailable)
             {
-                status.SetText("Leaderboard unavailable");
+                status.SetText("unavailable");
             }
-            else if (map is null)
+            else if (map is null || MapConfirmedAt == -1)
             {
-                status.SetText("Select a map");
-            }
-            else if (MapConfirmedAt == -1)
-            {
-                status.SetText("Confirm map to load");
+                status.SetText("...confirm map to load...");
             }
             else if (hasError)
             {
                 var error = LeaderboardErrors[key];
                 if (error == 10006)
                 {
-                    status.SetText("Offline mode");
+                    status.SetText("offline mode");
                 }
                 else
                 {
-                    status.SetText($"Could not load ({error})");
+                    status.SetText($"error {error}");
                 }
             }
             return;
@@ -763,14 +770,14 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         var map = SelectedMap;
         if (map is null)
         {
-            FitLabelText(LabelSelectedMapName, "Select a map", 4.5f);
+            FitLabelText(LabelSelectedMapName, "...", 9);
         }
         else
         {
-            FitLabelText(LabelSelectedMapName, map.Name, 8);
+            FitLabelText(LabelSelectedMapName, map.Name, 9);
         }
-        QuadPlay.Parent.Visible = map is not null;
-        QuadExplore.Parent.Visible = map is not null;
+        QuadPlay.Visible = map is not null;
+        QuadExplore.Visible = map is not null;
         QuadTM2Cars.StyleSelected = !IsTMUF;
         QuadTMUFCars.StyleSelected = IsTMUF;
         DrawRatings(map);
@@ -937,7 +944,6 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         SelectedRow = -1;
         MapConfirmedAt = -1;
         MapPreviewByKeyboard = false;
-        LabelCampaignTitle.SetText($"{CampaignName(index)} campaign");
         ClearGhostSelection();
         UpdateCampaignList();
         BuildGrid();
@@ -1167,6 +1173,28 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         }
     }
 
+    private void ShowCampaignOverviewFrame()
+    {
+        FrameCampaignOverview.RelativePosition_V3.Y = -50;
+        AnimMgr.Add(FrameCampaignOverview, "<frame pos=\"0 80\"/>", 600, CAnimManager.EAnimManagerEasing.QuadOut);
+    }
+
+    private void HideCampaignOverviewFrame()
+    {
+        AnimMgr.Add(FrameCampaignOverview, "<frame pos=\"0 -50\"/>", 400, CAnimManager.EAnimManagerEasing.QuadOut);
+    }
+
+    private void ShowMapOverviewFrame()
+    {
+        FrameMapOverview.RelativePosition_V3.Y = 10;
+        AnimMgr.Add(FrameMapOverview, "<frame pos=\"-155 -41\"/>", 400, CAnimManager.EAnimManagerEasing.QuadOut);
+    }
+
+    private void HideMapOverviewFrame()
+    {
+        AnimMgr.Add(FrameMapOverview, "<frame pos=\"-155 10\"/>", 600, CAnimManager.EAnimManagerEasing.QuadOut);
+    }
+
     public SoloMenu()
     {
         QuadBack.MouseClick += () =>
@@ -1193,8 +1221,26 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             DraggingScrollbar = true;
             ScrollbarGrabOffset = (float)QuadScrollbar.AbsolutePosition_V3.Y - MouseY;
         };
+        QuadScrollbar.MouseOver += () =>
+        {
+            AnimMgr.Add(QuadScrollbar, "<quad opacity=\"1\"/>", 100, CAnimManager.EAnimManagerEasing.QuadOut);
+        };
+        QuadScrollbar.MouseOut += () =>
+        {
+            if (DraggingScrollbar)
+            {
+                ScrollbarMouseOut = true;
+            }
+            else
+            {
+                AnimMgr.Add(QuadScrollbar, "<quad opacity=\"0.8\"/>", 100, CAnimManager.EAnimManagerEasing.QuadOut);
+            }
+        };
         QuadScrollbarTrack.MouseClick += () =>
         {
+            // The thumb jumps under the cursor, so it stays lit until the drag ends like a grabbed thumb.
+            AnimMgr.Add(QuadScrollbar, "<quad opacity=\"1\"/>", 100, CAnimManager.EAnimManagerEasing.QuadOut);
+            ScrollbarMouseOut = true;
             DraggingScrollbar = true;
             ScrollbarGrabOffset = (float)QuadScrollbar.Size.Y / 2;
             UpdateGridScroll();
@@ -1283,15 +1329,15 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                     DrawGrid(true);
                     LoadLeaderboards();
                     UpdateMapOverview(false);
-                    AnimMgr.Add(FrameCampaignOverview, "<frame pos=\"0 80\"/>", 600, CAnimManager.EAnimManagerEasing.QuadOut);
-                    AnimMgr.Add(FrameMapOverview, "<frame pos=\"-155 -41\"/>", 400, CAnimManager.EAnimManagerEasing.QuadOut);
+                    ShowCampaignOverviewFrame();
+                    ShowMapOverviewFrame();
                     break;
                 case "AnimateClose":
                     EnableMenuNavigationInputs = false;
-                    DraggingScrollbar = false;
+                    ReleaseScrollbar();
                     FrameTooltip.Hide();
-                    AnimMgr.Add(FrameCampaignOverview, "<frame pos=\"0 -50\"/>", 400, CAnimManager.EAnimManagerEasing.QuadOut);
-                    AnimMgr.Add(FrameMapOverview, "<frame pos=\"-155 10\"/>", 600, CAnimManager.EAnimManagerEasing.QuadOut);
+                    HideCampaignOverviewFrame();
+                    HideMapOverviewFrame();
                     break;
                 case "GeneralStats":
                     var titleStars = Local<Dictionary<string, Dictionary<string, string>>>.For(Page);
@@ -1344,6 +1390,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             new Vec3(.47f, .45f, .55f),
         };
 
+        FrameCampaignOverview.RelativePosition_V3.Y = -50;
         FrameMapOverview.RelativePosition_V3.Y = 10;
         AudioClick = Audio.CreateSound("file://Media/Sounds/Click.wav");
         Page.GetClassChildren("LOADING", Page.MainFrame, true);
