@@ -114,7 +114,7 @@
 					<label pos="36 -28" z-index="0" size="40 4" text="0:00" textsize="3" textfont="BiryaniDemiBold" id="LabelTimeLimitOld" halign="right" valign="bottom" hidden="1"/>
 				</frame>
 				<frame id="FrameSingleplayer" pos="0 -5" z-index="1" hidden="1">
-					<frame>
+					<frame id="FrameLeaderboard">
 						<frame clip="1" clipsizen="55 6" pos="-5 0">
                             <label size="200 5" text="Local" halign="center" valign="center2" style="TextButtonBig" textsize="2.5" id="LabelGhostSelection" scriptevents="1" />
                         </frame>
@@ -143,6 +143,7 @@
 							</frame>
 						</frame>
 					</frame>
+					<label id="LabelLeaderboardUnavailable" pos="0 -28.5" size="70 10" text="Leaderboard unavailable" halign="center" valign="center2" textfont="RajdhaniMono" textsize="3" textprefix="$t" hidden="1"/>
 				</frame>
 				<frame pos="0 -68">
 					<quad size="79 10" style="Bgs1" substyle="BgCardList" halign="center" modulatecolor="F00" opacity=".5"/>
