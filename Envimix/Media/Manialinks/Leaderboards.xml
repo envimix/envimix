@@ -218,8 +218,8 @@
     </frame>
 
     <frame pos="130 -60" id="FrameQuit">
-        <quad size="20 10" style="Bgs1" substyle="BgTitle" halign="center" opacity="0.9" colorize="F00" z-index="1" />
-        <quad size="20 10" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="F00" id="QuadQuit" />
+        <quad size="20 10" style="Bgs1InRace" substyle="BgTitle" halign="center" opacity="0.9" colorize="F00" z-index="1" />
+        <quad size="20 10" style="Bgs1InRace" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="F00" id="QuadQuit" />
         <label pos="0 -6" z-index="2" size="20 20" text="" valign="center2" textfont="RajdhaniMono" halign="center" textsize="4" textprefix="$t" />
     </frame>
     <frame z-index="110" id="FrameTooltip" hidden="1">
