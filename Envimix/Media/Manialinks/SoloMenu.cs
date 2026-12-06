@@ -5,6 +5,8 @@ namespace Envimix.Media.Manialinks;
 public class SoloMenu : CManiaAppTitleLayer, IContext
 {
     private const int CampaignSetSize = 11;
+    // Only Canyon, Stadium, Valley and Lagoon count towards the completion, Platform is left out
+    private const int CompletionCampaignCount = 4;
     private const int Columns = 5;
     private const int ViewportHeight = 115;
     private const int GroupBarHeight = 11;
@@ -397,7 +399,8 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         FinishedCars.Clear();
         var finished = 0;
         var total = 0;
-        for (var set = 0; set < CampaignCount; set++)
+        var countedCampaigns = MathLib.Min(CampaignCount, CompletionCampaignCount);
+        for (var set = 0; set < countedCampaigns; set++)
         {
             foreach (var group in DataFileMgr.Campaigns[set * CampaignSetSize].MapGroups)
             {
