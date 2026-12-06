@@ -18,23 +18,6 @@
         <quad size="69 7.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" id="QuadSelectCar" halign="center" pos="0 -0.125" colorize="258" valign="center"/>
         <gauge id="GaugePopularity" pos="36.25 -0.7" z-index="2" size="72.75 5.6" drawbg="0" ratio="0.5" drawblockbg="0" halign="right"/>
     </framemodel>
-    <frame id="FrameCategory">
-        <frame pos="-110 75">
-            <quad size="59 8" style="Bgs1" substyle="BgCardList" halign="center" modulatecolor="258" opacity=".9" />
-            <quad size="59 7.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="5AF" id="QuadEnvimixLeaderboards" styleselected="1" />
-            <label pos="0 -4.25" z-index="1" size="55 8" text="Envimix leaderboards" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t" />
-        </frame>
-        <frame pos="-50 75">
-            <quad size="59 8" style="Bgs1" substyle="BgCardList" halign="center" modulatecolor="258" opacity=".9" />
-            <quad size="59 7.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="5AF" id="QuadDefaultCarLeaderboards" />
-            <label pos="0 -4.25" z-index="1" size="55 8" text="Default Car leaderboards" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t" />
-        </frame>
-        <frame pos="10 75">
-            <quad size="59 8" style="Bgs1" substyle="BgCardList" halign="center" modulatecolor="258" opacity=".9" />
-            <quad size="59 7.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="5AF" id="QuadGlobalLeaderboards" />
-            <label pos="0 -4.25" z-index="1" size="55 8" text="Global leaderboards" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t" />
-        </frame>
-    </frame>
     <frame id="FrameCompletion" pos="-105 65">
         <quad z-index="-2" size="69 134" halign="center" style="Bgs1" substyle="BgCardList" />
         <quad z-index="-2" size="69 134" halign="center" style="Bgs1" substyle="BgCardList" />

@@ -46,7 +46,6 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
     [ManialinkControl] public required CMlFrame FrameMostActivityPoints;
     [ManialinkControl] public required CMlFrame FrameOverallCompletion;
     [ManialinkControl] public required CMlFrame FrameQuit;
-    [ManialinkControl] public required CMlFrame FrameCategory;
     [ManialinkControl] public required CMlQuad QuadQuit;
     [ManialinkControl] public required CMlLabel LabelOverallCompletion;
     [ManialinkControl] public required CMlLabel LabelOverallCompletionName;
@@ -65,9 +64,6 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
     [ManialinkControl] public required CMlFrame FrameCompletionMedalsMiddle;
     [ManialinkControl] public required CMlFrame FrameCompletionMedalsBack;
 
-    [ManialinkControl] public required CMlQuad QuadEnvimixLeaderboards;
-    [ManialinkControl] public required CMlQuad QuadDefaultCarLeaderboards;
-    [ManialinkControl] public required CMlQuad QuadGlobalLeaderboards;
 
     [ManialinkControl] public required CMlFrame FrameCars;
 
@@ -94,13 +90,8 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
 
     public int OpenedAt = -1;
     public float EnvimixCompletionPercentage;
-    public float DefaultCarCompletionPercentage;
-    public float GlobalCompletionPercentage;
     public Dictionary<string, float> EnvimixCompletionPercentages;
-    public Dictionary<string, float> DefaultCarCompletionPercentages;
-    public Dictionary<string, float> GlobalCompletionPercentages;
 
-    public CMlQuad SelectedLeaderboards;
     public string SelectedCar;
 
     public CAudioSource AudioClick;
@@ -140,11 +131,7 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
                     break;
                 case "CompletionStats":
                     EnvimixCompletionPercentage = TextLib.ToReal(data[0]);
-                    DefaultCarCompletionPercentage = TextLib.ToReal(data[1]);
-                    GlobalCompletionPercentage = TextLib.ToReal(data[2]);
                     EnvimixCompletionPercentages.FromJson(data[3]);
-                    DefaultCarCompletionPercentages.FromJson(data[4]);
-                    GlobalCompletionPercentages.FromJson(data[5]);
                     UpdateCompletionLeaderboard();
                     UpdateCars();
                     break;
@@ -172,22 +159,10 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
                 case CMlScriptEvent.EMenuNavAction.Left:
                     if (FocusedQuad is null)
                     {
-                        FocusedQuad = SelectedLeaderboards;
+                        FocusedQuad = (FrameCompletion.GetFirstChild("QuadZone") as CMlQuad);
                     }
-                    FocusedQuad.StyleSelected = FocusedQuad == SelectedLeaderboards || (SelectedCar != "" && FocusedQuad.DataAttributeGet("CarName") == SelectedCar);
-                    if (FocusedQuad == QuadEnvimixLeaderboards)
-                    {
-                        FocusedQuad = QuadGlobalLeaderboards;
-                    }
-                    else if (FocusedQuad == QuadDefaultCarLeaderboards)
-                    {
-                        FocusedQuad = QuadEnvimixLeaderboards;
-                    }
-                    else if (FocusedQuad == QuadGlobalLeaderboards)
-                    {
-                        FocusedQuad = QuadDefaultCarLeaderboards;
-                    }
-                    else if (FocusedQuad == (FrameCompletion.GetFirstChild("QuadZone") as CMlQuad))
+                    FocusedQuad.StyleSelected = SelectedCar != "" && FocusedQuad.DataAttributeGet("CarName") == SelectedCar;
+                    if (FocusedQuad == (FrameCompletion.GetFirstChild("QuadZone") as CMlQuad))
                     {
                         FocusedQuad = (FrameCars.GetFirstChild("QuadSelectCar") as CMlQuad);
                     }
@@ -212,22 +187,10 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
                 case CMlScriptEvent.EMenuNavAction.Right:
                     if (FocusedQuad is null)
                     {
-                        FocusedQuad = SelectedLeaderboards;
+                        FocusedQuad = (FrameCompletion.GetFirstChild("QuadZone") as CMlQuad);
                     }
-                    FocusedQuad.StyleSelected = FocusedQuad == SelectedLeaderboards || (SelectedCar != "" && FocusedQuad.DataAttributeGet("CarName") == SelectedCar);
-                    if (FocusedQuad == QuadEnvimixLeaderboards)
-                    {
-                        FocusedQuad = QuadDefaultCarLeaderboards;
-                    }
-                    else if (FocusedQuad == QuadDefaultCarLeaderboards)
-                    {
-                        FocusedQuad = QuadGlobalLeaderboards;
-                    }
-                    else if (FocusedQuad == QuadGlobalLeaderboards)
-                    {
-                        FocusedQuad = (FrameCars.GetFirstChild("QuadSelectCar") as CMlQuad);
-                    }
-                    else if (FocusedQuad == (FrameCompletion.GetFirstChild("QuadZone") as CMlQuad))
+                    FocusedQuad.StyleSelected = SelectedCar != "" && FocusedQuad.DataAttributeGet("CarName") == SelectedCar;
+                    if (FocusedQuad == (FrameCompletion.GetFirstChild("QuadZone") as CMlQuad))
                     {
                         FocusedQuad = (FrameMostSkillpoints.GetFirstChild("QuadZone") as CMlQuad);
                     }
@@ -252,34 +215,10 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
                 case CMlScriptEvent.EMenuNavAction.Down:
                     if (FocusedQuad is null)
                     {
-                        FocusedQuad = SelectedLeaderboards;
-                    }
-                    FocusedQuad.StyleSelected = FocusedQuad == SelectedLeaderboards || (SelectedCar != "" && FocusedQuad.DataAttributeGet("CarName") == SelectedCar);
-                    if (FocusedQuad == QuadEnvimixLeaderboards)
-                    {
                         FocusedQuad = (FrameCompletion.GetFirstChild("QuadZone") as CMlQuad);
                     }
-                    else if (FocusedQuad == QuadDefaultCarLeaderboards)
-                    {
-                        FocusedQuad = (FrameMostSkillpoints.GetFirstChild("QuadZone") as CMlQuad);
-                    }
-                    else if (FocusedQuad == QuadGlobalLeaderboards)
-                    {
-                        FocusedQuad = (FrameMostActivityPoints.GetFirstChild("QuadZone") as CMlQuad);
-                    }
-                    else if (FocusedQuad == (FrameCompletion.GetFirstChild("QuadZone") as CMlQuad))
-                    {
-                        FocusedQuad = QuadEnvimixLeaderboards;
-                    }
-                    else if (FocusedQuad == (FrameMostSkillpoints.GetFirstChild("QuadZone") as CMlQuad))
-                    {
-                        FocusedQuad = QuadDefaultCarLeaderboards;
-                    }
-                    else if (FocusedQuad == (FrameMostActivityPoints.GetFirstChild("QuadZone") as CMlQuad))
-                    {
-                        FocusedQuad = QuadGlobalLeaderboards;
-                    }
-                    else if (FocusedQuad.ControlId == "QuadSelectCar")
+                    FocusedQuad.StyleSelected = SelectedCar != "" && FocusedQuad.DataAttributeGet("CarName") == SelectedCar;
+                    if (FocusedQuad.ControlId == "QuadSelectCar")
                     {
                         var currentFound = false;
                         var isLastControl = true;
@@ -313,34 +252,10 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
                 case CMlScriptEvent.EMenuNavAction.Up:
                     if (FocusedQuad is null)
                     {
-                        FocusedQuad = SelectedLeaderboards;
-                    }
-                    FocusedQuad.StyleSelected = FocusedQuad == SelectedLeaderboards || (SelectedCar != "" && FocusedQuad.DataAttributeGet("CarName") == SelectedCar);
-                    if (FocusedQuad == QuadEnvimixLeaderboards)
-                    {
                         FocusedQuad = (FrameCompletion.GetFirstChild("QuadZone") as CMlQuad);
                     }
-                    else if (FocusedQuad == QuadDefaultCarLeaderboards)
-                    {
-                        FocusedQuad = (FrameMostSkillpoints.GetFirstChild("QuadZone") as CMlQuad);
-                    }
-                    else if (FocusedQuad == QuadGlobalLeaderboards)
-                    {
-                        FocusedQuad = (FrameMostActivityPoints.GetFirstChild("QuadZone") as CMlQuad);
-                    }
-                    else if (FocusedQuad == (FrameCompletion.GetFirstChild("QuadZone") as CMlQuad))
-                    {
-                        FocusedQuad = QuadEnvimixLeaderboards;
-                    }
-                    else if (FocusedQuad == (FrameMostSkillpoints.GetFirstChild("QuadZone") as CMlQuad))
-                    {
-                        FocusedQuad = QuadDefaultCarLeaderboards;
-                    }
-                    else if (FocusedQuad == (FrameMostActivityPoints.GetFirstChild("QuadZone") as CMlQuad))
-                    {
-                        FocusedQuad = QuadGlobalLeaderboards;
-                    }
-                    else if (FocusedQuad.ControlId == "QuadSelectCar")
+                    FocusedQuad.StyleSelected = SelectedCar != "" && FocusedQuad.DataAttributeGet("CarName") == SelectedCar;
+                    if (FocusedQuad.ControlId == "QuadSelectCar")
                     {
                         var currentFound = false;
                         var isFirstControl = true;
@@ -385,21 +300,6 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
                         {
                             SelectZone(FocusedQuad);
                         }
-                        else if (FocusedQuad == QuadEnvimixLeaderboards)
-                        {
-                            SelectedLeaderboards = QuadEnvimixLeaderboards;
-                            UpdateAllLeaderboards();
-                        }
-                        else if (FocusedQuad == QuadDefaultCarLeaderboards)
-                        {
-                            SelectedLeaderboards = QuadDefaultCarLeaderboards;
-                            UpdateAllLeaderboards();
-                        }
-                        else if (FocusedQuad == QuadGlobalLeaderboards)
-                        {
-                            SelectedLeaderboards = QuadGlobalLeaderboards;
-                            UpdateAllLeaderboards();
-                        }
                         else if (FocusedQuad == QuadQuit)
                         {
                             SendCustomEvent("MainMenu", new[] { "" });
@@ -407,42 +307,6 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
                     }
                     break;
             }
-        };
-
-        QuadEnvimixLeaderboards.MouseClick += () =>
-        {
-            SelectedLeaderboards = QuadEnvimixLeaderboards;
-            UpdateAllLeaderboards();
-            Audio.PlaySoundEvent(CAudioManager.ELibSound.Valid, 0, 1);
-        };
-
-        QuadEnvimixLeaderboards.MouseOver += () =>
-        {
-            Audio.PlaySoundEvent(CAudioManager.ELibSound.Focus, 2, 1);
-        };
-
-        QuadDefaultCarLeaderboards.MouseClick += () =>
-        {
-            SelectedLeaderboards = QuadDefaultCarLeaderboards;
-            UpdateAllLeaderboards();
-            Audio.PlaySoundEvent(CAudioManager.ELibSound.Valid, 0, 1);
-        };
-
-        QuadDefaultCarLeaderboards.MouseOver += () =>
-        {
-            Audio.PlaySoundEvent(CAudioManager.ELibSound.Focus, 2, 1);
-        };
-
-        QuadGlobalLeaderboards.MouseClick += () =>
-        {
-            SelectedLeaderboards = QuadGlobalLeaderboards;
-            UpdateAllLeaderboards();
-            Audio.PlaySoundEvent(CAudioManager.ELibSound.Valid, 0, 1);
-        };
-
-        QuadGlobalLeaderboards.MouseOver += () =>
-        {
-            Audio.PlaySoundEvent(CAudioManager.ELibSound.Focus, 2, 1);
         };
 
         MouseClick += (control, controlId) =>
@@ -932,70 +796,23 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
 
     private void UpdateCompletionLeaderboard(Dictionary<string, STitleUserInfo> leaderboardsUserInfos)
     {
-        if (SelectedLeaderboards == QuadEnvimixLeaderboards)
+        if (SelectedCar == "")
         {
-            if (SelectedCar == "")
-            {
-                var envimixCompletion = Local<IList<SPlayerCompletion>>.For(Page);
-                UpdateCompletionLeaderboard(leaderboardsUserInfos, envimixCompletion.Get());
-            }
-            else
-            {
-                var envimixCombinationCompletion = Local<Dictionary<string, IList<SPlayerCompletion>>>.For(Page);
-                var carKey = $"{SelectedCar}_0";
-                if (envimixCombinationCompletion.Get().ContainsKey(carKey))
-                {
-                    UpdateCompletionLeaderboard(leaderboardsUserInfos, envimixCombinationCompletion.Get()[carKey]);
-                }
-                else
-                {
-                    var envimixCompletion = Local<IList<SPlayerCompletion>>.For(Page);
-                    UpdateCompletionLeaderboard(leaderboardsUserInfos, envimixCompletion.Get());
-                }
-            }
-        }
-        else if (SelectedLeaderboards == QuadDefaultCarLeaderboards)
-        {
-            if (SelectedCar == "")
-            {
-                var defaultCarCompletion = Local<IList<SPlayerMedals>>.For(Page);
-                UpdateCompletionLeaderboard(leaderboardsUserInfos, defaultCarCompletion.Get());
-            }
-            else
-            {
-                var defaultCarCombinationCompletion = Local<Dictionary<string, IList<SPlayerMedals>>>.For(Page);
-                var carKey = $"{SelectedCar}_0";
-                if (defaultCarCombinationCompletion.Get().ContainsKey(carKey))
-                {
-                    UpdateCompletionLeaderboard(leaderboardsUserInfos, defaultCarCombinationCompletion.Get()[carKey]);
-                }
-                else
-                {
-                    var defaultCarCompletion = Local<IList<SPlayerMedals>>.For(Page);
-                    UpdateCompletionLeaderboard(leaderboardsUserInfos, defaultCarCompletion.Get());
-                }
-            }
+            var envimixCompletion = Local<IList<SPlayerCompletion>>.For(Page);
+            UpdateCompletionLeaderboard(leaderboardsUserInfos, envimixCompletion.Get());
         }
         else
         {
-            if (SelectedCar == "")
+            var envimixCombinationCompletion = Local<Dictionary<string, IList<SPlayerCompletion>>>.For(Page);
+            var carKey = $"{SelectedCar}_0";
+            if (envimixCombinationCompletion.Get().ContainsKey(carKey))
             {
-                var globalCompletion = Local<IList<SPlayerCompletion>>.For(Page);
-                UpdateCompletionLeaderboard(leaderboardsUserInfos, globalCompletion.Get());
+                UpdateCompletionLeaderboard(leaderboardsUserInfos, envimixCombinationCompletion.Get()[carKey]);
             }
             else
             {
-                var globalCombinationCompletion = Local<Dictionary<string, IList<SPlayerCompletion>>>.For(Page);
-                var carKey = $"{SelectedCar}_0";
-                if (globalCombinationCompletion.Get().ContainsKey(carKey))
-                {
-                    UpdateCompletionLeaderboard(leaderboardsUserInfos, globalCombinationCompletion.Get()[carKey]);
-                }
-                else
-                {
-                    var globalCompletion = Local<IList<SPlayerCompletion>>.For(Page);
-                    UpdateCompletionLeaderboard(leaderboardsUserInfos, globalCompletion.Get());
-                }
+                var envimixCompletion = Local<IList<SPlayerCompletion>>.For(Page);
+                UpdateCompletionLeaderboard(leaderboardsUserInfos, envimixCompletion.Get());
             }
         }
     }
@@ -1011,70 +828,23 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
         IList<string> zones = TextLib.Split("|", LocalUser.ZonePath);
 
         IList<SPlayerScore> skillpointsLeaderboard;
-        if (SelectedLeaderboards == QuadEnvimixLeaderboards)
+        if (SelectedCar == "")
         {
-            if (SelectedCar == "")
-            {
-                var envimixMostSkillpoints = Local<IList<SPlayerScore>>.For(Page);
-                skillpointsLeaderboard = envimixMostSkillpoints.Get();
-            }
-            else
-            {
-                var envimixCombinationMostSkillpoints = Local<Dictionary<string, IList<SPlayerScore>>>.For(Page);
-                var carKey = $"{SelectedCar}_0";
-                if (envimixCombinationMostSkillpoints.Get().ContainsKey(carKey))
-                {
-                    skillpointsLeaderboard = envimixCombinationMostSkillpoints.Get()[carKey];
-                }
-                else
-                {
-                    var envimixMostSkillpoints = Local<IList<SPlayerScore>>.For(Page);
-                    skillpointsLeaderboard = envimixMostSkillpoints.Get();
-                }
-            }
-        }
-        else if (SelectedLeaderboards == QuadDefaultCarLeaderboards)
-        {
-            if (SelectedCar == "")
-            {
-                var defaultCarMostSkillpoints = Local<IList<SPlayerScore>>.For(Page);
-                skillpointsLeaderboard = defaultCarMostSkillpoints.Get();
-            }
-            else
-            {
-                var defaultCarCombinationMostSkillpoints = Local<Dictionary<string, IList<SPlayerScore>>>.For(Page);
-                var carKey = $"{SelectedCar}_0";
-                if (defaultCarCombinationMostSkillpoints.Get().ContainsKey(carKey))
-                {
-                    skillpointsLeaderboard = defaultCarCombinationMostSkillpoints.Get()[carKey];
-                }
-                else
-                {
-                    var defaultCarMostSkillpoints = Local<IList<SPlayerScore>>.For(Page);
-                    skillpointsLeaderboard = defaultCarMostSkillpoints.Get();
-                }
-            }
+            var envimixMostSkillpoints = Local<IList<SPlayerScore>>.For(Page);
+            skillpointsLeaderboard = envimixMostSkillpoints.Get();
         }
         else
         {
-            if (SelectedCar == "")
+            var envimixCombinationMostSkillpoints = Local<Dictionary<string, IList<SPlayerScore>>>.For(Page);
+            var carKey = $"{SelectedCar}_0";
+            if (envimixCombinationMostSkillpoints.Get().ContainsKey(carKey))
             {
-                var globalMostSkillpoints = Local<IList<SPlayerScore>>.For(Page);
-                skillpointsLeaderboard = globalMostSkillpoints.Get();
+                skillpointsLeaderboard = envimixCombinationMostSkillpoints.Get()[carKey];
             }
             else
             {
-                var globalCombinationMostSkillpoints = Local<Dictionary<string, IList<SPlayerScore>>>.For(Page);
-                var carKey = $"{SelectedCar}_0";
-                if (globalCombinationMostSkillpoints.Get().ContainsKey(carKey))
-                {
-                    skillpointsLeaderboard = globalCombinationMostSkillpoints.Get()[carKey];
-                }
-                else
-                {
-                    var globalMostSkillpoints = Local<IList<SPlayerScore>>.For(Page);
-                    skillpointsLeaderboard = globalMostSkillpoints.Get();
-                }
+                var envimixMostSkillpoints = Local<IList<SPlayerScore>>.For(Page);
+                skillpointsLeaderboard = envimixMostSkillpoints.Get();
             }
         }
 
@@ -1224,70 +994,23 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
         IList<string> zones = TextLib.Split("|", LocalUser.ZonePath);
 
         IList<SPlayerScore> activityPointsLeaderboard;
-        if (SelectedLeaderboards == QuadEnvimixLeaderboards)
+        if (SelectedCar == "")
         {
-            if (SelectedCar == "")
-            {
-                var envimixMostActivityPoints = Local<IList<SPlayerScore>>.For(Page);
-                activityPointsLeaderboard = envimixMostActivityPoints.Get();
-            }
-            else
-            {
-                var envimixCombinationMostActivityPoints = Local<Dictionary<string, IList<SPlayerScore>>>.For(Page);
-                var carKey = $"{SelectedCar}_0";
-                if (envimixCombinationMostActivityPoints.Get().ContainsKey(carKey))
-                {
-                    activityPointsLeaderboard = envimixCombinationMostActivityPoints.Get()[carKey];
-                }
-                else
-                {
-                    var envimixMostActivityPoints = Local<IList<SPlayerScore>>.For(Page);
-                    activityPointsLeaderboard = envimixMostActivityPoints.Get();
-                }
-            }
-        }
-        else if (SelectedLeaderboards == QuadDefaultCarLeaderboards)
-        {
-            if (SelectedCar == "")
-            {
-                var defaultCarMostActivityPoints = Local<IList<SPlayerScore>>.For(Page);
-                activityPointsLeaderboard = defaultCarMostActivityPoints.Get();
-            }
-            else
-            {
-                var defaultCarCombinationMostActivityPoints = Local<Dictionary<string, IList<SPlayerScore>>>.For(Page);
-                var carKey = $"{SelectedCar}_0";
-                if (defaultCarCombinationMostActivityPoints.Get().ContainsKey(carKey))
-                {
-                    activityPointsLeaderboard = defaultCarCombinationMostActivityPoints.Get()[carKey];
-                }
-                else
-                {
-                    var defaultCarMostActivityPoints = Local<IList<SPlayerScore>>.For(Page);
-                    activityPointsLeaderboard = defaultCarMostActivityPoints.Get();
-                }
-            }
+            var envimixMostActivityPoints = Local<IList<SPlayerScore>>.For(Page);
+            activityPointsLeaderboard = envimixMostActivityPoints.Get();
         }
         else
         {
-            if (SelectedCar == "")
+            var envimixCombinationMostActivityPoints = Local<Dictionary<string, IList<SPlayerScore>>>.For(Page);
+            var carKey = $"{SelectedCar}_0";
+            if (envimixCombinationMostActivityPoints.Get().ContainsKey(carKey))
             {
-                var globalMostActivityPoints = Local<IList<SPlayerScore>>.For(Page);
-                activityPointsLeaderboard = globalMostActivityPoints.Get();
+                activityPointsLeaderboard = envimixCombinationMostActivityPoints.Get()[carKey];
             }
             else
             {
-                var globalCombinationMostActivityPoints = Local<Dictionary<string, IList<SPlayerScore>>>.For(Page);
-                var carKey = $"{SelectedCar}_0";
-                if (globalCombinationMostActivityPoints.Get().ContainsKey(carKey))
-                {
-                    activityPointsLeaderboard = globalCombinationMostActivityPoints.Get()[carKey];
-                }
-                else
-                {
-                    var globalMostActivityPoints = Local<IList<SPlayerScore>>.For(Page);
-                    activityPointsLeaderboard = globalMostActivityPoints.Get();
-                }
+                var envimixMostActivityPoints = Local<IList<SPlayerScore>>.For(Page);
+                activityPointsLeaderboard = envimixMostActivityPoints.Get();
             }
         }
 
@@ -1452,9 +1175,7 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
             }
             var recordCount = CombinationRecordCountValues[i];
 
-            if ((SelectedLeaderboards == QuadEnvimixLeaderboards && recordCount.E == 0)
-             || (SelectedLeaderboards == QuadDefaultCarLeaderboards && recordCount.D == 0)
-             || (SelectedLeaderboards == QuadGlobalLeaderboards && recordCount.G == 0))
+            if (recordCount.E == 0)
             {
                 AnimMgr.Add(frame, $"<frame pos=\"0 {frame.RelativePosition_V3.Y}\"/>", Now + i * 100, 400, CAnimManager.EAnimManagerEasing.QuadOut);
                 continue;
@@ -1484,9 +1205,7 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
         {
             for (int j = i + 1; j < CombinationRecordCountValues.Count; j++)
             {
-                if ((SelectedLeaderboards == QuadEnvimixLeaderboards && CombinationRecordCountValues[j].E > CombinationRecordCountValues[i].E)
-                 || (SelectedLeaderboards == QuadDefaultCarLeaderboards && CombinationRecordCountValues[j].D > CombinationRecordCountValues[i].D)
-                 || (SelectedLeaderboards == QuadGlobalLeaderboards && CombinationRecordCountValues[j].G > CombinationRecordCountValues[i].G))
+                if (CombinationRecordCountValues[j].E > CombinationRecordCountValues[i].E)
                 {
                     // swap values
                     var tempVal = CombinationRecordCountValues[i];
@@ -1503,27 +1222,10 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
 
         Dictionary<string, IList<SPlayerScore>> skillpointsLeaderboard;
         Dictionary<string, IList<SPlayerScore>> activityPointsLeaderboard;
-        if (SelectedLeaderboards == QuadEnvimixLeaderboards)
-        {
-            var envimixCombinationMostSkillpoints = Local<Dictionary<string, IList<SPlayerScore>>>.For(Page);
-            skillpointsLeaderboard = envimixCombinationMostSkillpoints.Get();
-            var envimixCombinationMostActivityPoints = Local<Dictionary<string, IList<SPlayerScore>>>.For(Page);
-            activityPointsLeaderboard = envimixCombinationMostActivityPoints.Get();
-        }
-        else if (SelectedLeaderboards == QuadDefaultCarLeaderboards)
-        {
-            var defaultCarCombinationMostSkillpoints = Local<Dictionary<string, IList<SPlayerScore>>>.For(Page);
-            skillpointsLeaderboard = defaultCarCombinationMostSkillpoints.Get();
-            var defaultCarCombinationMostActivityPoints = Local<Dictionary<string, IList<SPlayerScore>>>.For(Page);
-            activityPointsLeaderboard = defaultCarCombinationMostActivityPoints.Get();
-        }
-        else
-        {
-            var globalCombinationMostSkillpoints = Local<Dictionary<string, IList<SPlayerScore>>>.For(Page);
-            skillpointsLeaderboard = globalCombinationMostSkillpoints.Get();
-            var globalCombinationMostActivityPoints = Local<Dictionary<string, IList<SPlayerScore>>>.For(Page);
-            activityPointsLeaderboard = globalCombinationMostActivityPoints.Get();
-        }
+        var envimixCombinationMostSkillpoints = Local<Dictionary<string, IList<SPlayerScore>>>.For(Page);
+        skillpointsLeaderboard = envimixCombinationMostSkillpoints.Get();
+        var envimixCombinationMostActivityPoints = Local<Dictionary<string, IList<SPlayerScore>>>.For(Page);
+        activityPointsLeaderboard = envimixCombinationMostActivityPoints.Get();
 
         var baseRecordCount = -1;
 
@@ -1538,9 +1240,7 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
             var carKey = CombinationRecordCountKeys[i];
             var recordCount = CombinationRecordCountValues[i];
 
-            if ((SelectedLeaderboards == QuadEnvimixLeaderboards && recordCount.E == 0)
-             || (SelectedLeaderboards == QuadDefaultCarLeaderboards && recordCount.D == 0)
-             || (SelectedLeaderboards == QuadGlobalLeaderboards && recordCount.G == 0))
+            if (recordCount.E == 0)
             {
                 AnimMgr.Flush(frame);
                 frame.RelativePosition_V3.X = 0;
@@ -1605,33 +1305,11 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
 
             if (baseRecordCount == -1)
             {
-                if (SelectedLeaderboards == QuadEnvimixLeaderboards)
-                {
-                    baseRecordCount = recordCount.E;
-                }
-                else if (SelectedLeaderboards == QuadDefaultCarLeaderboards)
-                {
-                    baseRecordCount = recordCount.D;
-                }
-                else
-                {
-                    baseRecordCount = recordCount.G;
-                }
+                baseRecordCount = recordCount.E;
             }
 
             var gaugePopularity = (frame.GetFirstChild("GaugePopularity") as CMlGauge)!;
-            if (SelectedLeaderboards == QuadEnvimixLeaderboards)
-            {
-                gaugePopularity.Ratio = recordCount.E * 0.98f / baseRecordCount;
-            }
-            else if (SelectedLeaderboards == QuadDefaultCarLeaderboards)
-            {
-                gaugePopularity.Ratio = recordCount.D * 0.98f / baseRecordCount;
-            }
-            else
-            {
-                gaugePopularity.Ratio = recordCount.G * 0.98f / baseRecordCount;
-            }
+            gaugePopularity.Ratio = recordCount.E * 0.98f / baseRecordCount;
 
             frame.Show();
         }
@@ -1649,9 +1327,6 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
 
     private void UpdateAllLeaderboardsWithoutCars()
     {
-        QuadEnvimixLeaderboards.StyleSelected = SelectedLeaderboards == QuadEnvimixLeaderboards;
-        QuadDefaultCarLeaderboards.StyleSelected = SelectedLeaderboards == QuadDefaultCarLeaderboards;
-        QuadGlobalLeaderboards.StyleSelected = SelectedLeaderboards == QuadGlobalLeaderboards;
 
         var leaderboardsUserInfos = Local<Dictionary<string, STitleUserInfo>>.For(Page);
 
@@ -1668,8 +1343,6 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
 
     private void Show()
     {
-        AnimMgr.Add(FrameCategory, "<frame hidden=\"0\" pos=\"0 0\"/>", 400, CAnimManager.EAnimManagerEasing.QuadOut);
-
         AnimMgr.Add(FrameCompletion, "<frame hidden=\"0\" pos=\"-105 65\"/>", Now + 400, 400, CAnimManager.EAnimManagerEasing.QuadOut);
         AnimMgr.Add(FrameMostSkillpoints, "<frame hidden=\"0\" pos=\"-35 65\"/>", Now + 200, 400, CAnimManager.EAnimManagerEasing.QuadOut);
         AnimMgr.Add(FrameMostActivityPoints, "<frame hidden=\"0\" pos=\"35 65\"/>", 400, CAnimManager.EAnimManagerEasing.QuadOut);
@@ -1686,7 +1359,6 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
     {
         FrameQuit.Visible = false;
 
-        AnimMgr.Add(FrameCategory, "<frame hidden=\"1\" pos=\"0 30\"/>", 400, CAnimManager.EAnimManagerEasing.QuadOut);
         AnimMgr.Add(FrameCompletion, "<frame hidden=\"1\" pos=\"-210 65\"/>", 400, CAnimManager.EAnimManagerEasing.QuadOut);
         AnimMgr.Add(FrameMostSkillpoints, "<frame hidden=\"1\" pos=\"-210 65\"/>", 400, CAnimManager.EAnimManagerEasing.QuadOut);
         AnimMgr.Add(FrameMostActivityPoints, "<frame hidden=\"1\" pos=\"-210 65\"/>", 400, CAnimManager.EAnimManagerEasing.QuadOut);
@@ -1788,11 +1460,6 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
     public void Main()
     {
         EnvimixCompletionPercentage = -1;
-        DefaultCarCompletionPercentage = -1;
-        GlobalCompletionPercentage = -1;
-
-        FrameCategory.RelativePosition_V3.Y = 30;
-        FrameCategory.Visible = false;
 
         FrameCompletion.RelativePosition_V3.X = -210;
         FrameCompletion.Visible = false;
@@ -1825,8 +1492,6 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
             frame.Visible = false;
         }
 
-        SelectedLeaderboards = QuadEnvimixLeaderboards;
-
         AudioClick = Audio.CreateSound("file://Media/Sounds/Click.wav");
 
         UpdateAllLeaderboards();
@@ -1837,61 +1502,20 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
         if (OpenedAt != -1)
         {
             float percentage;
-            if (SelectedLeaderboards == QuadEnvimixLeaderboards)
+            if (SelectedCar == "")
             {
-                if (SelectedCar == "")
-                {
-                    percentage = EnvimixCompletionPercentage;
-                }
-                else
-                {
-                    var carKey = $"{SelectedCar}_0";
-                    if (EnvimixCompletionPercentages.ContainsKey(carKey))
-                    {
-                        percentage = EnvimixCompletionPercentages[carKey];
-                    }
-                    else
-                    {
-                        percentage = -1;
-                    }
-                }
-            }
-            else if (SelectedLeaderboards == QuadDefaultCarLeaderboards)
-            {
-                if (SelectedCar == "")
-                {
-                    percentage = DefaultCarCompletionPercentage;
-                }
-                else
-                {
-                    var carKey = $"{SelectedCar}_0";
-                    if (DefaultCarCompletionPercentages.ContainsKey(carKey))
-                    {
-                        percentage = DefaultCarCompletionPercentages[carKey];
-                    }
-                    else
-                    {
-                        percentage = -1;
-                    }
-                }
+                percentage = EnvimixCompletionPercentage;
             }
             else
             {
-                if (SelectedCar == "")
+                var carKey = $"{SelectedCar}_0";
+                if (EnvimixCompletionPercentages.ContainsKey(carKey))
                 {
-                    percentage = GlobalCompletionPercentage;
+                    percentage = EnvimixCompletionPercentages[carKey];
                 }
                 else
                 {
-                    var carKey = $"{SelectedCar}_0";
-                    if (GlobalCompletionPercentages.ContainsKey(carKey))
-                    {
-                        percentage = GlobalCompletionPercentages[carKey];
-                    }
-                    else
-                    {
-                        percentage = -1;
-                    }
+                    percentage = -1;
                 }
             }
 
