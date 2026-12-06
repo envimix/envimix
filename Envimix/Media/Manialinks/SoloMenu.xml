@@ -132,8 +132,8 @@
                     </frame>
                     <frame pos="34 -81" z-index="1">
                         <quad size="62 12.5" halign="center" style="Bgs1" substyle="BgCardList"/>
-                        <label id="LabelSkillpoints" pos="-15.5 -6.5" z-index="1" size="29 8" text="?" textfont="RajdhaniMono" style="TextCardMedium" textsize="4" textprefix="$0F0" halign="center" valign="center2"/>
-                        <label id="LabelActivityPoints" pos="15.5 -6.5" z-index="1" size="29 8" text="?" textfont="RajdhaniMono" style="TextCardMedium" textsize="4" textprefix="$0FF" halign="center" valign="center2"/>
+                        <label id="LabelSkillpoints" pos="-14.5 -6.5" z-index="1" size="29 8" text="?" textfont="RajdhaniMono" style="TextCardMedium" textsize="4" textprefix="$0F0" halign="center" valign="center2"/>
+                        <label id="LabelActivityPoints" pos="14.5 -6.5" z-index="1" size="29 8" text="?" textfont="RajdhaniMono" style="TextCardMedium" textsize="4" textprefix="$0FF" halign="center" valign="center2"/>
                     </frame>
                     <frame pos="34 -95.5" z-index="1">
                         <quad size="62 7" halign="center" style="Bgs1" substyle="BgCardList"/>
