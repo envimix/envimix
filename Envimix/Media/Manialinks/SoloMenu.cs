@@ -442,7 +442,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         var thumbnail = (tile.GetFirstChild("QuadMapThumbnail") as CMlQuad)!;
         var name = (tile.GetFirstChild("LabelMapName") as CMlLabel)!;
         var laps = (tile.GetFirstChild("LabelMapLaps") as CMlLabel)!;
-        var complete = tile.GetFirstChild("QuadMapComplete");
+        var complete = tile.GetFirstChild("LabelCompleted");
 
         selector.RelativePosition_V3.X = tile.RelativePosition_V3.X;
         MapTileArtwork[button] = tile;
