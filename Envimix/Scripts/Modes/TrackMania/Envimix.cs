@@ -131,7 +131,7 @@ public class Envimix : UniverseModeBase
     public string CarsFile = "Cars.json";
 
     [Setting(As = "* Skins.json file", ReloadOnChange = true)]
-    public string SkinsFile = "Skins_Turbo.json";
+    public string SkinsFile = "Skins_NadeoEnvimix.json";
 
     [Setting(As = "Envimix Web API", Hidden = true)]
     public string EnvimixWebAPI = "https://api.envimix.gbx.tools";
