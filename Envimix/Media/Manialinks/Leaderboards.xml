@@ -5,7 +5,7 @@
         <frame clip="1" clipsizen="61 6" clipposn="25 0">
             <label pos="-5.5 0" z-index="0" size="27.5 5" text="01" textsize="3" textfont="RajdhaniMono" id="LabelRank" valign="center2" />
             <label pos="24 0" z-index="0" size="27.5 5" text="1 000 000" textsize="3" textfont="RajdhaniMono" id="LabelRecord" valign="center2" textcolor="0F0" halign="right" style="TextCardRaceRank" />
-            <label pos="26 0" size="100 5" text="$o$i$nBIGBANG111222222222" textsize="2.5" textfont="Oswald" valign="center2" halign="left" id="LabelNickname" scriptevents="1" />
+            <label pos="26 0" size="100 5" text="$o$i$nBIGBANG111222222222" textsize="2.5" textfont="Oswald" valign="center2" halign="left" id="LabelNickname" scriptevents="1" style="TextCardRaceRank" />
         </frame>
     </framemodel>
     <framemodel id="FramemodelCar">
@@ -262,6 +262,6 @@
     </frame>
     <frame z-index="110" id="FrameLoginTooltip" hidden="1">
         <quad pos="0 0" z-index="-1" size="20 6" style="Bgs1" substyle="BgCardOnline" colorize="000" id="QuadLoginTooltip" />
-        <label pos="2 -3.2" z-index="0" size="80 6" text="login" valign="center2" textsize="1.5" textfont="RajdhaniMono" id="LabelLoginTooltip" />
+        <label pos="2 -3.1" z-index="0" size="80 6" text="login" valign="center2" textsize="1.5" textfont="BiryaniDemiBold" id="LabelLoginTooltip" />
     </frame>
 </manialink>
