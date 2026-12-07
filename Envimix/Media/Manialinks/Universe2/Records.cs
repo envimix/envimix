@@ -355,11 +355,8 @@ public class Records : CTmMlScriptIngame, IContext
         var visibleCount = FrameNearbyRecords.Controls.Count;
         var scrollable = Response.Records.Length > topCount + visibleCount;
         FrameRecordsViewport.ScrollActive = scrollable;
+        // the top records are always shown above the scrollable list, so it starts after them
         NearbyStartIndex = topCount;
-        if (scrollable && PlayerRecordIndex >= 0 && PlayerRecordIndex < topCount)
-        {
-            NearbyStartIndex = 0;
-        }
         var nearbyCount = MathLib.Max(0, Response.Records.Length - NearbyStartIndex);
         // Allow centering near the bottom without adding blank rows above the first record.
         var maxOffset = MathLib.Max(GetCenteredRow(), nearbyCount - visibleCount);
