@@ -69,6 +69,10 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
 
     [ManialinkControl] public required CMlFrame FrameTooltip;
 
+    [ManialinkControl] public required CMlFrame FrameLoginTooltip;
+    [ManialinkControl] public required CMlQuad QuadLoginTooltip;
+    [ManialinkControl] public required CMlLabel LabelLoginTooltip;
+
     [ManialinkControl] public required CMlQuad QuadDuck;
     [ManialinkControl] public required CMlQuad QuadSTM;
     [ManialinkControl] public required CMlQuad QuadSuperGold;
@@ -344,6 +348,14 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
                     UpdateTooltip(medals);
                 }
             }
+            if (controlId == "LabelNickname")
+            {
+                var login = control.DataAttributeGet("Login");
+                if (login != "")
+                {
+                    UpdateLoginTooltip(login);
+                }
+            }
         };
 
         MouseOut += (control, controlId) =>
@@ -353,6 +365,7 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
                 AnimMgr.Add(control, "<quad scale=\"1\"/>", 200, CAnimManager.EAnimManagerEasing.QuadOut);
             }
             FrameTooltip.Hide();
+            FrameLoginTooltip.Hide();
         };
     }
 
@@ -402,6 +415,23 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
         }
 
         return zone;
+    }
+
+    // The nickname label shows the player's login in a tooltip when hovered
+    private static void SetNickname(CMlLabel labelNickname, string login, string nickname)
+    {
+        labelNickname.SetText(nickname);
+        labelNickname.DataAttributeSet("Login", login);
+    }
+
+    // Right edge of the clip frame in FramemodelRecord
+    public const float NicknameClipRight = 55.5f;
+
+    // Sizes the label to its text, so that only the visible nickname is hoverable
+    private static void PlaceNickname(CMlLabel labelNickname, float posX)
+    {
+        labelNickname.RelativePosition_V3.X = posX;
+        labelNickname.Size.X = MathLib.Min(labelNickname.ComputeWidth(labelNickname.Value), NicknameClipRight - posX);
     }
 
     private void UpdateCompletionLeaderboard(Dictionary<string, STitleUserInfo> leaderboardsUserInfos, IList<SPlayerCompletion> completionLeaderboard)
@@ -489,8 +519,8 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
             }
 
             var labelNickname = (frame.GetFirstChild("LabelNickname") as CMlLabel)!;
-            labelNickname.SetText(nickname);
-            labelNickname.RelativePosition_V3.X = completionOffsetX + 5;
+            SetNickname(labelNickname, playerCompletion.L, nickname);
+            PlaceNickname(labelNickname, completionOffsetX + 5);
 
             frame.GetFirstChild("QuadHighlight")!.Visible = LocalUser.Login == playerCompletion.L;
 
@@ -541,8 +571,8 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
         labelPersonalRecord.RelativePosition_V3.X = completionOffsetX + 2.5;
 
         var labelPersonalNickname = (FramePersonalCompletion.GetFirstChild("LabelNickname") as CMlLabel)!;
-        labelPersonalNickname.SetText(LocalUser.Name);
-        labelPersonalNickname.RelativePosition_V3.X = completionOffsetX + 5;
+        SetNickname(labelPersonalNickname, LocalUser.Login, LocalUser.Name);
+        PlaceNickname(labelPersonalNickname, completionOffsetX + 5);
     }
 
     // medalQuads go from the front of the stack to the back
@@ -722,8 +752,8 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
             }
 
             var labelNickname = (frame.GetFirstChild("LabelNickname") as CMlLabel)!;
-            labelNickname.SetText(nickname);
-            labelNickname.RelativePosition_V3.X = completionOffsetX + 11;
+            SetNickname(labelNickname, playerCompletion.L, nickname);
+            PlaceNickname(labelNickname, completionOffsetX + 11);
 
             ShowCompletionMedals(rowIndex, completionOffsetX + 6, playerCompletion, playerCompletion.ToJson());
 
@@ -780,8 +810,8 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
         labelPersonalRecord.RelativePosition_V3.X = completionOffsetX + 2.5;
 
         var labelPersonalNickname = (FramePersonalCompletion.GetFirstChild("LabelNickname") as CMlLabel)!;
-        labelPersonalNickname.SetText(LocalUser.Name);
-        labelPersonalNickname.RelativePosition_V3.X = completionOffsetX + 11;
+        SetNickname(labelPersonalNickname, LocalUser.Login, LocalUser.Name);
+        PlaceNickname(labelPersonalNickname, completionOffsetX + 11);
 
         var personalRowIndex = FrameCompletionPlayers.Controls.Count;
         if (completionScore == -1)
@@ -927,8 +957,8 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
             }
 
             var labelNickname = (frame.GetFirstChild("LabelNickname") as CMlLabel)!;
-            labelNickname.SetText(nickname);
-            labelNickname.RelativePosition_V3.X = skillpointsOffsetX + 5;
+            SetNickname(labelNickname, playerScore.L, nickname);
+            PlaceNickname(labelNickname, skillpointsOffsetX + 5);
 
             frame.GetFirstChild("QuadHighlight")!.Visible = LocalUser.Login == playerScore.L;
 
@@ -979,8 +1009,8 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
         labelPersonalRecord.RelativePosition_V3.X = skillpointsOffsetX + 2.5;
 
         var labelPersonalNickname = (FramePersonalSkillpoints.GetFirstChild("LabelNickname") as CMlLabel)!;
-        labelPersonalNickname.SetText(LocalUser.Name);
-        labelPersonalNickname.RelativePosition_V3.X = skillpointsOffsetX + 5;
+        SetNickname(labelPersonalNickname, LocalUser.Login, LocalUser.Name);
+        PlaceNickname(labelPersonalNickname, skillpointsOffsetX + 5);
     }
 
     private void UpdateSkillpointsLeaderboard()
@@ -1088,7 +1118,7 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
             }
 
             var labelNickname = (frame.GetFirstChild("LabelNickname") as CMlLabel)!;
-            labelNickname.SetText(nickname);
+            SetNickname(labelNickname, playerScore.L, nickname);
 
             frame.GetFirstChild("QuadHighlight")!.Visible = LocalUser.Login == playerScore.L;
 
@@ -1148,14 +1178,14 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
             }
 
             frame.GetFirstChild("LabelRecord")!.RelativePosition_V3.X = activityPointsOffsetX + 2.5;
-            frame.GetFirstChild("LabelNickname")!.RelativePosition_V3.X = activityPointsOffsetX + 5;
+            PlaceNickname((frame.GetFirstChild("LabelNickname") as CMlLabel)!, activityPointsOffsetX + 5);
         }
 
         labelPersonalRecord.RelativePosition_V3.X = activityPointsOffsetX + 2.5;
 
         var labelPersonalNickname = (FramePersonalActivityPoints.GetFirstChild("LabelNickname") as CMlLabel)!;
-        labelPersonalNickname.SetText(LocalUser.Name);
-        labelPersonalNickname.RelativePosition_V3.X = activityPointsOffsetX + 5;
+        SetNickname(labelPersonalNickname, LocalUser.Login, LocalUser.Name);
+        PlaceNickname(labelPersonalNickname, activityPointsOffsetX + 5);
     }
 
     private void UpdateActivityPointsLeaderboard()
@@ -1552,6 +1582,11 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
         {
             FrameTooltip.RelativePosition_V3 = new Vec2(MouseX, MouseY);
         }
+
+        if (FrameLoginTooltip.Visible)
+        {
+            FrameLoginTooltip.RelativePosition_V3 = new Vec2(MouseX, MouseY);
+        }
     }
 
     private void UpdateTooltip(SPlayerMedals medals)
@@ -1614,5 +1649,13 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
         quadTooltip.Size.X = offset + 2f;
 
         FrameTooltip.Show();
+    }
+
+    private void UpdateLoginTooltip(string login)
+    {
+        LabelLoginTooltip.Value = login;
+        QuadLoginTooltip.Size.X = LabelLoginTooltip.ComputeWidth(login) + 4f;
+        FrameLoginTooltip.RelativePosition_V3 = new Vec2(MouseX, MouseY);
+        FrameLoginTooltip.Show();
     }
 }
