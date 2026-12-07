@@ -230,6 +230,7 @@ public class MainMenu : CManiaAppTitle, IContext
     public CHttpRequest? StatsActivityPointsRequest;
     public CHttpRequest? StatsCompletionRequest;
     public int StatsRequestedAt = -1;
+    public bool LeaderboardsOpen;
     public Dictionary<string, Dictionary<string, CHttpRequest>> LeaderboardRequests;
     public CHttpRequest? RestoreRecordsRequest;
     public CHttpRequest? TitleReleaseRequest;
@@ -451,6 +452,11 @@ public class MainMenu : CManiaAppTitle, IContext
         if (lbRequestMapUid != "")
         {
             RequestLeaderboards(lbRequestMapUid, lbRequestLaps, lbRequestCars, lbRequestZone);
+        }
+
+        if (LeaderboardsOpen)
+        {
+            RequestStatsIfOutdated();
         }
 
         CheckToken();
@@ -821,6 +827,7 @@ public class MainMenu : CManiaAppTitle, IContext
     private void SwitchToMainMenu()
     {
         Log("Switching to Main Menu...");
+        LeaderboardsOpen = false;
         LayerCustomEvent(SoloMenuLayer, "AnimateClose", new[] { "" });
         LayerCustomEvent(LeaderboardsLayer, "AnimateClose", new[] { "" });
         LayerCustomEvent(MainMenuLayer, "AnimateOpen", new[] { "" });
@@ -864,9 +871,19 @@ public class MainMenu : CManiaAppTitle, IContext
         StatsCompletionRequest = Http.CreateGet($"{EnvimixWebAPI}/titles/{LoadedTitle.TitleId}/stats/completion");
     }
 
+    // the solo menu may refresh the stats too, so they are only requested when they are older than a minute
+    private void RequestStatsIfOutdated()
+    {
+        if (StatsRequestedAt == -1 || Now - StatsRequestedAt > 60000)
+        {
+            RequestStats();
+        }
+    }
+
     private void SwitchToLeaderboards()
     {
         Log("Switching to Leaderboards...");
+        LeaderboardsOpen = true;
         LayerCustomEvent(MainMenuLayer, "AnimateClose", new[] { "" });
         LayerCustomEvent(MainMenuLayer, "PlayMenuChanged", new[] { "" });
         LayerCustomEvent(LeaderboardsLayer, "AnimateOpen", new[] { "" });
@@ -874,11 +891,7 @@ public class MainMenu : CManiaAppTitle, IContext
         LayerCustomEvent(OnlinePlayMenuLayer, "AnimateClose", new[] { "" });
         LayerCustomEvent(EditorsMenuLayer, "AnimateClose", new[] { "" });
 
-        // the solo menu may refresh the stats too, so they are only requested when they are older than a minute
-        if (StatsRequestedAt == -1 || Now - StatsRequestedAt > 60000)
-        {
-            RequestStats();
-        }
+        RequestStatsIfOutdated();
     }
 
     public bool PlayMapInProgress;
