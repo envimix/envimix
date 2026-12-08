@@ -1598,6 +1598,24 @@ public class MainMenu : CManiaAppTitle, IContext
         }
     }
 
+    // Maps that quickplay can rarely go to instead of a map of the selected campaign, none for campaigns without them
+    private ImmutableArray<string> GetMysteriousMapUids(CCampaign campaign)
+    {
+        var campaignName = GetCampaignName(campaign);
+
+        if (campaignName == "Canyon")
+        {
+            return new() { "MS7s5nIP1Fe82E7zvAoPpzTDWp6", "s_eH814Hvo0TUxB3OZ5pubdB_Ng", "b83Up7PF3FonQNjuKUT2ywTRBM7" };
+        }
+
+        if (campaignName == "Valley")
+        {
+            return new() { "7hpHIyKTVYqYsZB33AzY4tsNYi8", "4FummMsXwZr21pLe6BKh1jKqpp" };
+        }
+
+        return new();
+    }
+
     // Plays a random map of the campaign selected in the solo menu
     // unlockedMapUids limits the choice to those maps, when the solo menu sends an empty list every map can be played
     // Distribution branches can replace this to match their solo menu
@@ -1610,11 +1628,11 @@ public class MainMenu : CManiaAppTitle, IContext
 
         var campaign = GetCampaignForMaps();
 
-        // While the Canyon campaign is selected, there's a small chance to play one of the mysterious maps instead
-        if (GetCampaignName(campaign) == "Canyon" && MathLib.Rand(0, 50) == 0)
+        // There's a small chance to play one of the mysterious maps of the selected campaign instead
+        var mysteriousMapUids = GetMysteriousMapUids(campaign);
+        if (mysteriousMapUids.Length > 0 && MathLib.Rand(0, 50) == 0)
         {
             Log("Going to a mysterious place...");
-            ImmutableArray<string> mysteriousMapUids = new() { "MS7s5nIP1Fe82E7zvAoPpzTDWp6", "s_eH814Hvo0TUxB3OZ5pubdB_Ng", "b83Up7PF3FonQNjuKUT2ywTRBM7" };
             var mysteriousMapUid = mysteriousMapUids[MathLib.Rand(0, mysteriousMapUids.Length - 1)];
             var xml = "<?xml version='1.0' encoding='utf-8' ?>";
             xml = $"{xml}<maniacode noconfirmation=\"1\">";
