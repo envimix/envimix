@@ -836,6 +836,13 @@ public class MultiplayerMenu : CTmMlScriptIngame, IContext
 
     }
 
+    // Follows the mouse, but keeps the whole tooltip on the screen
+    private void PlaceTooltip()
+    {
+        var quadTooltip = (FrameTooltip.GetFirstChild("QuadTooltip") as CMlQuad)!;
+        FrameTooltip.RelativePosition_V3 = new Vec2(MathLib.Min(MouseX, 160f - (float)quadTooltip.Size.X), MathLib.Max(MouseY, (float)quadTooltip.Size.Y - 90f));
+    }
+
     private void UpdateTooltip(string text)
     {
         var labelText = (FrameTooltip.GetFirstChild("LabelText") as CMlLabel)!;
@@ -846,6 +853,7 @@ public class MultiplayerMenu : CTmMlScriptIngame, IContext
         labelText.SetText(text);
 
         FrameTooltip.Show();
+        PlaceTooltip();
     }
 
     private void Focus2()
@@ -1993,7 +2001,7 @@ public class MultiplayerMenu : CTmMlScriptIngame, IContext
 
         if (FrameTooltip.Visible)
         {
-            FrameTooltip.RelativePosition_V3 = new Vec2(MouseX, MouseY);
+            PlaceTooltip();
         }
 
         if (RatingEnabled != PrevRatingEnabled)
