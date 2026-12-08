@@ -693,6 +693,16 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         }
     }
 
+    // The validation label shows when the validation was driven and the validator's login in a tooltip when hovered
+    private static void SetValidation(CMlLabel validation, string text, string drivenAt, string login)
+    {
+        validation.SetText(text);
+        validation.DataAttributeSet("DrivenAt", drivenAt);
+        validation.DataAttributeSet("Login", login);
+        // Sizes the label to its text (up to its width in the manialink), so that only the visible text is hoverable
+        validation.Size.X = MathLib.Min(validation.ComputeWidth(text), 44f);
+    }
+
     private void DrawCarStats(CMapInfo? map, CMlFrame board, int column)
     {
         var car = CarAtColumn(column);
@@ -719,7 +729,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         if (!available)
         {
             heading.TextColor = new Vec3(.65f, .65f, .65f);
-            validation.SetText("$888default car disabled");
+            SetValidation(validation, "$888default car disabled", "", "");
             return;
         }
 
@@ -735,11 +745,11 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         {
             if (TitleCombinations.Count == 0)
             {
-                validation.SetText("$888unknown validator");
+                SetValidation(validation, "$888unknown validator", "", "");
             }
             else
             {
-                validation.SetText("$888you can validate this!");
+                SetValidation(validation, "$888you can validate this!", "", "");
             }
             rank.SetText("-/0");
             return;
@@ -753,11 +763,11 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         }
         if (validator == "")
         {
-            validation.SetText("$888unknown validator");
+            SetValidation(validation, "$888unknown validator", "", "");
         }
         else
         {
-            validation.SetText($"validated by {validator}");
+            SetValidation(validation, $"validated by {validator}", combination.VD, combination.VL);
         }
 
         var playerRank = 1;
@@ -967,7 +977,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                 var heading = (FrameCars.Controls[i] as CMlLabel)!;
                 heading.SetText(FunnyCar);
                 heading.TextColor = new Vec3(1, 1, 1);
-                (FrameValidations.Controls[i] as CMlLabel)!.SetText("$888...send us suggestions!");
+                SetValidation((FrameValidations.Controls[i] as CMlLabel)!, "$888...send us suggestions!", "", "");
             }
             if (!visible)
             {
@@ -1485,6 +1495,14 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                 }
                 ShowTooltip(name);
             }
+            else if (control.Parent == FrameValidations)
+            {
+                var drivenAt = control.DataAttributeGet("DrivenAt");
+                if (drivenAt != "")
+                {
+                    ShowTooltip($"Validated on {TimeLib.FormatDate(drivenAt, TimeLib.EDateFormats.Full)} (login: {control.DataAttributeGet("Login")})");
+                }
+            }
         };
 
         MouseOut += (control, id) =>
@@ -1496,6 +1514,10 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             else if (control.Parent == FrameStars)
             {
                 AnimMgr.Add(control, "<quad scale=\"1\"/>", 150, CAnimManager.EAnimManagerEasing.QuadOut);
+                FrameTooltip.Hide();
+            }
+            else if (control.Parent == FrameValidations)
+            {
                 FrameTooltip.Hide();
             }
         };
