@@ -1075,11 +1075,12 @@ public class Menu : CTmMlScriptIngame, IContext
         Audio.PlaySoundEvent(CAudioManager.ELibSound.Focus, 3, 1);
     }
 
-    // The validator label shows when the validation was driven in a tooltip when hovered
-    private void SetValidator(string nickname, string drivenAt)
+    // The validator label shows when the validation was driven and the validator's login in a tooltip when hovered
+    private void SetValidator(string nickname, string drivenAt, string login)
     {
         LabelValidator.Value = nickname;
         LabelValidator.DataAttributeSet("DrivenAt", drivenAt);
+        LabelValidator.DataAttributeSet("Login", login);
         // Sizes the label to its text (up to its width in the manialink), so that only the visible nickname is hoverable
         LabelValidator.Size.X = MathLib.Min(LabelValidator.ComputeWidth(nickname), 35f);
     }
@@ -1097,7 +1098,7 @@ public class Menu : CTmMlScriptIngame, IContext
             var drivenAt = control.DataAttributeGet("DrivenAt");
             if (drivenAt != "")
             {
-                UpdateTooltip($"Validated on {TimeLib.FormatDate(drivenAt, TimeLib.EDateFormats.Full)}");
+                UpdateTooltip($"Validated on {TimeLib.FormatDate(drivenAt, TimeLib.EDateFormats.Full)} (login: {control.DataAttributeGet("Login")})");
             }
             return;
         }
@@ -3241,7 +3242,7 @@ public class Menu : CTmMlScriptIngame, IContext
 
         if (IsDefaultCar(car.Get()))
         {
-            SetValidator(Map.MapInfo.AuthorNickName, "");
+            SetValidator(Map.MapInfo.AuthorNickName, "", "");
 
             if (Map.MapInfo.AuthorNickName == "")
             {
@@ -3250,31 +3251,31 @@ public class Menu : CTmMlScriptIngame, IContext
                     var originalMapAuthorNickName = Metadata<string>.For(Map);
                     if (originalMapAuthorNickName.Get() != "")
                     {
-                        SetValidator(originalMapAuthorNickName.Get(), "");
+                        SetValidator(originalMapAuthorNickName.Get(), "", "");
                     }
                     else
                     {
-                        SetValidator("$aaa[unknown]", "");
+                        SetValidator("$aaa[unknown]", "", "");
                     }
                 }
                 else
                 {
-                    SetValidator("$aaa[unknown]", "");
+                    SetValidator("$aaa[unknown]", "", "");
                 }
             }
         }
         else if (validations.Get().ContainsKey(currentFilterKey))
         {
             var validation = validations.Get()[currentFilterKey];
-            SetValidator(validation.User.Nickname, validation.DrivenAt);
+            SetValidator(validation.User.Nickname, validation.DrivenAt, validation.User.Login);
         }
         else if (validationsUpdatedAt.Get() == 0)
         {
-            SetValidator("$aaa[unknown]", "");
+            SetValidator("$aaa[unknown]", "", "");
         }
         else
         {
-            SetValidator("$aaanobody", "");
+            SetValidator("$aaanobody", "", "");
         }
 
         if (HoldRecordsScrollbar && MouseLeftButton)
