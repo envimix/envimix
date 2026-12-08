@@ -1603,7 +1603,15 @@ public class MainMenu : CManiaAppTitle, IContext
     // Distribution branches can replace this to match their solo menu
     private void Quickplay(IList<string> unlockedMapUids)
     {
-        if (MathLib.Rand(0, 50) == 0)
+        if (DataFileMgr.Campaigns.Count == 0)
+        {
+            return;
+        }
+
+        var campaign = GetCampaignForMaps();
+
+        // While the Canyon campaign is selected, there's a small chance to play one of the mysterious maps instead
+        if (GetCampaignName(campaign) == "Canyon" && MathLib.Rand(0, 50) == 0)
         {
             Log("Going to a mysterious place...");
             ImmutableArray<string> mysteriousMapUids = new() { "MS7s5nIP1Fe82E7zvAoPpzTDWp6", "s_eH814Hvo0TUxB3OZ5pubdB_Ng", "b83Up7PF3FonQNjuKUT2ywTRBM7" };
@@ -1622,12 +1630,6 @@ public class MainMenu : CManiaAppTitle, IContext
             return;
         }
 
-        if (DataFileMgr.Campaigns.Count == 0)
-        {
-            return;
-        }
-
-        var campaign = GetCampaignForMaps();
         ImmutableArray<CMapInfo> mapInfos = new();
 
         foreach (var mapGroup in campaign.MapGroups)
