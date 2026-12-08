@@ -858,11 +858,31 @@ public class MultiplayerMenu : CTmMlScriptIngame, IContext
         Audio.PlaySoundEvent(CAudioManager.ELibSound.Focus, 3, 1);
     }
 
+    // The validator label shows when the validation was driven and the validator's login in a tooltip when hovered
+    private void SetValidator(string nickname, string drivenAt, string login)
+    {
+        LabelValidator.Value = nickname;
+        LabelValidator.DataAttributeSet("DrivenAt", drivenAt);
+        LabelValidator.DataAttributeSet("Login", login);
+        // Sizes the label to its text (up to its width in the manialink), so that only the visible nickname is hoverable
+        LabelValidator.Size.X = MathLib.Min(LabelValidator.ComputeWidth(nickname), 35f);
+    }
+
     private void Menu_MouseOver(CMlControl control, string controlId)
     {
         if (controlId == "QuadSkin")
         {
             Focus3();
+            return;
+        }
+
+        if (controlId == "LabelValidator")
+        {
+            var drivenAt = control.DataAttributeGet("DrivenAt");
+            if (drivenAt != "")
+            {
+                UpdateTooltip($"Validated on {TimeLib.FormatDate(drivenAt, TimeLib.EDateFormats.Full)} (login: {control.DataAttributeGet("Login")})");
+            }
             return;
         }
 
@@ -2148,19 +2168,20 @@ public class MultiplayerMenu : CTmMlScriptIngame, IContext
 
         if (IsDefaultCar(car.Get()))
         {
-            LabelValidator.Value = Map.MapInfo.AuthorNickName;
+            SetValidator(Map.MapInfo.AuthorNickName, "", "");
         }
         else if (validations.Get().ContainsKey(currentFilterKey))
         {
-            LabelValidator.Value = validations.Get()[currentFilterKey].User.Nickname;
+            var validation = validations.Get()[currentFilterKey];
+            SetValidator(validation.User.Nickname, validation.DrivenAt, validation.User.Login);
         }
         else if (validationsUpdatedAt.Get() == 0)
         {
-            LabelValidator.Value = "$aaa[unknown]";
+            SetValidator("$aaa[unknown]", "", "");
         }
         else
         {
-            LabelValidator.Value = "$aaanobody";
+            SetValidator("$aaanobody", "", "");
         }
 
         var forceQuit = Netread<bool>.For(Playground.Teams[0]);
