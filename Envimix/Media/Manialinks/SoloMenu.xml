@@ -280,7 +280,7 @@
                     <frameinstance modelid="FramemodelWorldDiamond"/>
                 </frame>
                 <!-- Trinity Of Spectrum -->
-                <frame pos="-98.72 -41.39" data-mapuid="BETU0u7eWzwE3xF3HzZTMwcIl86" data-trailer="https://www.youtube.com/watch?v=0C4PsPqxyfE" data-location="USA, Los Angeles" data-car="StadiumCar" data-secret="1" data-style="Tech" data-unlock="88" hidden="1">
+                <frame pos="-98.72 -41.39" data-mapuid="BETU0u7eWzwE3xF3HzZTMwcIl86" data-trailer="https://www.youtube.com/watch?v=0C4PsPqxyfE" data-location="USA, Las Vegas" data-car="StadiumCar" data-secret="1" data-style="Tech" data-unlock="88" hidden="1">
                     <frameinstance modelid="FramemodelWorldDiamond"/>
                 </frame>
                 <!-- Tempest Rocks -->
@@ -332,7 +332,7 @@
                     <frameinstance modelid="FramemodelWorldDiamond"/>
                 </frame>
                 <!-- Temple At Azure Summit -->
-                <frame pos="-3.24 -23.95" data-mapuid="8yi16qMhle9JVOf1JAhtkeltEYh" data-trailer="https://www.youtube.com/watch?v=Wwf5KlV1pbc" data-location="United Kingdom, Scotland" data-car="ValleyCar" data-secret="1" data-style="Platform" data-unlock="136" hidden="1">
+                <frame pos="-3.24 -23.95" data-mapuid="8yi16qMhle9JVOf1JAhtkeltEYh" data-trailer="https://www.youtube.com/watch?v=Wwf5KlV1pbc" data-location="United Kingdom, Scotland" data-car="ValleyCar" data-secret="1" data-style="Platform, Brake" data-unlock="136" hidden="1">
                     <frameinstance modelid="FramemodelWorldDiamond"/>
                 </frame>
                 <!-- Hong Kong District -->
