@@ -1075,11 +1075,33 @@ public class Menu : CTmMlScriptIngame, IContext
         Audio.PlaySoundEvent(CAudioManager.ELibSound.Focus, 3, 1);
     }
 
+    // Width of LabelValidator in the manialink
+    public const float ValidatorMaxWidth = 35;
+
+    // The validator label shows when the validation was driven in a tooltip when hovered
+    private void SetValidator(string nickname, string drivenAt)
+    {
+        LabelValidator.Value = nickname;
+        LabelValidator.DataAttributeSet("DrivenAt", drivenAt);
+        // Sizes the label to its text, so that only the visible nickname is hoverable
+        LabelValidator.Size.X = MathLib.Min(LabelValidator.ComputeWidth(nickname), ValidatorMaxWidth);
+    }
+
     private void Menu_MouseOver(CMlControl control, string controlId)
     {
         if (controlId == "QuadSkin")
         {
             Focus3();
+            return;
+        }
+
+        if (controlId == "LabelValidator")
+        {
+            var drivenAt = control.DataAttributeGet("DrivenAt");
+            if (drivenAt != "")
+            {
+                UpdateTooltip($"Validated on {TimeLib.FormatDate(drivenAt, TimeLib.EDateFormats.Full)}");
+            }
             return;
         }
 
@@ -3222,7 +3244,7 @@ public class Menu : CTmMlScriptIngame, IContext
 
         if (IsDefaultCar(car.Get()))
         {
-            LabelValidator.Value = Map.MapInfo.AuthorNickName;
+            SetValidator(Map.MapInfo.AuthorNickName, "");
 
             if (Map.MapInfo.AuthorNickName == "")
             {
@@ -3231,30 +3253,31 @@ public class Menu : CTmMlScriptIngame, IContext
                     var originalMapAuthorNickName = Metadata<string>.For(Map);
                     if (originalMapAuthorNickName.Get() != "")
                     {
-                        LabelValidator.Value = originalMapAuthorNickName.Get();
+                        SetValidator(originalMapAuthorNickName.Get(), "");
                     }
                     else
                     {
-                        LabelValidator.Value = "$aaa[unknown]";
+                        SetValidator("$aaa[unknown]", "");
                     }
                 }
                 else
                 {
-                    LabelValidator.Value = "$aaa[unknown]";
+                    SetValidator("$aaa[unknown]", "");
                 }
             }
         }
         else if (validations.Get().ContainsKey(currentFilterKey))
         {
-            LabelValidator.Value = validations.Get()[currentFilterKey].User.Nickname;
+            var validation = validations.Get()[currentFilterKey];
+            SetValidator(validation.User.Nickname, validation.DrivenAt);
         }
         else if (validationsUpdatedAt.Get() == 0)
         {
-            LabelValidator.Value = "$aaa[unknown]";
+            SetValidator("$aaa[unknown]", "");
         }
         else
         {
-            LabelValidator.Value = "$aaanobody";
+            SetValidator("$aaanobody", "");
         }
 
         if (HoldRecordsScrollbar && MouseLeftButton)
