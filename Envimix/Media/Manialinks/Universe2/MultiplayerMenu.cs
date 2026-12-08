@@ -858,16 +858,13 @@ public class MultiplayerMenu : CTmMlScriptIngame, IContext
         Audio.PlaySoundEvent(CAudioManager.ELibSound.Focus, 3, 1);
     }
 
-    // Width of LabelValidator in the manialink
-    public const float ValidatorMaxWidth = 35;
-
     // The validator label shows when the validation was driven in a tooltip when hovered
     private void SetValidator(string nickname, string drivenAt)
     {
         LabelValidator.Value = nickname;
         LabelValidator.DataAttributeSet("DrivenAt", drivenAt);
-        // Sizes the label to its text, so that only the visible nickname is hoverable
-        LabelValidator.Size.X = MathLib.Min(LabelValidator.ComputeWidth(nickname), ValidatorMaxWidth);
+        // Sizes the label to its text (up to its width in the manialink), so that only the visible nickname is hoverable
+        LabelValidator.Size.X = MathLib.Min(LabelValidator.ComputeWidth(nickname), 35f);
     }
 
     private void Menu_MouseOver(CMlControl control, string controlId)
