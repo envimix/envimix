@@ -159,6 +159,21 @@ public static class Loading
         return loadingManialink;
     }
 
+    // Maps that quickplay can rarely go to, their loading screen keeps the destination a mystery
+    private static bool IsMysteriousMap(string mapUid)
+    {
+        ImmutableArray<string> mysteriousMapUids = new()
+        {
+            // Envimix Turbo
+            "qlLsZ8gthEsvOcfugdadY4DqWU8",
+            // Nadeo Envimix
+            "MS7s5nIP1Fe82E7zvAoPpzTDWp6", "s_eH814Hvo0TUxB3OZ5pubdB_Ng", "b83Up7PF3FonQNjuKUT2ywTRBM7",
+            "7hpHIyKTVYqYsZB33AzY4tsNYi8", "4FummMsXwZr21pLe6BKh1jKqpp"
+        };
+
+        return mysteriousMapUids.Contains(mapUid);
+    }
+
     public static string GetLoadingManialink(string mapUid, string currentLocalDateText)
     {
         var opacities = GetTimeOpacities(currentLocalDateText);
@@ -178,7 +193,7 @@ public static class Loading
         loadingManialink = $"{loadingManialink}        <quad pos=\"-80 0\" z-index=\"0\" size=\"50 50\" bgcolor=\"000\" halign=\"center\" valign=\"center\" image=\"file://Thumbnails/MapUid/{mapUid}\"/>";
         loadingManialink = $"{loadingManialink}        <quad pos=\"-80 0\" z-index=\"1\" size=\"51 51\" halign=\"center\" valign=\"center\" style=\"Bgs1\" substyle=\"BgColorContour\"/>";
         
-        if (mapUid == "qlLsZ8gthEsvOcfugdadY4DqWU8")
+        if (IsMysteriousMap(mapUid))
         {
             loadingManialink = $"{loadingManialink}        <label pos=\"-50 20\" z-index=\"0\" size=\"60 5\" textprefix=\"$t\" text=\"Heading over to...\" textemboss=\"1\" textfont=\"BiryaniDemiBold\" textsize=\"2\"/>";
             loadingManialink = $"{loadingManialink}        <frame pos=\"-50 15\" clip=\"True\" clipsizen=\"60 6\" clipposn=\"30 -3\">";
