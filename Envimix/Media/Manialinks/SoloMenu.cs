@@ -281,6 +281,13 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         }
     }
 
+    // Follows the mouse, but keeps the whole tooltip on the screen
+    private void PlaceTooltip()
+    {
+        var quadTooltip = (FrameTooltip.GetFirstChild("QuadTooltip") as CMlQuad)!;
+        FrameTooltip.RelativePosition_V3 = new Vec2(MathLib.Min(MouseX, 160f - (float)quadTooltip.Size.X), MathLib.Max(MouseY, (float)quadTooltip.Size.Y - 90f));
+    }
+
     private void ShowTooltip(string text)
     {
         var label = (FrameTooltip.GetFirstChild("LabelText") as CMlLabel)!;
@@ -289,6 +296,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         background.Size.X = label.Size.X + 4;
         label.SetText(text);
         FrameTooltip.Show();
+        PlaceTooltip();
     }
 
     private string FormatNumberSpace(int number)
@@ -1633,7 +1641,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         }
         if (FrameTooltip.Visible)
         {
-            FrameTooltip.RelativePosition_V3 = new Vec2(MouseX, MouseY);
+            PlaceTooltip();
         }
 
         if (StatsRequestedAt == -1 || Now - StatsRequestedAt >= 60000)
