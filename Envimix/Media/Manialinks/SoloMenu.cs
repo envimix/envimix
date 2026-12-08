@@ -597,6 +597,14 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                 }
                 UpdateTooltip(nickname);
             }
+            if (control.Parent == FrameValidations)
+            {
+                var drivenAt = control.DataAttributeGet("DrivenAt");
+                if (drivenAt != "")
+                {
+                    UpdateTooltip($"Validated on {TimeLib.FormatDate(drivenAt, TimeLib.EDateFormats.Full)} (login: {control.DataAttributeGet("Login")})");
+                }
+            }
         };
 
         MouseOut += (control, controlId) =>
@@ -1017,6 +1025,16 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         }
     }
 
+    // The validation label shows when the validation was driven and the validator's login in a tooltip when hovered
+    private static void SetValidation(CMlLabel labelValidation, string text, string drivenAt, string login)
+    {
+        labelValidation.SetText(text);
+        labelValidation.DataAttributeSet("DrivenAt", drivenAt);
+        labelValidation.DataAttributeSet("Login", login);
+        // Sizes the label to its text (up to its width in the manialink), so that only the visible text is hoverable
+        labelValidation.Size.X = MathLib.Min(labelValidation.ComputeWidth(text), 44f);
+    }
+
     private void ResetValidators()
     {
         foreach (var control in FrameValidations.Controls)
@@ -1174,14 +1192,14 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
 
             if (carName == "")
             {
-                labelValidation.SetText("$888...send us suggestions!");
+                SetValidation(labelValidation, "$888...send us suggestions!", "", "");
                 carIndex += 1;
                 continue;
             }
 
             if (IsDefaultCar(mapInfo, carName))
             {
-                labelValidation.SetText($"validated by {mapInfo.AuthorNickName}");
+                SetValidation(labelValidation, $"validated by {mapInfo.AuthorNickName}", "", "");
                 carIndex += 1;
                 continue;
             }
@@ -1192,11 +1210,11 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             {
                 if (TitleCombinations.Count == 0)
                 {
-                    labelValidation.SetText("$888unknown validator");
+                    SetValidation(labelValidation, "$888unknown validator", "", "");
                 }
                 else
                 {
-                    labelValidation.SetText("$888you can validate this!");
+                    SetValidation(labelValidation, "$888you can validate this!", "", "");
                 }
                 carIndex += 1;
                 continue;
@@ -1208,7 +1226,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             {
                 validationNickname = SoloUserInfos[validationNickname].N;
             }
-            labelValidation.SetText($"validated by {validationNickname}");
+            SetValidation(labelValidation, $"validated by {validationNickname}", combination.VD, combination.VL);
             carIndex += 1;
         }
     }
@@ -1853,7 +1871,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
 
             if (missingCar)
             {
-                labelValidation.SetText("$888...send us suggestions!");
+                SetValidation(labelValidation, "$888...send us suggestions!", "", "");
                 labelValidation.Show();
                 frameLeaderboard.Hide();
                 labelRank.Hide();

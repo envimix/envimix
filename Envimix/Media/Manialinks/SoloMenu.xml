@@ -521,12 +521,12 @@
                                 <label pos="244 -0.1" z-index="0" size="45 5" text="-/-" textsize="1.5" halign="right" valign="center2" textfont="OswaldMono"/>
                             </frame>
                             <frame id="FrameValidations" pos="0 -5">
-                                <label pos="-22.5 0" z-index="0" size="44 5" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1"/>
-                                <label pos="22.5 0" z-index="0" size="44 8" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1"/>
-                                <label pos="67.5 0" z-index="0" size="44 8" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1"/>
-                                <label pos="112.5 0" z-index="0" size="44 8" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1"/>
-                                <label pos="157.5 0" z-index="0" size="44 8" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1"/>
-                                <label pos="202.5 0" z-index="0" size="44 8" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1"/>
+                                <label pos="-22.5 0" z-index="0" size="44 5" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1" scriptevents="1" style="TextCardRaceRank"/>
+                                <label pos="22.5 0" z-index="0" size="44 8" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1" scriptevents="1" style="TextCardRaceRank"/>
+                                <label pos="67.5 0" z-index="0" size="44 8" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1" scriptevents="1" style="TextCardRaceRank"/>
+                                <label pos="112.5 0" z-index="0" size="44 8" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1" scriptevents="1" style="TextCardRaceRank"/>
+                                <label pos="157.5 0" z-index="0" size="44 8" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1" scriptevents="1" style="TextCardRaceRank"/>
+                                <label pos="202.5 0" z-index="0" size="44 8" text="$888unknown validator" textsize="2" valign="center2" textfont="Oswald" hidden="1" scriptevents="1" style="TextCardRaceRank"/>
                             </frame>
                             <frame id="FrameLeaderboards" pos="0 -10.25">
                                 <frameinstance modelid="FramemodelLeaderboard" pos="-22.5 0" />
