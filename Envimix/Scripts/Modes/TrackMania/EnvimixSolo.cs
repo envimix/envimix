@@ -130,6 +130,9 @@ public class EnvimixSolo : Envimix
     public const string ScoreContextSuffix = "";
     public const string DisabledCarMessage = "Default car is disabled until completing a different car.";
 
+    // Keep a local alias so the generator emits the ManiaScript constant name.
+    private const string NonUnlockableCarMessage = DefaultDisabledCarMessage;
+
     public bool EnqueuedRespawn;
     public string EnqueuedRespawnCar = "";
 
@@ -685,7 +688,7 @@ public class EnvimixSolo : Envimix
         {
             return DisabledCarMessage;
         }
-        return DefaultDisabledCarMessage;
+        return NonUnlockableCarMessage;
     }
 
     private bool TrySpawnEnvimixSoloPlayer(CTmPlayer player, bool frozen)
