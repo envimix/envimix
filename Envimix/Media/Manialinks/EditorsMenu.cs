@@ -18,6 +18,8 @@ public class EditorsMenu : CManiaAppTitleLayer, IContext
     [ManialinkControl] public required CMlFrame FramePanelMap;
     [ManialinkControl] public required CMlLabel LabelPanelCost;
     [ManialinkControl] public required CMlQuad QuadRefresh;
+    [ManialinkControl] public required CMlFrame FrameSelectAllReplays;
+    [ManialinkControl] public required CMlQuad QuadSelectAllReplays;
     [ManialinkControl] public required CMlQuad QuadScroller;
     [ManialinkControl] public required CMlQuad QuadInterfaceDesigner;
     [ManialinkControl] public required CMlQuad QuadLoadMap;
@@ -87,6 +89,7 @@ public class EditorsMenu : CManiaAppTitleLayer, IContext
                 FrameNewMap.Hide();
                 LabelAction.Show();
                 QuadRefresh.Show();
+                FrameSelectAllReplays.Hide();
             }
         };
 
@@ -110,6 +113,7 @@ public class EditorsMenu : CManiaAppTitleLayer, IContext
                 FrameNewMap.Hide();
                 LabelAction.Show();
                 QuadRefresh.Show();
+                FrameSelectAllReplays.Show();
             }
         };
 
@@ -129,6 +133,7 @@ public class EditorsMenu : CManiaAppTitleLayer, IContext
             FrameNewMap.Show();
             LabelAction.Hide();
             QuadRefresh.Hide();
+            FrameSelectAllReplays.Hide();
         };
 
         QuadAction.MouseClick += () =>
@@ -184,6 +189,42 @@ public class EditorsMenu : CManiaAppTitleLayer, IContext
                 DataFileMgr.TaskResult_Release(MapListTask.Id);
                 LoadMapList(folderPath);
             }
+        };
+
+        QuadSelectAllReplays.MouseClick += () =>
+        {
+            // no early return here, the generator inlines event handlers into the main loop
+            if (SelectedMode == QuadEditReplay && ReplayListTask is not null)
+            {
+                Audio.PlaySoundEvent(CAudioManager.ELibSound.Valid, 0, 1);
+
+                // only the replays of the opened folder are toggled, selections from other folders are kept
+                if (AreAllReplaysSelected())
+                {
+                    foreach (var replayInfo in ReplayListTask.ReplayInfos)
+                    {
+                        ReplaySelectedFilePaths.Remove(replayInfo.FileName);
+                    }
+                }
+                else
+                {
+                    foreach (var replayInfo in ReplayListTask.ReplayInfos)
+                    {
+                        if (!ReplaySelectedFilePaths.Contains(replayInfo.FileName))
+                        {
+                            ReplaySelectedFilePaths.Add(replayInfo.FileName);
+                        }
+                    }
+                }
+
+                UpdateReplayList();
+                UpdateReplayPanel();
+            }
+        };
+
+        QuadSelectAllReplays.MouseOver += () =>
+        {
+            Audio.PlaySoundEvent(CAudioManager.ELibSound.Focus, 2, 1);
         };
 
         QuadScroller.MouseClick += () =>
@@ -395,8 +436,29 @@ public class EditorsMenu : CManiaAppTitleLayer, IContext
         ReplayListLoaded = false;
     }
 
+    // whether every replay of the opened folder is selected (false when the folder has no replays)
+    private bool AreAllReplaysSelected()
+    {
+        if (ReplayListTask is null || ReplayListTask.ReplayInfos.Count == 0)
+        {
+            return false;
+        }
+
+        foreach (var replayInfo in ReplayListTask.ReplayInfos)
+        {
+            if (!ReplaySelectedFilePaths.Contains(replayInfo.FileName))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     private void UpdateReplayList()
     {
+        QuadSelectAllReplays.StyleSelected = AreAllReplaysSelected();
+
         var totalCount = 0;
         var hasParentEntry = false;
         if (ReplayListTask is not null)
