@@ -423,9 +423,9 @@ public class MainMenu : CManiaAppTitle, IContext
                             break;
                         case "EditReplay":
                             ImmutableArray<string> replayPaths = new();
-                            foreach (var path in e.CustomEventData)
+                            if (e.CustomEventData.Count != 1 || !replayPaths.FromJson(e.CustomEventData[0]))
                             {
-                                replayPaths.Add(path);
+                                break;
                             }
                             EditReplay(replayPaths);
                             break;
