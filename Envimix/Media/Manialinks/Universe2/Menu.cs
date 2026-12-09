@@ -1770,6 +1770,17 @@ public class Menu : CTmMlScriptIngame, IContext
         return $"file://Avatars/{user.Login}/Default";
     }
 
+    // strips formatting and replaces characters that can't be in a file name, so a slash in a map or player name doesn't create a folder
+    private static string GetFileNameSafeText(string text)
+    {
+        var safeText = TextLib.StripFormatting(text);
+        foreach (var invalidChar in new[] { "/", "\\", ":", "*", "?", "\"", "<", ">", "|" })
+        {
+            safeText = TextLib.Replace(safeText, invalidChar, "-");
+        }
+        return safeText;
+    }
+
     private void UpdateRecords()
     {
         if (Zones.Count == 0)
@@ -1869,7 +1880,7 @@ public class Menu : CTmMlScriptIngame, IContext
             var ghostUrl = record.GhostUrl;
 
             var fileNameSupportedTime = TextLib.Replace(TextLib.Replace(TimeToTextWithMilli(record.Time), ":", "'"), ".", "''");
-            var replayPath = $"{TextLib.StripFormatting(Map.MapInfo.Name)}_{GetCar()}_{TextLib.StripFormatting(record.User.Nickname)}_({fileNameSupportedTime})";
+            var replayPath = $"{GetFileNameSafeText(Map.MapInfo.Name)}_{GetCar()}_{GetFileNameSafeText(record.User.Nickname)}_({fileNameSupportedTime})";
             var fullReplayPath = $"Downloaded/{LoadedTitle.TitleId}/{replayPath}.Replay.Gbx";
 
             frame.DataAttributeSet("downloadfile", fullReplayPath);

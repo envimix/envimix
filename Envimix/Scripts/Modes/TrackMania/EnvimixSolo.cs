@@ -815,6 +815,17 @@ public class EnvimixSolo : Envimix
         }
     }
 
+    // strips formatting and replaces characters that can't be in a file name, so a slash in a map or player name doesn't create a folder
+    private static string GetFileNameSafeText(string text)
+    {
+        var safeText = TextLib.StripFormatting(text);
+        foreach (var invalidChar in new[] { "/", "\\", ":", "*", "?", "\"", "<", ">", "|" })
+        {
+            safeText = TextLib.Replace(safeText, invalidChar, "-");
+        }
+        return safeText;
+    }
+
     private void ProcessReplayEvent(CUIConfigEvent e)
     {
         switch (e.CustomEventType)
@@ -942,7 +953,7 @@ public class EnvimixSolo : Envimix
                 {
                     var car = Netwrite<string>.For(GetPlayer());
                     var fileNameSupportedTime = TextLib.Replace(TextLib.Replace(TimeToTextWithMilli(OutroGhost.Result.Time), ":", "'"), ".", "''");
-                    var replayPath = $"{TextLib.StripFormatting(Map.MapInfo.Name)}_{car.Get()}_{TextLib.StripFormatting(GetPlayer().User.Name)}_({fileNameSupportedTime})";
+                    var replayPath = $"{GetFileNameSafeText(Map.MapInfo.Name)}_{car.Get()}_{GetFileNameSafeText(GetPlayer().User.Name)}_({fileNameSupportedTime})";
                     var fullReplayPath = $"Replays/{replayPath}.Replay.Gbx";
                     SaveReplayTask = DataFileMgr.Replay_Save(fullReplayPath, Map, OutroGhost);
                     var replaySavedAs = Netwrite<string>.For(e.UI);
