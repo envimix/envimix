@@ -140,7 +140,8 @@ public class EditorsMenu : CManiaAppTitleLayer, IContext
         {
             if (SelectedMode == QuadEditReplay)
             {
-                SendCustomEvent("EditReplay", (string[])ReplaySelectedFilePaths);
+                // Keep the replay list in one parameter to avoid the custom event parameter limit.
+                SendCustomEvent("EditReplay", new[] { ReplaySelectedFilePaths.ToJson() });
                 ReplaySelectedFilePaths.Clear();
                 UpdateReplayList();
                 UpdateReplayPanel();
