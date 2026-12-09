@@ -405,11 +405,10 @@ public class MainMenu : CManiaAppTitle, IContext
                             break;
                         case "Quickplay":
                             ImmutableArray<string> unlockedMapUids = new();
-                            if (e.CustomEventData.Count != 1 || !unlockedMapUids.FromJson(e.CustomEventData[0]))
+                            if (e.CustomEventData.Count == 1 && unlockedMapUids.FromJson(e.CustomEventData[0]))
                             {
-                                break;
+                                Quickplay(unlockedMapUids);
                             }
-                            Quickplay(unlockedMapUids);
                             break;
                         case "PlayLocalMap":
                             PlayLocalMap(e.CustomEventData[0]);
@@ -423,11 +422,10 @@ public class MainMenu : CManiaAppTitle, IContext
                             break;
                         case "EditReplay":
                             ImmutableArray<string> replayPaths = new();
-                            if (e.CustomEventData.Count != 1 || !replayPaths.FromJson(e.CustomEventData[0]))
+                            if (e.CustomEventData.Count == 1 && replayPaths.FromJson(e.CustomEventData[0]))
                             {
-                                break;
+                                EditReplay(replayPaths);
                             }
-                            EditReplay(replayPaths);
                             break;
                         case "EditMap":
                             EditMap(e.CustomEventData[0]);
