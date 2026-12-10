@@ -466,8 +466,9 @@ public class OnlinePlayMenu : CManiaAppTitleLayer, IContext
         {
             ImmutableArray<SOnlineServer> response = new();
             var cleanerResult = ToCleanerJson(ServersRequest.Result);
-            if (response.FromJson(cleanerResult))
+            if (!response.FromJson(cleanerResult))
             {
+                Log(ServersRequest.Result);
             }
             if (AppendRequest)
             {
