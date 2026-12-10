@@ -15,7 +15,9 @@
         <quad id="QuadMapThumbnail" size="40 40" halign="center" valign="center" z-index="2"/>
         <quad pos="0 -13.5" size="40 6.5" halign="center" bgcolor="111E" z-index="3"/>
         <label id="LabelMapName" pos="-17.5 -17.1" size="35 5" textfont="OswaldMono" textsize="2.6" valign="center2" z-index="4"/>
-        <label id="LabelCompleted" pos="-16.5 16" z-index="4" size="20 5" text="$s" textsize="2" halign="center" valign="center" hidden="1"/>
+        <label id="LabelCompleted" pos="-16 16" z-index="4" size="20 5" text="$s" textsize="2" halign="center" valign="center" hidden="1"/>
+        <label id="LabelMapSkillpoints" pos="18 -8" size="18 3" halign="right" valign="bottom" textfont="RajdhaniMono" textsize="2" textprefix="$0F0" textemboss="1" z-index="4" hidden="1"/>
+        <label id="LabelMapActivityPoints" pos="18 -12" size="18 3" halign="right" valign="bottom" textfont="RajdhaniMono" textsize="2" textprefix="$0FF" textemboss="1" z-index="4" hidden="1"/>
         <label id="LabelMapLaps" pos="17.5 17.5" size="27 5" halign="right" textfont="RajdhaniMono" textsize="1.7" textemboss="1" z-index="4" hidden="1"/>
     </framemodel>
     <framemodel id="FramemodelGridRow">

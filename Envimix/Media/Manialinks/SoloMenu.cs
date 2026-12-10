@@ -158,11 +158,13 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
     public Dictionary<string, Dictionary<string, string>> TitleStars;
     public Dictionary<string, Dictionary<string, SCombinationStat>> TitleCombinations;
     public Dictionary<string, STitleUserInfo> SoloUserInfos;
-    // the local player's points in each campaign, keyed by campaign name
+    // the local player's points in each campaign and map, keyed by campaign name and map UID
     public Dictionary<string, int> CampaignSkillpoints;
     public Dictionary<string, int> CampaignActivityPoints;
-    public bool ReceivedCampaignSkillpoints;
-    public bool ReceivedCampaignActivityPoints;
+    public Dictionary<string, int> MapSkillpoints;
+    public Dictionary<string, int> MapActivityPoints;
+    public bool ReceivedSkillpointBreakdown;
+    public bool ReceivedActivityPointBreakdown;
     public Dictionary<string, SEnvimaniaRecordsResponse> Leaderboards;
     public Dictionary<string, int> LeaderboardErrors;
     public Dictionary<string, int> LeaderboardRequestedAt;
@@ -468,6 +470,8 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         var name = (tile.GetFirstChild("LabelMapName") as CMlLabel)!;
         var laps = (tile.GetFirstChild("LabelMapLaps") as CMlLabel)!;
         var complete = tile.GetFirstChild("LabelCompleted");
+        var skillpoints = (tile.GetFirstChild("LabelMapSkillpoints") as CMlLabel)!;
+        var activityPoints = (tile.GetFirstChild("LabelMapActivityPoints") as CMlLabel)!;
 
         selector.RelativePosition_V3.X = tile.RelativePosition_V3.X;
         MapTileArtwork[button] = tile;
@@ -499,6 +503,25 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             availableCars -= 1;
         }
         complete.Visible = FinishedCars.ContainsKey(map.MapUid) && FinishedCars[map.MapUid] == availableCars;
+
+        // maps without any points of the player are left out of the stats, they count as 0
+        var mapSkillpoints = 0;
+        if (MapSkillpoints.ContainsKey(map.MapUid))
+        {
+            mapSkillpoints = MapSkillpoints[map.MapUid];
+        }
+        var mapActivityPoints = 0;
+        if (MapActivityPoints.ContainsKey(map.MapUid))
+        {
+            mapActivityPoints = MapActivityPoints[map.MapUid];
+        }
+
+        // both are hidden on maps without any points so the tiles stay clean
+        var hasPoints = mapSkillpoints != 0 || mapActivityPoints != 0;
+        skillpoints.Visible = ReceivedSkillpointBreakdown && hasPoints;
+        skillpoints.SetText(FormatNumberSpace(mapSkillpoints));
+        activityPoints.Visible = ReceivedActivityPointBreakdown && hasPoints;
+        activityPoints.SetText(FormatNumberSpace(mapActivityPoints));
     }
 
     private void DrawGrid(bool redraw)
@@ -684,14 +707,14 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             label.SetText(name);
 
             // campaigns without any points of the player are left out of the stats, they show 0
-            skillpoints.Visible = ReceivedCampaignSkillpoints;
+            skillpoints.Visible = ReceivedSkillpointBreakdown;
             skillpoints.SetText("0");
             if (CampaignSkillpoints.ContainsKey(name))
             {
                 skillpoints.SetText(FormatNumberSpace(CampaignSkillpoints[name]));
             }
 
-            activityPoints.Visible = ReceivedCampaignActivityPoints;
+            activityPoints.Visible = ReceivedActivityPointBreakdown;
             activityPoints.SetText("0");
             if (CampaignActivityPoints.ContainsKey(name))
             {
@@ -1601,17 +1624,23 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                         SetActivityPoints(TextLib.ToInteger(data[1]));
                     }
                     break;
-                case "CampaignSkillpoints":
+                case "SkillpointBreakdown":
                     var campaignSkillpoints = Local<Dictionary<string, int>>.For(Page);
+                    var mapSkillpoints = Local<Dictionary<string, int>>.For(Page);
                     CampaignSkillpoints = campaignSkillpoints.Get();
-                    ReceivedCampaignSkillpoints = true;
+                    MapSkillpoints = mapSkillpoints.Get();
+                    ReceivedSkillpointBreakdown = true;
                     UpdateCampaignList();
+                    DrawGrid(true);
                     break;
-                case "CampaignActivityPoints":
+                case "ActivityPointBreakdown":
                     var campaignActivityPoints = Local<Dictionary<string, int>>.For(Page);
+                    var mapActivityPoints = Local<Dictionary<string, int>>.For(Page);
                     CampaignActivityPoints = campaignActivityPoints.Get();
-                    ReceivedCampaignActivityPoints = true;
+                    MapActivityPoints = mapActivityPoints.Get();
+                    ReceivedActivityPointBreakdown = true;
                     UpdateCampaignList();
+                    DrawGrid(true);
                     break;
                 case "LeaderboardData":
                     ProcessLeaderboard(type, data);
