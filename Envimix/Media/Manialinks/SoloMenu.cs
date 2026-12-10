@@ -1626,6 +1626,16 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
     {
         AnimateStats();
 
+        // Update stats every minute, also while the main menu is shown instead of the solo menu
+        if (StatsRequestedAt == -1 || Now - StatsRequestedAt >= 60000)
+        {
+            Log("Updating stats...");
+            StatsRequestedAt = Now;
+            UpdateCompletion();
+            LoadLeaderboards();
+            SendCustomEvent("Stats", new[] { "" });
+        }
+
         if (!EnableMenuNavigationInputs)
         {
             return;
@@ -1642,13 +1652,6 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         if (FrameTooltip.Visible)
         {
             PlaceTooltip();
-        }
-
-        if (StatsRequestedAt == -1 || Now - StatsRequestedAt >= 60000)
-        {
-            StatsRequestedAt = Now;
-            SendCustomEvent("Stats", new[] { "" });
-            LoadLeaderboards();
         }
 
         var columnCount = VisibleCarColumns();
