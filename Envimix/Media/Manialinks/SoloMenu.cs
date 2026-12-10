@@ -158,6 +158,11 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
     public Dictionary<string, Dictionary<string, string>> TitleStars;
     public Dictionary<string, Dictionary<string, SCombinationStat>> TitleCombinations;
     public Dictionary<string, STitleUserInfo> SoloUserInfos;
+    // the local player's points in each campaign, keyed by campaign name
+    public Dictionary<string, int> CampaignSkillpoints;
+    public Dictionary<string, int> CampaignActivityPoints;
+    public bool ReceivedCampaignSkillpoints;
+    public bool ReceivedCampaignActivityPoints;
     public Dictionary<string, SEnvimaniaRecordsResponse> Leaderboards;
     public Dictionary<string, int> LeaderboardErrors;
     public Dictionary<string, int> LeaderboardRequestedAt;
@@ -660,6 +665,8 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             var artFrame = (entry.GetFirstChild("FrameCampaignArt") as CMlFrame)!;
             var art = (artFrame.GetFirstChild("QuadCampaignArt") as CMlQuad)!;
             var label = (entry.GetFirstChild("LabelCampaignEntry") as CMlLabel)!;
+            var skillpoints = (entry.GetFirstChild("LabelCampaignSkillpoints") as CMlLabel)!;
+            var activityPoints = (entry.GetFirstChild("LabelCampaignActivityPoints") as CMlLabel)!;
             var name = CampaignName(i);
             button.DataAttributeSet("Campaign", i.ToString());
             button.StyleSelected = i == CampaignIndex || i == SidebarFocus;
@@ -675,6 +682,21 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                 art.Opacity = .85f;
             }
             label.SetText(name);
+
+            // campaigns without any points of the player are left out of the stats, they show 0
+            skillpoints.Visible = ReceivedCampaignSkillpoints;
+            skillpoints.SetText("0");
+            if (CampaignSkillpoints.ContainsKey(name))
+            {
+                skillpoints.SetText(FormatNumberSpace(CampaignSkillpoints[name]));
+            }
+
+            activityPoints.Visible = ReceivedCampaignActivityPoints;
+            activityPoints.SetText("0");
+            if (CampaignActivityPoints.ContainsKey(name))
+            {
+                activityPoints.SetText(FormatNumberSpace(CampaignActivityPoints[name]));
+            }
         }
         QuadQuickplay.StyleSelected = SidebarFocus == CampaignCount;
     }
@@ -1578,6 +1600,18 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                     {
                         SetActivityPoints(TextLib.ToInteger(data[1]));
                     }
+                    break;
+                case "CampaignSkillpoints":
+                    var campaignSkillpoints = Local<Dictionary<string, int>>.For(Page);
+                    CampaignSkillpoints = campaignSkillpoints.Get();
+                    ReceivedCampaignSkillpoints = true;
+                    UpdateCampaignList();
+                    break;
+                case "CampaignActivityPoints":
+                    var campaignActivityPoints = Local<Dictionary<string, int>>.For(Page);
+                    CampaignActivityPoints = campaignActivityPoints.Get();
+                    ReceivedCampaignActivityPoints = true;
+                    UpdateCampaignList();
                     break;
                 case "LeaderboardData":
                     ProcessLeaderboard(type, data);

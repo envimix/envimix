@@ -157,6 +157,7 @@ public class MainMenu : CManiaAppTitle, IContext
         public Dictionary<string, IList<SPlayerScore>> EnvimixCombinationMostSkillpoints;
         public Dictionary<string, IList<SPlayerScore>> DefaultCarCombinationMostSkillpoints;
         public Dictionary<string, IList<SPlayerScore>> GlobalCombinationMostSkillpoints;
+        public Dictionary<string, IList<SPlayerScore>> CampaignMostSkillpoints;
     }
 
     public struct STitleCompletionStats
@@ -184,6 +185,7 @@ public class MainMenu : CManiaAppTitle, IContext
         public Dictionary<string, IList<SPlayerScore>> EnvimixCombinationMostActivityPoints;
         public Dictionary<string, IList<SPlayerScore>> DefaultCarCombinationMostActivityPoints;
         public Dictionary<string, IList<SPlayerScore>> GlobalCombinationMostActivityPoints;
+        public Dictionary<string, IList<SPlayerScore>> CampaignMostActivityPoints;
     }
 
     public bool ManiaPlanetAuthenticationRequested;
@@ -1509,6 +1511,24 @@ public class MainMenu : CManiaAppTitle, IContext
         LayerCustomEvent(LeaderboardsLayer, "CompletionStats", new[] { stats.EnvimixCompletionPercentage.ToString(), stats.DefaultCarCompletionPercentage.ToString(), stats.GlobalCompletionPercentage.ToString(), stats.EnvimixCompletionPercentages.ToJson(), stats.DefaultCarCompletionPercentages.ToJson(), stats.GlobalCompletionPercentages.ToJson() });
     }
 
+    // Points of the local player in each campaign, keyed by campaign name
+    private Dictionary<string, int> GetLocalPlayerCampaignPoints(Dictionary<string, IList<SPlayerScore>> campaignScores)
+    {
+        Dictionary<string, int> points = new();
+        foreach (var (campaignName, scores) in campaignScores)
+        {
+            foreach (var playerScore in scores)
+            {
+                if (playerScore.L == LocalUser.Login)
+                {
+                    points[campaignName] = playerScore.S;
+                    break;
+                }
+            }
+        }
+        return points;
+    }
+
     private void ProcessTitleSkillpointStats(STitleSkillpointStats stats)
     {
         var envimixMostSkillpoints = Local<IList<SPlayerScore>>.For(LeaderboardsLayer.LocalPage);
@@ -1528,6 +1548,10 @@ public class MainMenu : CManiaAppTitle, IContext
         globalCombinationMostSkillpoints.Set(stats.GlobalCombinationMostSkillpoints);
 
         LayerCustomEvent(LeaderboardsLayer, "SkillpointStats", new[] { "" });
+
+        var campaignSkillpoints = Local<Dictionary<string, int>>.For(SoloMenuLayer.LocalPage);
+        campaignSkillpoints.Set(GetLocalPlayerCampaignPoints(stats.CampaignMostSkillpoints));
+        LayerCustomEvent(SoloMenuLayer, "CampaignSkillpoints", new[] { "" });
 
         foreach (var playerScore in stats.GlobalMostSkillpoints)
         {
@@ -1558,6 +1582,10 @@ public class MainMenu : CManiaAppTitle, IContext
         globalCombinationMostActivityPoints.Set(stats.GlobalCombinationMostActivityPoints);
 
         LayerCustomEvent(LeaderboardsLayer, "ActivityPointStats", new[] { "" });
+
+        var campaignActivityPoints = Local<Dictionary<string, int>>.For(SoloMenuLayer.LocalPage);
+        campaignActivityPoints.Set(GetLocalPlayerCampaignPoints(stats.CampaignMostActivityPoints));
+        LayerCustomEvent(SoloMenuLayer, "CampaignActivityPoints", new[] { "" });
 
         foreach (var playerScore in stats.GlobalMostActivityPoints)
         {
