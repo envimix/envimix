@@ -466,8 +466,18 @@ public class OnlinePlayMenu : CManiaAppTitleLayer, IContext
         {
             ImmutableArray<SOnlineServer> response = new();
             var cleanerResult = ToCleanerJson(ServersRequest.Result);
-            if (!response.FromJson(cleanerResult))
+            if (!response.FromJson(cleanerResult) && response.Length == 0)
             {
+                // the list sometimes comes as an object keyed by the server index instead of an array
+                Dictionary<string, SOnlineServer> indexedResponse = new();
+                
+                indexedResponse.FromJson(cleanerResult);
+
+                foreach (var (index, server) in indexedResponse)
+                {
+                    response.Add(server);
+                }
+
                 Log(ServersRequest.Result);
             }
             if (AppendRequest)
