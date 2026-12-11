@@ -463,6 +463,37 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         CompletionUpdatedAt = Now;
     }
 
+    // a map is completed once every validated car apart from the default car has a record,
+    // cars nobody validated yet don't count, and nothing is completed while the validations are missing
+    private bool IsMapCompleted(CMapInfo map)
+    {
+        if (!TitleCombinations.ContainsKey(map.MapUid))
+        {
+            return false;
+        }
+
+        var combinations = TitleCombinations[map.MapUid];
+        var completed = true;
+        var anyValidated = false;
+        foreach (var car in Cars)
+        {
+            if (!IsCarAvailable(map, car) || !combinations.ContainsKey($"{car}_0"))
+            {
+                continue;
+            }
+
+            anyValidated = true;
+
+            if (ScoreMgr.Map_GetRecord(null, map.MapUid, ScoreContext(car)) <= 0)
+            {
+                completed = false;
+                break;
+            }
+        }
+
+        return completed && anyValidated;
+    }
+
     private void DrawMapTile(CMlFrame tile, CMlFrame selector, CMapInfo map, int row, int column)
     {
         var button = (selector.GetFirstChild("QuadMapButton") as CMlQuad)!;
@@ -497,12 +528,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         var lapCount = GetLaps(map);
         laps.SetText($"{lapCount} laps");
         laps.Visible = lapCount > 1;
-        var availableCars = Cars.Length;
-        if (Cars.Contains($"{map.CollectionName}Car"))
-        {
-            availableCars -= 1;
-        }
-        complete.Visible = FinishedCars.ContainsKey(map.MapUid) && FinishedCars[map.MapUid] == availableCars;
+        complete.Visible = IsMapCompleted(map);
 
         // maps without any points of the player are left out of the stats, they count as 0
         var mapSkillpoints = 0;
@@ -1614,6 +1640,8 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                     TitleStars = titleStars.Get();
                     TitleCombinations = titleCombinations.Get();
                     SoloUserInfos = soloUserInfos.Get();
+                    // the completion checkmarks depend on the validations
+                    DrawGrid(true);
                     UpdateMapOverview(false);
                     break;
                 case "Skillpoints":
