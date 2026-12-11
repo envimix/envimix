@@ -973,6 +973,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                 label.SetText($"{TextLib.FormatInteger(rank, 2)} {FormatTime(entry.Time)}  {entry.User.Nickname}");
                 label.DataAttributeSet("Car", car);
                 label.DataAttributeSet("GhostUrl", entry.GhostUrl);
+                label.DataAttributeSet("Login", entry.User.Login);
                 label.Opacity = 1;
                 if (entry.Removed)
                 {
@@ -984,6 +985,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             {
                 label.SetText("01 -:--.---  $i$888you could be here!");
                 label.DataAttributeSet("GhostUrl", "");
+                label.DataAttributeSet("Login", "");
                 label.Opacity = 1;
             }
 
@@ -1556,6 +1558,14 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                     ShowTooltip($"Validated on {TimeLib.FormatDate(drivenAt, TimeLib.EDateFormats.Full)} (login: {control.DataAttributeGet("Login")})");
                 }
             }
+            else if (id == "LabelGhostRecord")
+            {
+                var login = control.DataAttributeGet("Login");
+                if (login != "")
+                {
+                    ShowTooltip(login);
+                }
+            }
         };
 
         MouseOut += (control, id) =>
@@ -1569,7 +1579,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                 AnimMgr.Add(control, "<quad scale=\"1\"/>", 150, CAnimManager.EAnimManagerEasing.QuadOut);
                 FrameTooltip.Hide();
             }
-            else if (control.Parent == FrameValidations)
+            else if (control.Parent == FrameValidations || id == "LabelGhostRecord")
             {
                 FrameTooltip.Hide();
             }
