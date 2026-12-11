@@ -365,9 +365,25 @@ public class Outro : CTmMlScriptIngame, IContext
         return allMaps;
     }
 
+    private bool IsLeavingBlocked()
+    {
+        if (!GhostToUpload)
+        {
+            return false;
+        }
+
+        // menu navigation unselects the button before pressing it, keep it selected as nothing happens
+        if (SelectedButton is not null)
+        {
+            SelectedButton.StyleSelected = true;
+        }
+
+        return true;
+    }
+
     private void Exit()
     {
-        if (GhostToUpload)
+        if (IsLeavingBlocked())
         {
             return;
         }
@@ -378,7 +394,7 @@ public class Outro : CTmMlScriptIngame, IContext
 
     private void PreviousMap()
     {
-        if (GhostToUpload)
+        if (IsLeavingBlocked())
         {
             return;
         }
@@ -442,7 +458,7 @@ public class Outro : CTmMlScriptIngame, IContext
 
     private void NextMap()
     {
-        if (GhostToUpload)
+        if (IsLeavingBlocked())
         {
             return;
         }
