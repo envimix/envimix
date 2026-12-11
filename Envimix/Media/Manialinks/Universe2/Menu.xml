@@ -146,7 +146,7 @@
 					<label id="LabelLeaderboardUnavailable" pos="0 -28.5" size="70 10" text="Leaderboard unavailable" halign="center" valign="center2" textfont="RajdhaniMono" textsize="3" textprefix="$t" hidden="1"/>
 				</frame>
 				<frame pos="0 -68">
-					<quad size="79 10" style="Bgs1" substyle="BgCardList" halign="center" modulatecolor="F00" opacity=".5"/>
+					<quad id="QuadButtonExitBg" size="79 10" style="Bgs1" substyle="BgCardList" halign="center" modulatecolor="F00" opacity=".5"/>
 					<quad size="78.75 9.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" id="QuadButtonExit" halign="center" data-nav="True" pos="0 -0.125" colorize="F22"/>
 					<label pos="-35 -5.25" z-index="1" size="70 10" textprefix="  $t" text="Exit" valign="center2" textfont="RajdhaniMono"/>
 				</frame>
