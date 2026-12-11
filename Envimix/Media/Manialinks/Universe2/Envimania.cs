@@ -79,6 +79,7 @@ public class Envimania : CTmMlScriptIngame, IContext
     [ManialinkControl] public required CMlFrame FrameYourRecord;
     [ManialinkControl] public required CMlFrame FrameEnvimaniaStatus;
     [ManialinkControl] public required CMlLabel LabelEnvimaniaStatus;
+    [ManialinkControl] public required CMlFrame FrameTooltip;
 
     [Netread] public required Dictionary<string, SEnvimaniaRecordsResponse> EnvimaniaRecords { get; init; }
     [Netread] public int EnvimaniaRecordsUpdatedAt { get; init; }
@@ -127,6 +128,47 @@ public class Envimania : CTmMlScriptIngame, IContext
     static string ConstructFilterKey(SEnvimaniaRecordsFilter filter)
     {
         return $"{filter.Car}_{filter.Gravity}_{filter.Laps}_{filter.Type}";
+    }
+
+    private void PlaceTooltip()
+    {
+        var quadTooltip = (FrameTooltip.GetFirstChild("QuadTooltip") as CMlQuad)!;
+        FrameTooltip.RelativePosition_V3 = new Vec2(MathLib.Min(MouseX, 160f - (float)quadTooltip.Size.X), MathLib.Max(MouseY, (float)quadTooltip.Size.Y - 90f));
+    }
+
+    private void ShowTooltip(string text)
+    {
+        var label = (FrameTooltip.GetFirstChild("LabelText") as CMlLabel)!;
+        var background = (FrameTooltip.GetFirstChild("QuadTooltip") as CMlQuad)!;
+        label.Size.X = label.ComputeWidth(text) + 1;
+        background.Size.X = label.Size.X + 4;
+        label.SetText(text);
+        FrameTooltip.Show();
+        PlaceTooltip();
+    }
+
+    public Envimania()
+    {
+        // the login of the player is shown when hovering their name
+        MouseOver += (control, id) =>
+        {
+            if (id == "LabelNickname")
+            {
+                var login = control.DataAttributeGet("Login");
+                if (login != "")
+                {
+                    ShowTooltip(login);
+                }
+            }
+        };
+
+        MouseOut += (control, id) =>
+        {
+            if (id == "LabelNickname")
+            {
+                FrameTooltip.Hide();
+            }
+        };
     }
 
     public void Main()
@@ -215,6 +257,16 @@ public class Envimania : CTmMlScriptIngame, IContext
         }
 
         LabelYourRecordNickname.SetText(GetPlayer().User.Name);
+        LabelYourRecordNickname.DataAttributeSet("Login", GetPlayer().User.Login);
+
+        if (!FrameEnvimania.Visible)
+        {
+            FrameTooltip.Hide();
+        }
+        else if (FrameTooltip.Visible)
+        {
+            PlaceTooltip();
+        }
     }
 
     public int GetLaps()
@@ -271,6 +323,7 @@ public class Envimania : CTmMlScriptIngame, IContext
         AnimMgr.Add(labelTime, "<label opacity=\"1\"/>", 200, CAnimManager.EAnimManagerEasing.QuadOut);
 
         labelNickname.SetText("$i$888you could be here!");
+        labelNickname.DataAttributeSet("Login", "");
         labelTime.SetText("-:--.---");
 
     }
@@ -369,6 +422,7 @@ public class Envimania : CTmMlScriptIngame, IContext
 
             labelRank.SetText(TextLib.FormatInteger(rank, 2));
             labelNickname.SetText(record.User.Nickname);
+            labelNickname.DataAttributeSet("Login", record.User.Login);
             labelTime.SetText(TimeToTextWithMilli(record.Time));
 
             var opacity = 0.5f;
