@@ -42,8 +42,8 @@
         </frame>
         <quad id="QuadCampaignButton" size="62 9.25" valign="center" style="Bgs1" substyle="BgCardInventoryItem" colorize="258" opacity=".75" scriptevents="1" z-index="2"/>
         <label id="LabelCampaignEntry" pos="31 -.1" size="58 8" halign="center" valign="center2" style="TextTitle3" textsize="2.4" textemboss="1" z-index="3"/>
-        <label id="LabelCampaignSkillpoints" pos="2.5 -3" size="20 3" halign="left" valign="bottom" textfont="RajdhaniMono" textsize="1" textprefix="$0F0" textemboss="1" z-index="3"/>
-        <label id="LabelCampaignActivityPoints" pos="59.5 -3" size="20 3" halign="right" valign="bottom" textfont="RajdhaniMono" textsize="1" textprefix="$0FF" textemboss="1" z-index="3"/>
+        <label id="LabelCampaignSkillpoints" pos="2.5 -3.5" size="20 3" halign="left" valign="bottom" textfont="RajdhaniMono" textsize="1" textprefix="$0F0" textemboss="1" z-index="3"/>
+        <label id="LabelCampaignActivityPoints" pos="59.5 -3.5" size="20 3" halign="right" valign="bottom" textfont="RajdhaniMono" textsize="1" textprefix="$0FF" textemboss="1" z-index="3"/>
     </framemodel>
     <framemodel id="FramemodelRating">
         <gauge pos="0 0" z-index="0" size="35 8" drawbg="0" valign="center"/>
