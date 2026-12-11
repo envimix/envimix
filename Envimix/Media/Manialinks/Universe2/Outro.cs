@@ -12,6 +12,9 @@ public class Outro : CTmMlScriptIngame, IContext
     [ManialinkControl] public required CMlQuad QuadNextCar;
     [ManialinkControl] public required CMlQuad QuadNextMap;
     [ManialinkControl] public required CMlQuad QuadExit;
+    [ManialinkControl] public required CMlQuad QuadPrevMapBg;
+    [ManialinkControl] public required CMlQuad QuadNextMapBg;
+    [ManialinkControl] public required CMlQuad QuadExitBg;
 
     [ManialinkControl] public required CMlLabel LabelMapName;
     [ManialinkControl] public required CMlLabel LabelMapAuthor;
@@ -26,6 +29,8 @@ public class Outro : CTmMlScriptIngame, IContext
     [Local(LocalFor.LocalUser)] public Dictionary<string, string> LockedWorldMaps { get; set; }
 
     [Netread] public bool ReplaySaved { get; set; }
+    // leaving the map while the record ghost is still uploading would cancel the upload
+    [Netread] public bool GhostToUpload { get; set; }
 
     public CMlQuad? SelectedButton;
 
@@ -295,6 +300,19 @@ public class Outro : CTmMlScriptIngame, IContext
             QuadSaveReplay.Visible = true;
         }
 
+        if (GhostToUpload)
+        {
+            QuadPrevMapBg.ModulateColor = new Vec3(0.125f, 0.125f, 0.125f);
+            QuadNextMapBg.ModulateColor = new Vec3(0.125f, 0.125f, 0.125f);
+            QuadExitBg.ModulateColor = new Vec3(0.125f, 0.125f, 0.125f);
+        }
+        else
+        {
+            QuadPrevMapBg.ModulateColor = new Vec3(0, 0.1875f, 0.375f);
+            QuadNextMapBg.ModulateColor = new Vec3(0, 0.1875f, 0.375f);
+            QuadExitBg.ModulateColor = new Vec3(0.625f, 0, 0);
+        }
+
         if (SavingReplay)
         {
             var replaySavedAs = Netread<string>.For(UI);
@@ -349,12 +367,22 @@ public class Outro : CTmMlScriptIngame, IContext
 
     private void Exit()
     {
+        if (GhostToUpload)
+        {
+            return;
+        }
+
         AudioClick.Play();
         Playground.QuitServer(true);
     }
 
     private void PreviousMap()
     {
+        if (GhostToUpload)
+        {
+            return;
+        }
+
         var allMaps = GetAllMaps();
         var currentIndex = allMaps.IndexOf(Map.MapInfo.MapUid);
         if (currentIndex > 0)
@@ -414,6 +442,11 @@ public class Outro : CTmMlScriptIngame, IContext
 
     private void NextMap()
     {
+        if (GhostToUpload)
+        {
+            return;
+        }
+
         var allMaps = GetAllMaps();
         var currentIndex = allMaps.IndexOf(Map.MapInfo.MapUid);
         if (currentIndex < allMaps.Length - 1)
