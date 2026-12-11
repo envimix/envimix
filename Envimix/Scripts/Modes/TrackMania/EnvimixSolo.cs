@@ -298,14 +298,17 @@ public class EnvimixSolo : Envimix
                 {
                     // meant to fail but reaches the needed code path
                     RequestLeaderboard();
+                    GhostToUpload = false;
                 }
                 else if (GhostUploadRetries < 3)
                 {
+                    // GhostToUpload stays set until the retry, so the outro keeps map changes blocked
                     GhostUploadFailedAt = TimeLib.GetCurrent();
                 }
                 else
                 {
                     GhostUploadRetries = 0;
+                    GhostToUpload = false;
                 }
             }
         }

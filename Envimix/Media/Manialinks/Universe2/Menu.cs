@@ -153,6 +153,7 @@ public class Menu : CTmMlScriptIngame, IContext
     [ManialinkControl] public required CMlQuad QuadButtonServerSettings;
     [ManialinkControl] public required CMlQuad QuadButtonManageServer;
     [ManialinkControl] public required CMlQuad QuadButtonExit;
+    [ManialinkControl] public required CMlQuad QuadButtonExitBg;
     [ManialinkControl] public required CMlQuad QuadButtonAdvancedSettings;
     [ManialinkControl] public required CMlQuad QuadButtonSkinPlay;
     [ManialinkControl] public required CMlQuad QuadButtonSkinBack;
@@ -1239,6 +1240,11 @@ public class Menu : CTmMlScriptIngame, IContext
         if (IsExplore())
         {
             ShowInGameMenu();
+        }
+        else if (GhostToUpload)
+        {
+            // leaving the map while the record ghost is still uploading would cancel the upload
+            return;
         }
         else
         {
@@ -3342,8 +3348,15 @@ public class Menu : CTmMlScriptIngame, IContext
         // to refresh the leaderboard when a new record is driven
         if (GhostToUpload != PrevGhostToUpload)
         {
-            if (!GhostToUpload)
+            if (GhostToUpload)
             {
+                // Exit is blocked until the upload finishes
+                QuadButtonExitBg.ModulateColor = new Vec3(0.125f, 0.125f, 0.125f);
+            }
+            else
+            {
+                QuadButtonExitBg.ModulateColor = new Vec3(1, 0, 0);
+
                 var filter = GetFilter();
                 var filterKey = ConstructFilterKey(filter);
                 EnvimaniaFinishedRecordsRequests.Remove(filterKey);
