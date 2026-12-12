@@ -196,6 +196,8 @@ public class MainMenu : CManiaAppTitle, IContext
     [Local(LocalFor.LocalUser)] public bool EnvimixTurboUserIsAdmin { get; set; }
     [Local(LocalFor.LocalUser)] public bool EnvimixTurboUserCanAccessUnreleased { get; set; }
     [Local(LocalFor.LocalUser)] public string EnvimixTurboUserBanReason { get; set; } = "";
+    // shown in the main menu like the ban reason, empty once the user token is received
+    [Local(LocalFor.LocalUser)] public string EnvimixTurboUserTokenError { get; set; } = "";
     public int ManiaPlanetAuthReceivedAt = -1;
 
     [Local(LocalFor.LocalUser)] public Dictionary<string, string> CampaignsReleasedAt { get; set; }
@@ -249,6 +251,7 @@ public class MainMenu : CManiaAppTitle, IContext
     public void Main()
     {        
         CampaignsReleaseChecked = false;
+        EnvimixTurboUserTokenError = "";
         Cars = new() { "CanyonCar", "StadiumCar", "ValleyCar", "LagoonCar", "TrafficCar", "DesertCar", "SnowCar", "RallyCar", "IslandCar", "BayCar", "CoastCar" };
 
         ManiaPlanetAuthenticationRequested = true;
@@ -719,6 +722,10 @@ public class MainMenu : CManiaAppTitle, IContext
             else
             {
                 Log($"ManiaPlanet authentication token not received (error {Authentication_ErrorCode}).");
+                if (LocalUser.IsConnectedToMasterServer)
+                {
+                    EnvimixTurboUserTokenError = $"Authentication failed: ManiaPlanet token not received (error {Authentication_ErrorCode}).";
+                }
             }
         }
 
@@ -760,6 +767,10 @@ public class MainMenu : CManiaAppTitle, IContext
                 {
                     Log($"User token request failed ({UserTokenRequest.StatusCode}). Retry in 10 seconds.");
                 }
+                if (UserTokenRequest.StatusCode != OfflineHttpCode)
+                {
+                    EnvimixTurboUserTokenError = $"Authentication failed: Envimix token not received ({UserTokenRequest.StatusCode}), retrying...";
+                }
                 Http.Destroy(UserTokenRequest);
                 UserTokenRequest = null;
                 UserTokenRequestTimeout = Now;
@@ -788,6 +799,7 @@ public class MainMenu : CManiaAppTitle, IContext
             if (response.Login != LocalUser.Login)
             {
                 Log($"User token creation failed (login mismatch, local: {LocalUser.Login} != server: {response.Login}).");
+                EnvimixTurboUserTokenError = "Authentication failed: Envimix token not received (login mismatch).";
             }
             else
             {
@@ -802,6 +814,7 @@ public class MainMenu : CManiaAppTitle, IContext
                 EnvimixTurboUserBanReason = response.BanReason!;
 
                 EnvimixTurboUserToken = response.Token!;
+                EnvimixTurboUserTokenError = "";
                 if (UserTokenReceived == -1)
                     UserTokenReceived = Now;
 
