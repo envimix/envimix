@@ -1328,7 +1328,7 @@ public class MainMenu : CManiaAppTitle, IContext
     // Distribution branches return here the Track of the Day URL their API expects
     private string GetTotdUrl()
     {
-        return $"{EnvimixWebAPI}/totd/{LoadedTitle.TitleId}?version=2";
+        return $"{EnvimixWebAPI}/totd/{LoadedTitle.TitleId}";
     }
 
     private void RequestTotd()
