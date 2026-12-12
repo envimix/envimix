@@ -605,6 +605,14 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                     UpdateTooltip($"Validated on {TimeLib.FormatDate(drivenAt, TimeLib.EDateFormats.Full)} (login: {control.DataAttributeGet("Login")})");
                 }
             }
+            if (control.Parent.Parent.ControlId == "FrameRecords")
+            {
+                var login = control.DataAttributeGet("Login");
+                if (login != "")
+                {
+                    UpdateTooltip(login);
+                }
+            }
         };
 
         MouseOut += (control, controlId) =>
@@ -1575,6 +1583,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                 labelYouCouldBeHere.SetText("01 -:--.---  $i$888you could be here!");
                 labelYouCouldBeHere.DataAttributeSet("Car", carName);
                 labelYouCouldBeHere.DataAttributeSet("GhostUrl", "");
+                labelYouCouldBeHere.DataAttributeSet("Login", "");
                 firstRecordFrame.Show();
                 labelYouCouldBeHere.Show();
                 labelYouCouldBeHere.Opacity = 1;
@@ -1615,6 +1624,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                 labelRec.SetText($"{TextLib.FormatInteger(rankIndex + 1 - rankOffset, 2)} {TimeToTextWithMilli(record.Time)}  {record.User.Nickname}");
                 labelRec.DataAttributeSet("Car", carName);
                 labelRec.DataAttributeSet("GhostUrl", record.GhostUrl);
+                labelRec.DataAttributeSet("Login", record.User.Login);
                 recordFrame.Show();
                 labelRec.Show();
 
@@ -3321,8 +3331,8 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             PlaceTooltip();
         }
 
-        // Update stats every minute
-        if (StatsAt == -1 || (Now - StatsAt) > 60000)
+        // Update stats once while the main menu is shown, then every minute while the solo menu is open
+        if (StatsAt == -1 || (EnableMenuNavigationInputs && (Now - StatsAt) > 60000))
         {
             Log("Updating stats...");
 
