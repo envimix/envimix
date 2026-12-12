@@ -1339,10 +1339,25 @@ public class MainMenu : CManiaAppTitle, IContext
     }
 
     // Distribution branches return here when the campaigns starting at index campaignSetNum * CampaignSetSize were released (Unix seconds)
-    // Validations are rewarded only in campaigns with a known release
+    // An empty result falls back to the title pack release of the car in EvaluateOfflinePoints
     private string GetCampaignReleasedAt(int campaignSetNum)
     {
+        var campaignName = GetCampaignName(DataFileMgr.Campaigns[campaignSetNum * CampaignSetSize]);
+        if (CampaignsReleasedAt.ContainsKey(campaignName))
+        {
+            return CampaignsReleasedAt[campaignName];
+        }
         return "";
+    }
+
+    // Distribution branches return here when validations of the car start earning extra activity points (Unix seconds), by default the release of its campaign or title pack
+    private string GetActivityPointsReleasedAt(string car, string releasedAt)
+    {
+        if (car == "TrafficCar")
+        {
+            return "1797008400"; // 2026-12-11 17:00 UTC
+        }
+        return releasedAt;
     }
 
     private void EvaluateOfflinePoints(STitleGeneralStats stats)
@@ -1452,9 +1467,17 @@ public class MainMenu : CManiaAppTitle, IContext
                         var validationLogin = combination.VL;
                         var validationTimestampInSeconds = combination.VD;
 
-                        if (validationLogin == LocalUser.Login && validationTimestampInSeconds != "" && campaignReleaseAt != "")
+                        // Campaigns without their own release fall back to the title pack release, like in EnvimixSolo
+                        var releasedAt = campaignReleaseAt;
+                        if (releasedAt == "")
                         {
-                            var campaignReleaseTimestampInSeconds = campaignReleaseAt;
+                            releasedAt = "1531663200"; // 2018-07-15 14:00 UTC
+                        }
+                        releasedAt = GetActivityPointsReleasedAt(car, releasedAt);
+
+                        if (validationLogin == LocalUser.Login && validationTimestampInSeconds != "" && releasedAt != "")
+                        {
+                            var campaignReleaseTimestampInSeconds = releasedAt;
                             var validationAge = TimeLib.GetDelta(validationTimestampInSeconds, campaignReleaseTimestampInSeconds);
                             var extraActivityPointsReal = 100 + validationAge / 86400f * 10;
                             var extraActivityPointsInt = MathLib.NearestInteger(extraActivityPointsReal);

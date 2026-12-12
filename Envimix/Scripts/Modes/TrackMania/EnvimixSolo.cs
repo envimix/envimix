@@ -230,14 +230,14 @@ public class EnvimixSolo : Envimix
         NewPersonalBest = true;
     }
 
-    // Distribution branches return here when validations of the car start earning extra activity points (Unix seconds), by default the title pack release
-    private string GetActivityPointsReleasedAt(string car, string titlePackReleasedAt)
+    // Distribution branches return here when validations of the car start earning extra activity points (Unix seconds), by default the release of its campaign or title pack
+    private string GetActivityPointsReleasedAt(string car, string releasedAt)
     {
         if (car == "TrafficCar")
         {
             return "1797008400"; // 2026-12-11 17:00 UTC
         }
-        return titlePackReleasedAt;
+        return releasedAt;
     }
 
     public override void OnGameLoop()
@@ -501,8 +501,9 @@ public class EnvimixSolo : Envimix
                             var releasedAt = mapInfoResponse.Campaign.ReleasedAt;
                             if (releasedAt == "")
                             {
-                                releasedAt = GetActivityPointsReleasedAt(car, mapInfoResponse.TitlePack.ReleasedAt);
+                                releasedAt = mapInfoResponse.TitlePack.ReleasedAt;
                             }
+                            releasedAt = GetActivityPointsReleasedAt(car, releasedAt);
 
                             if (validation.User.Login == GetPlayer().User.Login && validation.DrivenAt != "" && releasedAt != "")
                             {

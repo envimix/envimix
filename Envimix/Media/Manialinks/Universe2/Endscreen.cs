@@ -762,14 +762,14 @@ public class Endscreen : CTmMlScriptIngame, IContext
         return zone;
     }
 
-    // Distribution branches return here when validations of the car start earning extra activity points (Unix seconds), by default the title pack release
-    private string GetActivityPointsReleasedAt(string car, string titlePackReleasedAt)
+    // Distribution branches return here when validations of the car start earning extra activity points (Unix seconds), by default the release of its campaign or title pack
+    private string GetActivityPointsReleasedAt(string car, string releasedAt)
     {
         if (car == "TrafficCar")
         {
             return "1797008400"; // 2026-12-11 17:00 UTC
         }
-        return titlePackReleasedAt;
+        return releasedAt;
     }
 
     private void UpdateLeaderboards(bool updateResults)
