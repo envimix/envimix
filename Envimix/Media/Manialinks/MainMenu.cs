@@ -352,7 +352,15 @@ public class MainMenu : CManiaAppTitleLayer, IContext
         }
 
         var envimixTurboUserBanReason = Local<string>.For(LocalUser);
-        LabelBanReason.Value = envimixTurboUserBanReason.Get();
+        var envimixTurboUserTokenError = Local<string>.For(LocalUser);
+        if (envimixTurboUserBanReason.Get() != "")
+        {
+            LabelBanReason.Value = envimixTurboUserBanReason.Get();
+        }
+        else
+        {
+            LabelBanReason.Value = envimixTurboUserTokenError.Get();
+        }
     }
 
     private void SetNextAt()
