@@ -1727,8 +1727,8 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
     {
         AnimateStats();
 
-        // Update stats every minute, also while the main menu is shown instead of the solo menu
-        if (StatsRequestedAt == -1 || Now - StatsRequestedAt >= 60000)
+        // Update stats once while the main menu is shown, then every minute while the solo menu is open
+        if (StatsRequestedAt == -1 || (EnableMenuNavigationInputs && Now - StatsRequestedAt >= 60000))
         {
             Log("Updating stats...");
             StatsRequestedAt = Now;
