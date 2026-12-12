@@ -97,6 +97,8 @@ public class EnvimixSolo : Envimix
     public string? GhostFinishTimestamp;
     public CTaskResult? NewRecordTask;
     public string MapInfoFailedAt;
+    // set once the webapi turns out unreachable in offline mode, so map info is no longer fetched
+    public bool OfflineMode;
     public string PersonalRatingUpdatedAt;
     public CTaskResult? SaveReplayTask;
     public CHttpRequest? LeaderboardRequest;
@@ -306,6 +308,7 @@ public class EnvimixSolo : Envimix
 
                 if (isOfflineMode)
                 {
+                    OfflineMode = true;
                     // meant to fail but reaches the needed code path
                     RequestLeaderboard();
                     GhostToUpload = false;
@@ -352,6 +355,7 @@ public class EnvimixSolo : Envimix
             {
                 if (LeaderboardRequest.StatusCode == 10006)
                 {
+                    OfflineMode = true;
                     Log(nameof(EnvimixSolo), $"Failed to get leaderboard data from webapi (offline mode)");
                 }
                 else
@@ -536,6 +540,7 @@ public class EnvimixSolo : Envimix
             {
                 if (MapInfoRequest.StatusCode == 10006)
                 {
+                    OfflineMode = true;
                     Log(nameof(EnvimixSolo), $"Failed to get map info from webapi (offline mode)");
                 }
                 else
@@ -664,6 +669,11 @@ public class EnvimixSolo : Envimix
 
     private void RequestMapInfo()
     {
+        if (OfflineMode)
+        {
+            return;
+        }
+
         var envimixTurboUserToken = Local<string>.For(GetPlayer().User);
         MapInfoRequest = Http.CreateGet($"{EnvimixWebAPI}/maps/{Map.MapInfo.MapUid}", false, $"Authorization: Bearer {envimixTurboUserToken.Get()}");
     }
