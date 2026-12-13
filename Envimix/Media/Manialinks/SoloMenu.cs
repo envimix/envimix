@@ -191,6 +191,10 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
     public Dictionary<string, Dictionary<string, SEnvimaniaRecordsResponse>> Leaderboards;
     public Dictionary<string, int> LeaderboardRequestTimestamps;
     public Dictionary<string, Dictionary<string, int>> LeaderboardErrors;
+    // requested leaderboards whose response hasn't arrived yet, keyed by GetPendingLeaderboardKey
+    public Dictionary<string, bool> PendingLeaderboards;
+    // the player's online PB times by map uid and car, taken from the received leaderboards
+    public Dictionary<string, Dictionary<string, int>> OnlinePersonalBests;
     // 0 is World, every next index goes one level deeper in the user's zone path
     public int LeaderboardZoneIndex;
 
@@ -442,7 +446,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                     }
                     SEnvimaniaRecordsResponse response = new();
                     response.FromJson(recordsJson);
-                    ProcessLeaderboardData(GetLeaderboardKey(mapUid, recordsZone), car, response);
+                    ProcessLeaderboardData(mapUid, recordsZone, car, response);
                     break;
                 case "LeaderboardError":
                     var errorMapUid = data[0];
@@ -1161,16 +1165,24 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
 
             var personalBestFrame = (frameLeaderboard.GetFirstChild("FramePersonalBest") as CMlFrame)!;
 
+            // the local record stays in the data attribute, as clicking the label views the local PB ghost
             var time = ScoreMgr.Map_GetRecord(null, mapInfo.MapUid, scoreContext);
             labelPersonalBest.DataAttributeSet("Time", time.ToString());
 
-            if (time == -1)
+            // the online PB is preferred over the local one once it is known
+            var displayedTime = time;
+            if (OnlinePersonalBests.ContainsKey(mapInfo.MapUid) && OnlinePersonalBests[mapInfo.MapUid].ContainsKey(carName))
+            {
+                displayedTime = OnlinePersonalBests[mapInfo.MapUid][carName];
+            }
+
+            if (displayedTime == -1)
             {
                 labelPersonalBest.SetText("--:--.---");
             }
             else
             {
-                labelPersonalBest.SetText(TimeToTextWithMilli(time));
+                labelPersonalBest.SetText(TimeToTextWithMilli(displayedTime));
             }
 
             if (SelectedPersonalBestCar == carName && SelectedPersonalBestTime == time.ToString())
@@ -1467,6 +1479,11 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         return $"{mapUid}@{zone}";
     }
 
+    private string GetPendingLeaderboardKey(string leaderboardKey, string car)
+    {
+        return $"{leaderboardKey}|{car}";
+    }
+
     // full zone path for the leaderboard request, e.g. "World|Europe|Czech Republic", falls back to World
     private string GetLeaderboardZone()
     {
@@ -1546,6 +1563,13 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
 
             if (!Leaderboards.ContainsKey(leaderboardKey) || !Leaderboards[leaderboardKey].ContainsKey(carName))
             {
+                // the main menu requests the cars one frame apart, so the ones still on their way keep loading instead of flashing an error
+                if (PendingLeaderboards.ContainsKey(GetPendingLeaderboardKey(leaderboardKey, carName)))
+                {
+                    quadLoadingLeaderboard.Show();
+                    continue;
+                }
+
                 // check for any error
                 if (LeaderboardErrors.ContainsKey(leaderboardKey) && LeaderboardErrors[leaderboardKey].ContainsKey(carName))
                 {
@@ -1730,7 +1754,8 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
 
         if (carsToRequest.Length == 0)
         {
-            UpdateLeaderboards(true);
+            // background refreshes (stats) keep the scroll, only loads shown with the loader start from the top
+            UpdateLeaderboards(showLoader);
             return;
         }
 
@@ -1769,18 +1794,70 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             }
         }
 
+        foreach (var car in carsToRequest)
+        {
+            // the main menu skips empty car slots, so no response would come for them
+            if (car != "")
+            {
+                PendingLeaderboards[GetPendingLeaderboardKey(GetLeaderboardKey(mapUid, zone), car)] = true;
+            }
+        }
+
         SendCustomEvent("LoadLeaderboards", new[] { mapUid, laps.ToString(), carsToRequest.ToJson(), zone });
     }
 
-    private void ProcessLeaderboardData(string leaderboardKey, string car, SEnvimaniaRecordsResponse response)
+    private void ProcessLeaderboardData(string mapUid, string zone, string car, SEnvimaniaRecordsResponse response)
     {
+        var leaderboardKey = GetLeaderboardKey(mapUid, zone);
+
         if (!Leaderboards.ContainsKey(leaderboardKey))
         {
             Leaderboards[leaderboardKey] = new();
         }
 
         Leaderboards[leaderboardKey][car] = response;
+        PendingLeaderboards.Remove(GetPendingLeaderboardKey(leaderboardKey, car));
+
+        if (!OnlinePersonalBests.ContainsKey(mapUid))
+        {
+            OnlinePersonalBests[mapUid] = new();
+        }
+
+        // the player's record is in every zone of theirs, so any zone's leaderboard has it
+        OnlinePersonalBests[mapUid].Remove(car);
+        foreach (var record in response.Records)
+        {
+            if (record.User.Login == LocalUser.Login && record.Time > 0 && !record.Removed)
+            {
+                OnlinePersonalBests[mapUid][car] = record.Time;
+                break;
+            }
+        }
+
         UpdateLeaderboards(false);
+
+        if (DataFileMgr.Campaigns.Count > 0 && MapGroupNum != -1 && MapInfoNum != -1)
+        {
+            var selectedMapInfo = GetCampaignForMaps().MapGroups[MapGroupNum].MapInfos[MapInfoNum];
+            if (selectedMapInfo.MapUid == mapUid)
+            {
+                if (IsTMUF)
+                {
+                    UpdatePBs(selectedMapInfo, TMUFCars);
+                }
+                else
+                {
+                    UpdatePBs(selectedMapInfo, TM2Cars);
+                }
+            }
+        }
+    }
+
+    // Records driven in a played map make its known online PBs outdated, so they are forgotten and requested again
+    private void ForgetOnlinePersonalBests()
+    {
+        OnlinePersonalBests.Clear();
+        LeaderboardRequestTimestamps.Clear();
     }
 
     private void ProcessLeaderboardError(string leaderboardKey, string car, int code)
@@ -1791,6 +1868,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         }
 
         LeaderboardErrors[leaderboardKey][car] = code;
+        PendingLeaderboards.Remove(GetPendingLeaderboardKey(leaderboardKey, car));
         UpdateLeaderboards(false);
     }
 
@@ -2626,6 +2704,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
 
     private void PlaySelectedMap()
     {
+        ForgetOnlinePersonalBests();
         SendCustomEvent("PlayMap", new[] { MapGroupNum.ToString(), MapInfoNum.ToString() });
     }
 
@@ -3524,6 +3603,8 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
 
     private void Quickplay()
     {
+        ForgetOnlinePersonalBests();
+
         if (SelectedCampaignQuad != QuadOpreaxCampaign)
         {
             SendCustomEvent("Quickplay", new[] { "[]" });
