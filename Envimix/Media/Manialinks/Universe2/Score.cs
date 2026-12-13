@@ -13,6 +13,7 @@ public class Score : CTmMlScriptIngame, IContext
     [ManialinkControl] public required CMlLabel LabelTotalTime;
 
     [Netread(NetFor.Teams0)] public int FinishedAt { get; set; }
+    [Netread(NetFor.Teams0)] public bool Outro { get; set; }
 
     public string SessionStartedAt = "";
     public int PrevGameTime;
@@ -77,7 +78,8 @@ public class Score : CTmMlScriptIngame, IContext
             return !MenuOpen;
         }
 
-        return !IsInGameMenuDisplayed && FinishedAt == -1 && GUIPlayer is not null;
+        // the outro spectates the finish ghost, so there's no GUI player then
+        return !IsInGameMenuDisplayed && FinishedAt == -1 && (GUIPlayer is not null || Outro);
     }
 
     static string TimeToTextWithMilli(int time)
