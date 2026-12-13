@@ -171,6 +171,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
     public Dictionary<CMlFrame, float> LeaderboardScrollOffsets;
     // the player's online PB times by map uid and car, taken from the received leaderboards
     public Dictionary<string, Dictionary<string, int>> OnlinePersonalBests;
+    public Dictionary<string, Dictionary<string, string>> OnlinePersonalBestGhostUrls;
 
     private bool IsCarAvailable(CMapInfo map, string car)
     {
@@ -800,6 +801,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         pb.Parent.Visible = !hasMap || available;
         pb.DataAttributeSet("Car", car);
         pb.DataAttributeSet("Time", "-1");
+        pb.DataAttributeSet("GhostUrl", "");
         pb.SetText("--:--.---");
         rank.SetText("-/-");
 
@@ -814,20 +816,19 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             return;
         }
 
-        // the local record stays in the data attribute, as clicking the label views the local PB ghost
-        var time = ScoreMgr.Map_GetRecord(null, map.MapUid, ScoreContext(car));
-        pb.DataAttributeSet("Time", time.ToString());
-
         // the online PB is trusted over the local one once the leaderboard is received, -1 when it has no record of the player
-        var displayedTime = time;
+        // clicking the label views the online PB ghost by its url, or the local PB ghost without one
+        var time = ScoreMgr.Map_GetRecord(null, map.MapUid, ScoreContext(car));
         if (OnlinePersonalBests.ContainsKey(map.MapUid) && OnlinePersonalBests[map.MapUid].ContainsKey(car))
         {
-            displayedTime = OnlinePersonalBests[map.MapUid][car];
+            time = OnlinePersonalBests[map.MapUid][car];
+            pb.DataAttributeSet("GhostUrl", OnlinePersonalBestGhostUrls[map.MapUid][car]);
         }
 
-        if (displayedTime > 0)
+        pb.DataAttributeSet("Time", time.ToString());
+        if (time > 0)
         {
-            pb.SetText(FormatTime(displayedTime));
+            pb.SetText(FormatTime(time));
         }
 
         var combinationKey = $"{car}_0";
@@ -1141,16 +1142,19 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                 if (!OnlinePersonalBests.ContainsKey(mapUid))
                 {
                     OnlinePersonalBests[mapUid] = new();
+                    OnlinePersonalBestGhostUrls[mapUid] = new();
                 }
 
                 // the player's record is in every zone of theirs, so any zone's leaderboard has it
                 // the leaderboard is trusted over the local record, so no record in it means no PB (-1)
                 OnlinePersonalBests[mapUid][car] = -1;
+                OnlinePersonalBestGhostUrls[mapUid][car] = "";
                 foreach (var leaderboardRecord in response.Records)
                 {
                     if (leaderboardRecord.User.Login == LocalUser.Login && leaderboardRecord.Time > 0 && !leaderboardRecord.Removed)
                     {
                         OnlinePersonalBests[mapUid][car] = leaderboardRecord.Time;
+                        OnlinePersonalBestGhostUrls[mapUid][car] = leaderboardRecord.GhostUrl;
                         break;
                     }
                 }
@@ -1262,6 +1266,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
     private void ForgetOnlinePersonalBests()
     {
         OnlinePersonalBests.Clear();
+        OnlinePersonalBestGhostUrls.Clear();
         LeaderboardRequestedAt.Clear();
     }
 
