@@ -468,6 +468,23 @@ public class Records : CTmMlScriptIngame, IContext
         }
     }
 
+    // Admins also receive removed records, they are left out so the panel shows the same records to everyone
+    private static SEnvimaniaRecordsResponse WithoutRemovedRecords(SEnvimaniaRecordsResponse response)
+    {
+        ImmutableArray<SEnvimaniaRecord> records = new();
+        foreach (var record in response.Records)
+        {
+            if (!record.Removed)
+            {
+                records.Add(record);
+            }
+        }
+
+        var filteredResponse = response;
+        filteredResponse.Records = records;
+        return filteredResponse;
+    }
+
     private void UpdateRequest()
     {
         var car = Netread<string>.For(GUIPlayer);
@@ -511,7 +528,7 @@ public class Records : CTmMlScriptIngame, IContext
             SEnvimaniaRecordsResponse response = new();
             if (RecordsRequest.StatusCode == 200 && response.FromJson(RecordsRequest.Result))
             {
-                Response = response;
+                Response = WithoutRemovedRecords(response);
                 var status = "";
                 if (Response.Records.Length == 0)
                 {

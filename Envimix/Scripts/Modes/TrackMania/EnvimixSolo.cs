@@ -108,6 +108,12 @@ public class EnvimixSolo : Envimix
     public Dictionary<Ident, string> PersonalGhostFilterKeys;
     public Dictionary<string, CGhost> PersonalBestGhosts;
     public bool NewPersonalBest;
+    // the PB is the online one: requested once per map for each filter key (car and gravity), its ghost replaces the local PB ghost
+    // and no record of the player means no PB, the local PB stays only when the webapi doesn't respond
+    public Dictionary<string, CHttpRequest> OnlinePersonalBestRequests;
+    public IList<string> OnlinePersonalBestKeys;
+    // the online PB time of each filter key once the webapi responded (-1 without a record of the player), the points are computed from it
+    public Dictionary<string, int> OnlinePersonalBestTimes;
 
     [Netwrite] public IList<SGhostMetadata> LocalGhostMetadata { get; set; }
     [Netwrite] public int LocalGhostMetadataUpdatedAt { get; set; }
@@ -165,6 +171,8 @@ public class EnvimixSolo : Envimix
         PrespawnEnvimixPlayers();
 
         RequestPersonalGhosts();
+        ResetOnlinePersonalBests();
+        RequestOnlinePersonalBest(GetPlayer());
     }
 
     public override void OnGameStart()
@@ -338,7 +346,8 @@ public class EnvimixSolo : Envimix
                     Log(nameof(EnvimixSolo), LeaderboardRequest.Result);
                 }
 
-                EndscreenRecordsResponse = response;
+                // admins also receive removed records, the endscreen shows the same leaderboard as to everyone else
+                EndscreenRecordsResponse = WithoutRemovedRecords(response);
                 EndscreenRecordsResponseErrorCode = 0;
             }
             else
@@ -419,6 +428,12 @@ public class EnvimixSolo : Envimix
                     if (!EnableDefaultCar && IsDefaultCarUnlockable() && pbTime != -1 && MapPlayerModelName != car)
                     {
                         OverrideEnableDefaultCar = true;
+                    }
+
+                    // the points are of the online PB once the webapi responded, unlocking the default car above stays on the local record
+                    if (OnlinePersonalBestTimes.ContainsKey(ConstructFilterKey(car)))
+                    {
+                        pbTime = OnlinePersonalBestTimes[ConstructFilterKey(car)];
                     }
 
                     if (pbTime != -1 && mapInfoResponse.Skillpoints!.ContainsKey(key))
@@ -603,6 +618,7 @@ public class EnvimixSolo : Envimix
             var spawned = SpawnEnvimixSoloPlayer(player, car.Get(), frozen);
         }
 
+        CheckForOnlinePersonalBests();
         CheckForPersonalGhosts();
         CheckForLocalGhosts();
         CheckForOnlineGhosts();
@@ -645,8 +661,41 @@ public class EnvimixSolo : Envimix
         }
     }
 
+    // The filter keys don't hold the map, so the online PBs are requested again on each map
+    private void ResetOnlinePersonalBests()
+    {
+        foreach (var (key, request) in OnlinePersonalBestRequests)
+        {
+            Http.Destroy(request);
+        }
+
+        OnlinePersonalBestRequests.Clear();
+        OnlinePersonalBestKeys.Clear();
+        OnlinePersonalBestTimes.Clear();
+    }
+
+    private void RequestOnlinePersonalBest(CTmPlayer player)
+    {
+        var key = ConstructFilterKey(player);
+
+        if (OfflineMode || ExploreMode || OnlinePersonalBestKeys.Contains(key))
+        {
+            return;
+        }
+
+        OnlinePersonalBestKeys.Add(key);
+
+        var car = Netwrite<string>.For(player);
+        var gravity = Netwrite<int>.For(player);
+        var envimixTurboUserToken = Local<string>.For(player.User);
+        OnlinePersonalBestRequests[key] = Http.CreateGet($"{EnvimixWebAPI}/envimania/records/{Map.MapInfo.MapUid}/{car.Get()}?gravity={gravity.Get()}&laps={GetLaps()}", false, $"Authorization: Bearer {envimixTurboUserToken.Get()}");
+    }
+
     private void SpawnPersonalGhost(CTmPlayer player)
     {
+        // every spawn passes here, so this also covers car and gravity changes
+        RequestOnlinePersonalBest(player);
+
         foreach (var (ghost, spawnIdent) in SpawnedPersonalGhosts)
         {
             RaceGhost_Remove(spawnIdent);
@@ -987,6 +1036,8 @@ public class EnvimixSolo : Envimix
     public void AcknowledgePersonalBest(CPlayer player, CGhost ghost)
     {
         PersonalBestGhosts[ConstructFilterKey(player)] = ghost;
+        // the uploaded ghost becomes the online PB, the map info requested after the upload computes the points from it
+        OnlinePersonalBestTimes[ConstructFilterKey(player)] = ghost.Result.Time;
 
         UploadGhost(ghost);
 
@@ -994,7 +1045,12 @@ public class EnvimixSolo : Envimix
 
         var scoreContext = GetScoreContext(car.Get());
 
-        NewRecordTask = ScoreMgr.Map_SetNewRecord(null, Map.MapInfo.MapUid, scoreContext, ghost);
+        // the PB is the online one, which can be worse than the local record, so only a better time replaces the local record
+        var localTime = ScoreMgr.Map_GetRecord(null, Map.MapInfo.MapUid, scoreContext);
+        if (localTime == -1 || ghost.Result.Time < localTime)
+        {
+            NewRecordTask = ScoreMgr.Map_SetNewRecord(null, Map.MapInfo.MapUid, scoreContext, ghost);
+        }
 
         NewPersonalBest = false;
     }
@@ -1223,6 +1279,116 @@ public class EnvimixSolo : Envimix
         foreach (var ghostTask in completedGhostTasks)
         {
             PersonalGhostTasks.Remove(ghostTask);
+        }
+    }
+
+    private static Envimania.SEnvimaniaRecordsResponse WithoutRemovedRecords(Envimania.SEnvimaniaRecordsResponse response)
+    {
+        ImmutableArray<Envimania.SEnvimaniaRecord> records = new();
+        // not named record, that is the Record library in the generated script
+        foreach (var leaderboardRecord in response.Records)
+        {
+            if (!leaderboardRecord.Removed)
+            {
+                records.Add(leaderboardRecord);
+            }
+        }
+
+        var filteredResponse = response;
+        filteredResponse.Records = records;
+        return filteredResponse;
+    }
+
+    // Once the webapi responds the online PB replaces the local one: its ghost goes through CheckForPersonalGhosts like the local PB ghost,
+    // without a record of the player there is no PB
+    private void CheckForOnlinePersonalBests()
+    {
+        ImmutableArray<string> completedKeys = new();
+
+        foreach (var (key, request) in OnlinePersonalBestRequests)
+        {
+            if (!request.IsCompleted)
+            {
+                continue;
+            }
+
+            completedKeys.Add(key);
+
+            Envimania.SEnvimaniaRecordsResponse response = new();
+
+            if (request.StatusCode != 200 || !response.FromJson(request.Result))
+            {
+                if (request.StatusCode == 10006)
+                {
+                    OfflineMode = true;
+                }
+
+                Log(nameof(EnvimixSolo), $"Failed to get the online PB of {key} (status code: {request.StatusCode}), the local PB is used.");
+                continue;
+            }
+
+            // the local PB ghost still loading must not replace the online PB
+            ImmutableArray<CTaskResult_Ghost> localGhostTasks = new();
+            foreach (var ghostTask in PersonalGhostTasks)
+            {
+                if (PersonalGhostFilterKeys[ghostTask.Id] == key)
+                {
+                    localGhostTasks.Add(ghostTask);
+                }
+            }
+            foreach (var ghostTask in localGhostTasks)
+            {
+                PersonalGhostTasks.Remove(ghostTask);
+                PersonalGhostFilterKeys.Remove(ghostTask.Id);
+            }
+
+            var ghostUrl = "";
+            OnlinePersonalBestTimes[key] = -1;
+            foreach (var leaderboardRecord in response.Records)
+            {
+                if (leaderboardRecord.User.Login == GetPlayer().User.Login && leaderboardRecord.Time > 0 && !leaderboardRecord.Removed)
+                {
+                    ghostUrl = leaderboardRecord.GhostUrl;
+                    OnlinePersonalBestTimes[key] = leaderboardRecord.Time;
+                    break;
+                }
+            }
+
+            // the points computed from the map info must follow the online PB, a map info still on its way uses it already
+            if (MapInfoRequest is null)
+            {
+                RequestMapInfo();
+            }
+
+            if (ghostUrl == "")
+            {
+                Log(nameof(EnvimixSolo), $"No online PB of {key}.");
+
+                var envimixBestRace = Netwrite<Dictionary<string, Record.SRecord>>.For(GetPlayer().Score);
+                envimixBestRace.Get().Remove(key);
+                PersonalBestGhosts.Remove(key);
+
+                if (key == ConstructFilterKey(GetPlayer()))
+                {
+                    GetPlayer().Score.BestRace = null;
+                }
+
+                continue;
+            }
+
+            var task = DataFileMgr.Ghost_Download(ghostUrl, ghostUrl);
+
+            if (task is not null)
+            {
+                PersonalGhostFilterKeys[task.Id] = key;
+                PersonalGhostTasks.Add(task);
+            }
+        }
+
+        foreach (var key in completedKeys)
+        {
+            Http.Destroy(OnlinePersonalBestRequests[key]);
+            OnlinePersonalBestRequests.Remove(key);
         }
     }
 
