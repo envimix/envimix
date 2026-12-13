@@ -169,6 +169,8 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
     public Dictionary<string, int> LeaderboardErrors;
     public Dictionary<string, int> LeaderboardRequestedAt;
     public Dictionary<CMlFrame, float> LeaderboardScrollOffsets;
+    // the player's online PB times by map uid and car, taken from the received leaderboards
+    public Dictionary<string, Dictionary<string, int>> OnlinePersonalBests;
 
     private bool IsCarAvailable(CMapInfo map, string car)
     {
@@ -812,11 +814,20 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             return;
         }
 
+        // the local record stays in the data attribute, as clicking the label views the local PB ghost
         var time = ScoreMgr.Map_GetRecord(null, map.MapUid, ScoreContext(car));
         pb.DataAttributeSet("Time", time.ToString());
-        if (time > 0)
+
+        // the online PB is trusted over the local one once the leaderboard is received, -1 when it has no record of the player
+        var displayedTime = time;
+        if (OnlinePersonalBests.ContainsKey(map.MapUid) && OnlinePersonalBests[map.MapUid].ContainsKey(car))
         {
-            pb.SetText(FormatTime(time));
+            displayedTime = OnlinePersonalBests[map.MapUid][car];
+        }
+
+        if (displayedTime > 0)
+        {
+            pb.SetText(FormatTime(displayedTime));
         }
 
         var combinationKey = $"{car}_0";
@@ -1126,6 +1137,23 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             {
                 Leaderboards[key] = response;
                 LeaderboardErrors.Remove(key);
+
+                if (!OnlinePersonalBests.ContainsKey(mapUid))
+                {
+                    OnlinePersonalBests[mapUid] = new();
+                }
+
+                // the player's record is in every zone of theirs, so any zone's leaderboard has it
+                // the leaderboard is trusted over the local record, so no record in it means no PB (-1)
+                OnlinePersonalBests[mapUid][car] = -1;
+                foreach (var leaderboardRecord in response.Records)
+                {
+                    if (leaderboardRecord.User.Login == LocalUser.Login && leaderboardRecord.Time > 0 && !leaderboardRecord.Removed)
+                    {
+                        OnlinePersonalBests[mapUid][car] = leaderboardRecord.Time;
+                        break;
+                    }
+                }
             }
             else
             {
@@ -1137,7 +1165,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             LeaderboardErrors[key] = TextLib.ToInteger(data[2]);
         }
 
-        if (MapConfirmedAt == -1 || SelectedMap is null || SelectedMap.MapUid != mapUid || LeaderboardZone != zone)
+        if (SelectedMap is null || SelectedMap.MapUid != mapUid)
         {
             return;
         }
@@ -1147,6 +1175,12 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             if (CarAtColumn(i) == car)
             {
                 var board = (FrameLeaderboards.Controls[i] as CMlFrame)!;
+                // the PB comes from any zone's leaderboard
+                DrawCarStats(SelectedMap, board, i);
+                if (MapConfirmedAt == -1 || LeaderboardZone != zone)
+                {
+                    break;
+                }
                 if (GhostSelection is not null && GhostSelection.ControlId != "LabelPersonalBest" && GhostSelection.DataAttributeGet("Car") == car)
                 {
                     ClearGhostSelection();
@@ -1224,11 +1258,23 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         UpdateMapOverview(true);
     }
 
+    // Records driven in a played map make its known online PBs outdated, so they are forgotten and requested again
+    private void ForgetOnlinePersonalBests()
+    {
+        OnlinePersonalBests.Clear();
+        LeaderboardRequestedAt.Clear();
+    }
+
     private void SendMapAction(string type)
     {
         if (SelectedMap is null)
         {
             return;
+        }
+
+        if (type == "PlayMap")
+        {
+            ForgetOnlinePersonalBests();
         }
 
         var row = Rows[SelectedRow];
@@ -1295,6 +1341,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         if (Rows.Count > 0)
         {
             PlayClickSound();
+            ForgetOnlinePersonalBests();
             SendCustomEvent("Quickplay", new[] { "[]" });
         }
     }
