@@ -1169,7 +1169,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             var time = ScoreMgr.Map_GetRecord(null, mapInfo.MapUid, scoreContext);
             labelPersonalBest.DataAttributeSet("Time", time.ToString());
 
-            // the online PB is preferred over the local one once it is known
+            // the online PB is trusted over the local one once the leaderboard is received, -1 when it has no record of the player
             var displayedTime = time;
             if (OnlinePersonalBests.ContainsKey(mapInfo.MapUid) && OnlinePersonalBests[mapInfo.MapUid].ContainsKey(carName))
             {
@@ -1824,7 +1824,8 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         }
 
         // the player's record is in every zone of theirs, so any zone's leaderboard has it
-        OnlinePersonalBests[mapUid].Remove(car);
+        // the leaderboard is trusted over the local record, so no record in it means no PB (-1)
+        OnlinePersonalBests[mapUid][car] = -1;
         foreach (var record in response.Records)
         {
             if (record.User.Login == LocalUser.Login && record.Time > 0 && !record.Removed)
