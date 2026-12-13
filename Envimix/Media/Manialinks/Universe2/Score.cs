@@ -23,6 +23,7 @@ public class Score : CTmMlScriptIngame, IContext
     public int SessionTimeAtPause;
     public int LastInputActiveAt = -1;
     public bool EnqueueAttempt;
+    public bool PrevOutro;
 
     public Score()
     {
@@ -359,6 +360,17 @@ public class Score : CTmMlScriptIngame, IContext
         }
 
         FrameScore.Visible = IsVisible();
+
+        // the outro spectates the finish ghost, so the input checks below that pause the timer don't run during it
+        // and its whole length would be counted once driving again
+        if (Outro != PrevOutro)
+        {
+            if (Outro)
+            {
+                PauseTimer();
+            }
+            PrevOutro = Outro;
+        }
 
         if (InputPlayer != GUIPlayer)
         {
