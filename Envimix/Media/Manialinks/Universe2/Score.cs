@@ -386,8 +386,11 @@ public class Score : CTmMlScriptIngame, IContext
         }
         else if (InputPlayer is not null)
         {
+            // inputs on the endscreen only navigate it, so they're ignored and the timer pauses at most 5 seconds after the finish
+            var inputActive = FinishedAt == -1 && (InputPlayer.InputGasPedal != 0 || InputPlayer.InputSteer != 0);
+
             // detect active input
-            if (InputPlayer.InputGasPedal != 0 || InputPlayer.InputSteer != 0)
+            if (inputActive)
             {
                 LastInputActiveAt = GameTime;
             }
@@ -399,7 +402,7 @@ public class Score : CTmMlScriptIngame, IContext
             }
 
             // unpause timer if input detected
-            if (TimerPaused && InputPlayer.RaceStartTime < GameTime && (InputPlayer.InputGasPedal != 0 || InputPlayer.InputSteer != 0))
+            if (TimerPaused && InputPlayer.RaceStartTime < GameTime && inputActive)
             {
                 UnpauseTimer();
             }
@@ -412,7 +415,7 @@ public class Score : CTmMlScriptIngame, IContext
             }
 
             // start session timer if not started and input detected
-            if (!TimerPaused && SessionStartedAt == "" && InputPlayer.RaceStartTime < GameTime && InputPlayer.InputGasPedal != 0)
+            if (!TimerPaused && SessionStartedAt == "" && InputPlayer.RaceStartTime < GameTime && FinishedAt == -1 && InputPlayer.InputGasPedal != 0)
             {
                 SessionStartedAt = (GameTime / 1000).ToString();
             }
