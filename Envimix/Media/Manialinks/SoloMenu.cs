@@ -4,14 +4,17 @@ namespace Envimix.Media.Manialinks;
 
 public class SoloMenu : CManiaAppTitleLayer, IContext
 {
-    private const int CampaignSetSize = 11;
-    // Only Canyon, Stadium, Valley and Lagoon count towards the completion, Platform is left out
-    private const int CompletionCampaignCount = 4;
+    // Every campaign comes with one score context per car, except StadiumCar, the default car on every map
+    private const int CampaignSetSize = 10;
+    // Every campaign counts towards the completion
+    private const int CompletionCampaignCount = 8;
     private const int Columns = 5;
     private const int ViewportHeight = 115;
     private const int GroupBarHeight = 11;
     private const int MapRowHeight = 46;
-    private const string ScoreContextSuffix = "2";
+    private const float CampaignListHeight = 70f;
+    private const float CampaignEntryHeight = 10f;
+    private const string ScoreContextSuffix = "";
 
     public struct STitleUserInfo
     {
@@ -84,7 +87,11 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
     }
 
     [ManialinkControl] public required CMlFrame FrameCampaignOverview;
+    [ManialinkControl] public required CMlFrame FrameCampaignListViewport;
     [ManialinkControl] public required CMlFrame FrameCampaignList;
+    [ManialinkControl] public required CMlQuad QuadCampaignListScrollArea;
+    [ManialinkControl] public required CMlQuad QuadCampaignScrollbarTrack;
+    [ManialinkControl] public required CMlQuad QuadCampaignScrollbar;
     [ManialinkControl] public required CMlFrame FrameCampaignViewport;
     [ManialinkControl] public required CMlFrame FrameCampaignSelectors;
     [ManialinkControl] public required CMlFrame FrameCampaignGrid;
@@ -119,6 +126,8 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
     public ImmutableArray<string> Cars;
     public ImmutableArray<string> FunnyCars;
     public string FunnyCar = "";
+    // CampaignKeys name the campaigns in the stats and their Media/{key}Button.jpg artwork, CampaignNames are shown in the list
+    public ImmutableArray<string> CampaignKeys;
     public ImmutableArray<string> CampaignNames;
     public ImmutableArray<string> GroupNames;
     public ImmutableArray<Vec3> GroupColors;
@@ -138,6 +147,9 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
     public bool DraggingScrollbar;
     public bool ScrollbarMouseOut;
     public float ScrollbarGrabOffset;
+    public bool DraggingCampaignScrollbar;
+    public bool CampaignScrollbarMouseOut;
+    public float CampaignScrollbarGrabOffset;
     public bool IsTMUF;
     public bool ReceivedSkillpoints;
     public bool ReceivedActivityPoints;
@@ -235,6 +247,16 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         }
 
         return $"Campaign {index + 1}";
+    }
+
+    private string CampaignKey(int index)
+    {
+        if (index < CampaignKeys.Length)
+        {
+            return CampaignKeys[index];
+        }
+
+        return $"Campaign{index + 1}";
     }
 
     private void PlayClickSound()
@@ -378,7 +400,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             var time = Now - CompletionUpdatedAt;
             var percentageDiff = ExpectedCompletionPercentage - CurrentCompletionPercentage;
             var percentage = AnimLib.EaseOutQuad(time, CurrentCompletionPercentage, percentageDiff, duration);
-            LabelCompletionPercentage.SetText($"Nadeo Envimix completion: $o{TextLib.FormatReal(percentage, 2, false, true)}%");
+            LabelCompletionPercentage.SetText($"Envimix $0a0Nations$g completion: $o{TextLib.FormatReal(percentage, 2, false, true)}%");
 
             if (time >= duration)
             {
@@ -594,15 +616,15 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                 var accent = (groupBar.GetFirstChild("QuadGroupAccent") as CMlQuad)!;
                 var groupName = (groupBar.GetFirstChild("LabelGroupName") as CMlLabel)!;
                 var mapCount = (groupBar.GetFirstChild("LabelGroupMapCount") as CMlLabel)!;
+                groupName.SetText($"Group {row.GroupIndex + 1}");
                 if (row.GroupIndex < GroupNames.Length)
                 {
                     groupName.SetText(GroupNames[row.GroupIndex]);
-                    accent.ModulateColor = GroupColors[row.GroupIndex];
                 }
-                else
+                accent.ModulateColor = new Vec3(.6f, .75f, .9f);
+                if (row.GroupIndex < GroupColors.Length)
                 {
-                    groupName.SetText($"Group {row.GroupIndex + 1}");
-                    accent.ModulateColor = new Vec3(.6f, .75f, .9f);
+                    accent.ModulateColor = GroupColors[row.GroupIndex];
                 }
                 mapCount.SetText($"{group.MapInfos.Count} maps");
             }
@@ -702,6 +724,64 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         DrawGrid(true);
     }
 
+    private void ReleaseCampaignScrollbar()
+    {
+        if (DraggingCampaignScrollbar && CampaignScrollbarMouseOut)
+        {
+            AnimMgr.Add(QuadCampaignScrollbar, "<quad opacity=\"0.8\"/>", 100, CAnimManager.EAnimManagerEasing.QuadOut);
+        }
+        DraggingCampaignScrollbar = false;
+        CampaignScrollbarMouseOut = false;
+    }
+
+    // The scrollbar only shows when the campaigns don't fit the list
+    private void SetupCampaignListScroll()
+    {
+        var height = MathLib.ToReal(CampaignCount) * CampaignEntryHeight;
+        FrameCampaignListViewport.ScrollMax.Y = MathLib.Max(0f, height - CampaignListHeight);
+        FrameCampaignListViewport.ScrollOffset.Y = 0;
+        ReleaseCampaignScrollbar();
+        QuadCampaignScrollbar.Visible = height > CampaignListHeight;
+        QuadCampaignScrollbarTrack.Visible = QuadCampaignScrollbar.Visible;
+        if (QuadCampaignScrollbar.Visible)
+        {
+            QuadCampaignScrollbar.Size.Y = MathLib.Clamp(CampaignListHeight * CampaignListHeight / height, 8f, CampaignListHeight - 1f);
+            QuadCampaignScrollbar.RelativePosition_V3.Y = 0;
+        }
+    }
+
+    private void UpdateCampaignListScroll()
+    {
+        var max = (float)FrameCampaignListViewport.ScrollMax.Y;
+        if (DraggingCampaignScrollbar && MouseLeftButton && max > 0)
+        {
+            var trackTop = (float)QuadCampaignScrollbarTrack.AbsolutePosition_V3.Y;
+            var travel = CampaignListHeight - (float)QuadCampaignScrollbar.Size.Y;
+            var thumbOffset = MathLib.Clamp(trackTop - MouseY - CampaignScrollbarGrabOffset, 0f, travel);
+            FrameCampaignListViewport.ScrollOffset.Y = max * thumbOffset / travel;
+        }
+        else if (DraggingCampaignScrollbar)
+        {
+            ReleaseCampaignScrollbar();
+        }
+
+        var offset = (float)FrameCampaignListViewport.ScrollOffset.Y;
+        if (max > 0)
+        {
+            QuadCampaignScrollbar.RelativePosition_V3.Y = -offset / max * (CampaignListHeight - QuadCampaignScrollbar.Size.Y);
+        }
+        QuadCampaignListScrollArea.RelativePosition_V3.Y = 5 - offset;
+    }
+
+    // Scrolls the list just enough to show the campaign entry focused by keyboard or gamepad
+    private void ScrollCampaignListTo(int index)
+    {
+        var top = MathLib.ToReal(index) * CampaignEntryHeight;
+        var min = MathLib.Max(0f, top + CampaignEntryHeight - CampaignListHeight);
+        var offset = (float)FrameCampaignListViewport.ScrollOffset.Y;
+        FrameCampaignListViewport.ScrollOffset.Y = MathLib.Clamp(offset, min, top);
+    }
+
     private void UpdateCampaignList()
     {
         for (var i = 0; i < FrameCampaignList.Controls.Count; i++)
@@ -720,13 +800,14 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             var skillpoints = (entry.GetFirstChild("LabelCampaignSkillpoints") as CMlLabel)!;
             var activityPoints = (entry.GetFirstChild("LabelCampaignActivityPoints") as CMlLabel)!;
             var name = CampaignName(i);
+            var key = CampaignKey(i);
             button.DataAttributeSet("Campaign", i.ToString());
             button.StyleSelected = i == CampaignIndex || i == SidebarFocus;
-            var hasArt = i < CampaignNames.Length;
+            var hasArt = i < CampaignKeys.Length;
             artFrame.Visible = hasArt;
             if (hasArt && art.ImageUrl == "")
             {
-                art.ChangeImageUrl($"file://Media/{name}Button.jpg");
+                art.ChangeImageUrl($"file://Media/{key}Button.jpg");
             }
             art.Opacity = .45f;
             if (i == CampaignIndex)
@@ -738,19 +819,23 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             // campaigns without any points of the player are left out of the stats, they show 0
             skillpoints.Visible = ReceivedSkillpointBreakdown;
             skillpoints.SetText("0");
-            if (CampaignSkillpoints.ContainsKey(name))
+            if (CampaignSkillpoints.ContainsKey(key))
             {
-                skillpoints.SetText(FormatNumberSpace(CampaignSkillpoints[name]));
+                skillpoints.SetText(FormatNumberSpace(CampaignSkillpoints[key]));
             }
 
             activityPoints.Visible = ReceivedActivityPointBreakdown;
             activityPoints.SetText("0");
-            if (CampaignActivityPoints.ContainsKey(name))
+            if (CampaignActivityPoints.ContainsKey(key))
             {
-                activityPoints.SetText(FormatNumberSpace(CampaignActivityPoints[name]));
+                activityPoints.SetText(FormatNumberSpace(CampaignActivityPoints[key]));
             }
         }
         QuadQuickplay.StyleSelected = SidebarFocus == CampaignCount;
+        if (SidebarFocus >= 0 && SidebarFocus < CampaignCount)
+        {
+            ScrollCampaignListTo(SidebarFocus);
+        }
     }
 
     private string LeaderboardKey(CMapInfo map, string car, string zone)
@@ -1241,6 +1326,48 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         UpdateMapOverview(true);
     }
 
+    // The map groups of each campaign, in the order of its map folders
+    private ImmutableArray<string> GetGroupNames(int campaignIndex)
+    {
+        var campaignKey = CampaignKey(campaignIndex);
+        if (campaignKey == "TMNF" || campaignKey == "Stadium" || campaignKey == "StarTrack")
+        {
+            return new() { "White", "Green", "Blue", "Red", "Black" };
+        }
+
+        if (campaignKey == "TMUF")
+        {
+            return new() { "White", "Green", "Blue", "Red", "Black", "Forever" };
+        }
+
+        if (campaignKey == "TMN")
+        {
+            return new() { "A", "B", "C", "D", "E", "F", "G", "H", "I", "Bonus A", "Bonus B", "Pro A" };
+        }
+
+        // Campaigns with all of their maps in one folder have a single group named after the campaign
+        return new() { CampaignName(campaignIndex) };
+    }
+
+    // Groups without a color get the default accent
+    private ImmutableArray<Vec3> GetGroupColors(int campaignIndex)
+    {
+        var campaignKey = CampaignKey(campaignIndex);
+        if (campaignKey == "TMNF" || campaignKey == "Stadium" || campaignKey == "StarTrack" || campaignKey == "TMUF")
+        {
+            return new()
+            {
+                new Vec3(.88f, .9f, .93f),
+                new Vec3(.4f, .78f, .48f),
+                new Vec3(.38f, .65f, .95f),
+                new Vec3(.88f, .4f, .4f),
+                new Vec3(.47f, .45f, .55f),
+            };
+        }
+
+        return new();
+    }
+
     private void SelectCampaign(int index)
     {
         if (index < 0 || index >= CampaignCount)
@@ -1252,6 +1379,8 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         soloCampaignIndex.Set(index * CampaignSetSize);
         CampaignIndex = index;
         Campaign = DataFileMgr.Campaigns[index * CampaignSetSize];
+        GroupNames = GetGroupNames(index);
+        GroupColors = GetGroupColors(index);
         SelectedMap = null;
         SelectedRow = -1;
         MapConfirmedAt = -1;
@@ -1562,6 +1691,35 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                 AnimMgr.Add(QuadScrollbar, "<quad opacity=\"0.8\"/>", 100, CAnimManager.EAnimManagerEasing.QuadOut);
             }
         };
+        QuadCampaignScrollbar.MouseClick += () =>
+        {
+            DraggingCampaignScrollbar = true;
+            CampaignScrollbarGrabOffset = (float)QuadCampaignScrollbar.AbsolutePosition_V3.Y - MouseY;
+        };
+        QuadCampaignScrollbar.MouseOver += () =>
+        {
+            AnimMgr.Add(QuadCampaignScrollbar, "<quad opacity=\"1\"/>", 100, CAnimManager.EAnimManagerEasing.QuadOut);
+        };
+        QuadCampaignScrollbar.MouseOut += () =>
+        {
+            if (DraggingCampaignScrollbar)
+            {
+                CampaignScrollbarMouseOut = true;
+            }
+            else
+            {
+                AnimMgr.Add(QuadCampaignScrollbar, "<quad opacity=\"0.8\"/>", 100, CAnimManager.EAnimManagerEasing.QuadOut);
+            }
+        };
+        QuadCampaignScrollbarTrack.MouseClick += () =>
+        {
+            // The thumb jumps under the cursor, so it stays lit until the drag ends like a grabbed thumb.
+            AnimMgr.Add(QuadCampaignScrollbar, "<quad opacity=\"1\"/>", 100, CAnimManager.EAnimManagerEasing.QuadOut);
+            CampaignScrollbarMouseOut = true;
+            DraggingCampaignScrollbar = true;
+            CampaignScrollbarGrabOffset = (float)QuadCampaignScrollbar.Size.Y / 2;
+            UpdateCampaignListScroll();
+        };
         QuadScrollbarTrack.MouseClick += () =>
         {
             // The thumb jumps under the cursor, so it stays lit until the drag ends like a grabbed thumb.
@@ -1681,6 +1839,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                 case "AnimateClose":
                     EnableMenuNavigationInputs = false;
                     ReleaseScrollbar();
+                    ReleaseCampaignScrollbar();
                     FrameTooltip.Hide();
                     HideCampaignOverviewFrame();
                     HideMapOverviewFrame();
@@ -1747,22 +1906,16 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         Cars = new() { "CanyonCar", "StadiumCar", "ValleyCar", "LagoonCar", "TrafficCar", "DesertCar", "SnowCar", "RallyCar", "IslandCar", "BayCar", "CoastCar" };
         FunnyCars = new() { "HighlandCar", "DumpsterCar", "ToasterCar", "FunnyCar" };
         PickFunnyCar();
-        CampaignNames = new() { "Canyon", "Stadium", "Valley", "Lagoon", "Platform" };
-        GroupNames = new() { "White", "Green", "Blue", "Red", "Black" };
-        GroupColors = new()
-        {
-            new Vec3(.88f, .9f, .93f),
-            new Vec3(.4f, .78f, .48f),
-            new Vec3(.38f, .65f, .95f),
-            new Vec3(.88f, .4f, .4f),
-            new Vec3(.47f, .45f, .55f),
-        };
+        // In the order of the campaign sets of the title pack
+        CampaignKeys = new() { "TMNF", "TMN", "Stadium", "TMUF", "StarTrack", "ChaseAttack", "ChaseAttackUnreleased", "Chase" };
+        CampaignNames = new() { "Nations Forever", "Nations ESWC", "Stadium", "United Forever", "Star Track", "Chase Attack", "Chase Attack Unreleased", "Chase" };
 
         FrameCampaignOverview.RelativePosition_V3.Y = -50;
         FrameMapOverview.RelativePosition_V3.Y = 10;
         AudioClick = Audio.CreateSound("file://Media/Sounds/Click.wav");
         Page.GetClassChildren("LOADING", Page.MainFrame, true);
         CampaignCount = MathLib.Min(FrameCampaignList.Controls.Count, (DataFileMgr.Campaigns.Count + CampaignSetSize - 1) / CampaignSetSize);
+        SetupCampaignListScroll();
         if (CampaignCount > 0)
         {
             SelectCampaign(0);
@@ -1795,6 +1948,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         }
 
         UpdateGridScroll();
+        UpdateCampaignListScroll();
         foreach (var control in Page.GetClassChildren_Result)
         {
             if (control.Visible)

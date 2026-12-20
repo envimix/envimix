@@ -58,7 +58,7 @@ public class LocalPlayMenu : CManiaAppTitleLayer, IContext
     public string SelectedFilePath;
 
     public string ScoreContextPrefix = "";
-    public string ScoreContextSuffix = "2";
+    public string ScoreContextSuffix = "";
     // Distribution branches pick here the environment icons, loaded from Media/Images/Environments/{Environment}{EnvironmentImageVariant}.png
     public string EnvironmentImageVariant = "";
 

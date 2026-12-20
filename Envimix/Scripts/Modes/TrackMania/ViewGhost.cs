@@ -16,7 +16,7 @@ public class ViewGhost : CTmMode, IContext
     [Setting(As = "Ghost URL")] public string GhostUrl = "";
 
     public const string ScoreContextPrefix = "";
-    public const string ScoreContextSuffix = "2";
+    public const string ScoreContextSuffix = "";
 
     [Netwrite] public required int RaceStartTime { get; set; }
     [Netwrite] public required int CurrentNbLaps { get; set; }

@@ -135,7 +135,7 @@ public class EnvimixSolo : Envimix
     [Netwrite] public bool ForceQuit { get; set; }
 
     public const string ScoreContextPrefix = "";
-    public const string ScoreContextSuffix = "2";
+    public const string ScoreContextSuffix = "";
     public const string DisabledCarMessage = "Default car is disabled until completing a different car.";
     
     // Keep a local alias so the generator emits the ManiaScript constant name.

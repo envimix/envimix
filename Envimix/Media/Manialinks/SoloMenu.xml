@@ -125,14 +125,25 @@
                     <quad pos="0 1.5" size="68 121.5" style="Bgs1" substyle="BgCardList" modulatecolor="123"/>
                     <quad pos="0 1.5" size="68 121.5" style="Bgs1" substyle="BgCardList"/>
                     <label pos="34 -5" size="62 8" halign="center" valign="center2" text="Campaigns" textprefix="$t" textfont="RajdhaniMono" textsize="3.5" z-index="1"/>
-                    <frame id="FrameCampaignList" pos="3 -14.5" z-index="1">
-                        <frameinstance modelid="FramemodelCampaignEntry"/>
-                        <frameinstance modelid="FramemodelCampaignEntry" pos="0 -10"/>
-                        <frameinstance modelid="FramemodelCampaignEntry" pos="0 -20"/>
-                        <frameinstance modelid="FramemodelCampaignEntry" pos="0 -30"/>
-                        <frameinstance modelid="FramemodelCampaignEntry" pos="0 -40"/>
-                        <frameinstance modelid="FramemodelCampaignEntry" pos="0 -50"/>
-                        <frameinstance modelid="FramemodelCampaignEntry" pos="0 -60"/>
+                    <!-- Seven entries fit, the list scrolls when there are more campaigns. -->
+                    <frame id="FrameCampaignListViewport" pos="3 -14.5" z-index="1" clip="1" clipsizen="62 70" clipposn="31 -30" scroll="1" scrollgrid="0 10" scrollmax="0 0">
+                        <quad id="QuadCampaignListScrollArea" pos="0 5" size="62 70" scriptevents="1"/>
+                        <frame id="FrameCampaignList" z-index="1">
+                            <frameinstance modelid="FramemodelCampaignEntry"/>
+                            <frameinstance modelid="FramemodelCampaignEntry" pos="0 -10"/>
+                            <frameinstance modelid="FramemodelCampaignEntry" pos="0 -20"/>
+                            <frameinstance modelid="FramemodelCampaignEntry" pos="0 -30"/>
+                            <frameinstance modelid="FramemodelCampaignEntry" pos="0 -40"/>
+                            <frameinstance modelid="FramemodelCampaignEntry" pos="0 -50"/>
+                            <frameinstance modelid="FramemodelCampaignEntry" pos="0 -60"/>
+                            <frameinstance modelid="FramemodelCampaignEntry" pos="0 -70"/>
+                            <frameinstance modelid="FramemodelCampaignEntry" pos="0 -80"/>
+                            <frameinstance modelid="FramemodelCampaignEntry" pos="0 -90"/>
+                        </frame>
+                    </frame>
+                    <frame pos="66.5 -9.5" z-index="2">
+                        <quad id="QuadCampaignScrollbarTrack" size="1.5 70" halign="center" style="Bgs1" substyle="BgCardList" scriptevents="1" hidden="1"/>
+                        <quad id="QuadCampaignScrollbar" size="1.5 20" halign="center" style="Bgs1" substyle="BgWindow4" opacity="0.8" scriptevents="1" z-index="1" hidden="1"/>
                     </frame>
                     <frame pos="34 -81" z-index="1">
                         <quad size="62 12.5" halign="center" style="Bgs1" substyle="BgCardList"/>
@@ -141,7 +152,7 @@
                     </frame>
                     <frame pos="34 -95.5" z-index="1">
                         <quad size="62 7" halign="center" style="Bgs1" substyle="BgCardList"/>
-                        <label id="LabelCompletionPercentage" pos="0 -3.2" z-index="1" size="60 6" text="Nadeo Envimix completion: $o0%" textfont="OswaldMono" textprefix="$t" textsize="2" halign="center" valign="center"/>
+                        <label id="LabelCompletionPercentage" pos="0 -3.2" z-index="1" size="60 6" text="Envimix $0a0Nations$g completion: $o0%" textfont="OswaldMono" textprefix="$t" textsize="2" halign="center" valign="center"/>
                     </frame>
                     <frame pos="34 -105" z-index="1">
                         <quad size="62 12" halign="center" style="Bgs1" substyle="BgTitle" opacity=".5" modulatecolor="0F0"/>

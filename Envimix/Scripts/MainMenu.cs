@@ -242,9 +242,9 @@ public class MainMenu : CManiaAppTitle, IContext
     public CHttpRequest? TitleReleaseRequest;
 
     public string ScoreContextPrefix = "";
-    public string ScoreContextSuffix = "2";
+    public string ScoreContextSuffix = "";
     // Campaigns come in sets of one campaign per score context: the map's default car, if the distribution offers it, and every car
-    public int CampaignSetSize = 11;
+    public int CampaignSetSize = 10;
 
     public ImmutableArray<string> Cars;
 
@@ -1218,40 +1218,27 @@ public class MainMenu : CManiaAppTitle, IContext
     private ImmutableArray<CCampaign> GetSubmittedCampaigns()
     {
         ImmutableArray<CCampaign> campaigns = new();
-        campaigns.Add(DataFileMgr.Campaigns[0]);
-        campaigns.Add(DataFileMgr.Campaigns[11]);
-        campaigns.Add(DataFileMgr.Campaigns[22]);
-        campaigns.Add(DataFileMgr.Campaigns[33]);
-        campaigns.Add(DataFileMgr.Campaigns[44]);
+        var campaignIndex = 0;
+        while (campaignIndex < DataFileMgr.Campaigns.Count)
+        {
+            campaigns.Add(DataFileMgr.Campaigns[campaignIndex]);
+            campaignIndex += CampaignSetSize;
+        }
         return campaigns;
     }
 
     // Distribution branches name here the submitted campaigns, the main campaign has an empty name
+    // The names match the campaign keys of the solo menu, in the order of the title pack's campaign sets
     private string GetCampaignName(CCampaign campaign)
     {
-        if (campaign == DataFileMgr.Campaigns[0])
+        ImmutableArray<string> campaignNames = new() { "TMNF", "TMN", "Stadium", "TMUF", "StarTrack", "ChaseAttack", "ChaseAttackUnreleased", "Chase" };
+        for (var i = 0; i < campaignNames.Length; i++)
         {
-            return "Canyon";
-        }
-
-        if (campaign == DataFileMgr.Campaigns[11])
-        {
-            return "Stadium";
-        }
-
-        if (campaign == DataFileMgr.Campaigns[22])
-        {
-            return "Valley";
-        }
-
-        if (campaign == DataFileMgr.Campaigns[33])
-        {
-            return "Lagoon";
-        }
-
-        if (campaign == DataFileMgr.Campaigns[44])
-        {
-            return "Platform";
+            var campaignIndex = i * CampaignSetSize;
+            if (campaignIndex < DataFileMgr.Campaigns.Count && campaign == DataFileMgr.Campaigns[campaignIndex])
+            {
+                return campaignNames[i];
+            }
         }
 
         return "";
