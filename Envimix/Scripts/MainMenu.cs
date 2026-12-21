@@ -420,6 +420,9 @@ public class MainMenu : CManiaAppTitle, IContext
                         case "PlayLocalMap":
                             PlayLocalMap(e.CustomEventData[0]);
                             break;
+                        case "ExploreLocalMap":
+                            ExploreLocalMap(e.CustomEventData[0]);
+                            break;
                         case "ViewGhost":
                             var viewGhostGroupNum = TextLib.ToInteger(e.CustomEventData[0]);
                             var viewGhostInfoNum = TextLib.ToInteger(e.CustomEventData[1]);
@@ -1103,6 +1106,16 @@ public class MainMenu : CManiaAppTitle, IContext
         PlayMapInProgress = false;
     }
 
+    private void ExploreMapInfo(CMapInfo mapInfo)
+    {
+        LoadingLayer.ManialinkPage = Loading.GetLoadingManialink(mapInfo, System.CurrentLocalDateText);
+        LoadingLayer.IsVisible = true;
+
+        Wait(() => TitleControl.IsReady);
+        Log("Exploring map: " + mapInfo.FileName);
+        TitleControl.EditNewMapFromBaseMap(mapInfo.FileName, ModNameOrUrl: "", PlayerModel: "", "EnvimixExplore.Script.txt", "Explore.Script.txt", $"<settings><setting name=\"S_OriginalMapName\" type=\"text\" value=\"{mapInfo.Name}\"/><setting name=\"S_OriginalMapUid\" type=\"text\" value=\"{mapInfo.MapUid}\"/><setting name=\"S_OriginalAuthorNickName\" type=\"text\" value=\"{mapInfo.AuthorNickName}\"/></settings>");
+    }
+
     private void ExploreMap(int mapGroupNum, int mapInfoNum)
     {
         if (DataFileMgr.Campaigns.Count == 0)
@@ -1115,14 +1128,28 @@ public class MainMenu : CManiaAppTitle, IContext
         {
             return;
         }
-        var mapInfo = campaign.MapGroups[mapGroupNum].MapInfos[mapInfoNum];
+        ExploreMapInfo(campaign.MapGroups[mapGroupNum].MapInfos[mapInfoNum]);
+    }
 
-        LoadingLayer.ManialinkPage = Loading.GetLoadingManialink(mapInfo, System.CurrentLocalDateText);
-        LoadingLayer.IsVisible = true;
+    private void ExploreLocalMap(string filePath)
+    {
+        IList<string> splitPath = TextLib.Split("\\", filePath);
+        splitPath.RemoveAt(splitPath.Count - 1);
+        var joinedPath = TextLib.Join("\\", (string[])splitPath);
 
-        Wait(() => TitleControl.IsReady);
-        Log("Exploring map: " + mapInfo.FileName);
-        TitleControl.EditNewMapFromBaseMap(mapInfo.FileName, ModNameOrUrl: "", PlayerModel: "", "EnvimixExplore.Script.txt", "Explore.Script.txt", $"<settings><setting name=\"S_OriginalMapName\" type=\"text\" value=\"{mapInfo.Name}\"/><setting name=\"S_OriginalMapUid\" type=\"text\" value=\"{mapInfo.MapUid}\"/><setting name=\"S_OriginalAuthorNickName\" type=\"text\" value=\"{mapInfo.AuthorNickName}\"/></settings>");
+        var mapInfoInList = DataFileMgr.Map_GetGameList(joinedPath, false);
+        Wait(() => !mapInfoInList.IsProcessing);
+
+        foreach (var mapInfo in mapInfoInList.MapInfos)
+        {
+            if (mapInfo.FileName == filePath)
+            {
+                ExploreMapInfo(mapInfo);
+                break;
+            }
+        }
+
+        DataFileMgr.TaskResult_Release(mapInfoInList.Id);
     }
 
     private void ViewGhost(int mapGroupNum, int mapInfoNum, string car, string ghostUrl)
