@@ -58,6 +58,7 @@ public class LocalPlayMenu : CManiaAppTitleLayer, IContext
     public bool MapListLoaded;
     public string SelectedFolderPath;
     public string SelectedFilePath;
+    public float MapNameTextSize;
 
     public string ScoreContextPrefix = "";
     public string ScoreContextSuffix = "";
@@ -276,6 +277,7 @@ public class LocalPlayMenu : CManiaAppTitleLayer, IContext
     public void Main()
     {
         FrameLocalPlayMenu.RelativePosition_V3.X = 180;
+        MapNameTextSize = LabelPanelMapName.TextSizeReal;
 
         AudioClick = Audio.CreateSound("file://Media/Sounds/Click.wav");
 
@@ -701,6 +703,17 @@ public class LocalPlayMenu : CManiaAppTitleLayer, IContext
         }
     }
 
+    // Long map names shrink to fit the panel, the clip still cuts names too long even at the smallest size
+    private void SetMapName(string name)
+    {
+        LabelPanelMapName.Value = name;
+        LabelPanelMapName.TextSizeReal = MapNameTextSize;
+        while (LabelPanelMapName.TextSizeReal > 1.5f && LabelPanelMapName.ComputeWidth(name) > LabelPanelMapName.Size.X)
+        {
+            LabelPanelMapName.TextSizeReal -= .25f;
+        }
+    }
+
     private void UpdateMapPanel()
     {
         if (SelectedFilePath == "")
@@ -721,7 +734,7 @@ public class LocalPlayMenu : CManiaAppTitleLayer, IContext
                     QuadPanelMapThumbnail.ChangeImageUrl($"file://Thumbnails/MapUid/{mapInfo.MapUid}");
                     QuadPanelMapThumbnail.Show();
                     QuadPanelMapEnvironment.ChangeImageUrl($"file://Media/Images/Environments/{mapInfo.CollectionName}{EnvironmentImageVariant}.png");
-                    LabelPanelMapName.Value = mapInfo.Name;
+                    SetMapName(mapInfo.Name);
                     LabelPanelAuthor.Value = mapInfo.AuthorNickName;
                     LabelPanelCost.Value = $"{mapInfo.CopperPrice}cc";
                     SetTimeLabel(LabelCanyonCarTime, "CanyonCar", mapInfo);
