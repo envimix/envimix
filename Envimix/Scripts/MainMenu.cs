@@ -988,7 +988,12 @@ public class MainMenu : CManiaAppTitle, IContext
     // Empty plays the map with the solo mode of the title pack and its default settings
     private string GetLocalMapSettings(CMapInfo mapInfo)
     {
-        return "";
+        // The default car stays disabled on the campaign maps, maps outside of the campaigns can be driven with it
+        if (IsCampaignMap(mapInfo.MapUid))
+        {
+            return "";
+        }
+        return "<mode_script_settings><setting name=\"S_EnableDefaultCar\" type=\"boolean\" value=\"1\"/></mode_script_settings>";
     }
 
     private void PlayLocalMap(string filePath)
