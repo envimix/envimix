@@ -18,6 +18,8 @@ public class LocalPlayMenu : CManiaAppTitleLayer, IContext
     [ManialinkControl] public required CMlLabel LabelPanelAuthor;
     [ManialinkControl] public required CMlQuad QuadPlayMap;
     [ManialinkControl] public required CMlQuad QuadPlayMapBase;
+    [ManialinkControl] public required CMlQuad QuadExploreMap;
+    [ManialinkControl] public required CMlQuad QuadExploreMapBase;
     [ManialinkControl] public required CMlQuad QuadLegacyMenu;
     [ManialinkControl] public required CMlFrame FramePanelMap;
     [ManialinkControl] public required CMlLabel LabelPanelCost;
@@ -102,6 +104,20 @@ public class LocalPlayMenu : CManiaAppTitleLayer, IContext
             if (SelectedFilePath != "")
             {
                 SendCustomEvent("PlayLocalMap", new[] { SelectedFilePath });
+            }
+        };
+
+        QuadExploreMap.MouseOver += () =>
+        {
+            Audio.PlaySoundEvent(CAudioManager.ELibSound.Focus, 1, 1);
+        };
+
+        QuadExploreMap.MouseClick += () =>
+        {
+            AudioPlayClick();
+            if (SelectedFilePath != "")
+            {
+                SendCustomEvent("ExploreLocalMap", new[] { SelectedFilePath });
             }
         };
 
@@ -697,6 +713,8 @@ public class LocalPlayMenu : CManiaAppTitleLayer, IContext
             QuadPanelMapThumbnail.Hide();
             QuadPlayMapBase.Colorize = new Vec3(0.1, 0.1, 0.1);
             QuadPlayMap.Hide();
+            QuadExploreMapBase.ModulateColor = new Vec3(0.1, 0.1, 0.1);
+            QuadExploreMap.Hide();
         }
         else
         {
@@ -723,6 +741,8 @@ public class LocalPlayMenu : CManiaAppTitleLayer, IContext
                     SetTimeLabel(LabelCoastCarTime, "CoastCar", mapInfo);
                     QuadPlayMapBase.Colorize = new Vec3(0, 1, 0);
                     QuadPlayMap.Show();
+                    QuadExploreMapBase.ModulateColor = new Vec3(0, 0.2, 0.4);
+                    QuadExploreMap.Show();
                     FramePanelMap.Show();
                     return;
                 }
