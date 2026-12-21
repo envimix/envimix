@@ -70,14 +70,14 @@
                     </frame>
                 </frame>
                 <frame pos="-150 -114.5">
-                    <quad id="QuadPlayMapBase" size="55 10.5" style="Bgs1" substyle="BgTitle" halign="center" opacity=".5" colorize="111" />
-                    <quad id="QuadPlayMap" hidden="1" size="55 10.25" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" />
-                    <label pos="0 -5.5" z-index="1" size="55 8" text="Play Map" valign="center2" textfont="RajdhaniMono" halign="center" textsize="3.5" textprefix="$t" />
+                    <quad id="QuadPlayMapBase" size="55 10" style="Bgs1" substyle="BgTitle" halign="center" opacity=".5" colorize="111" />
+                    <quad id="QuadPlayMap" hidden="1" size="55 9.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" />
+                    <label pos="0 -5.25" z-index="1" size="55 8" text="Play Map" valign="center2" textfont="RajdhaniMono" halign="center" textsize="3.5" textprefix="$t" />
                 </frame>
-                <frame pos="-150 -126">
-                    <quad id="QuadExploreMapBase" size="55 7.5" style="Bgs1InRace" substyle="BgCard" halign="center" opacity=".9" modulatecolor="111" />
-                    <quad id="QuadExploreMap" hidden="1" size="55 7.25" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="258" />
-                    <label pos="0 -3.95" z-index="1" size="55 7" text="Explore" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t" />
+                <frame pos="-150 -125.5">
+                    <quad id="QuadExploreMapBase" size="55 7" style="Bgs1InRace" substyle="BgCard" halign="center" opacity=".9" modulatecolor="111" />
+                    <quad id="QuadExploreMap" hidden="1" size="55 6.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="258" />
+                    <label pos="0 -3.7" z-index="1" size="55 6.5" text="Explore" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t" />
                 </frame>
                 <frame>
                     <frame pos="-5 -2.5">
