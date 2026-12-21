@@ -763,6 +763,10 @@ public class EditorsMenu : CManiaAppTitleLayer, IContext
     // Distribution branches return here the score context the records of the car on the map are stored in
     private string GetScoreContext(CMapInfo mapInfo, string car)
     {
+        if (IsDefaultCar(mapInfo, car))
+        {
+            return $"{ScoreContextPrefix}{ScoreContextSuffix}";
+        }
         return $"{ScoreContextPrefix}{car}{ScoreContextSuffix}";
     }
 

@@ -644,6 +644,10 @@ public class EnvimixSolo : Envimix
     // Distribution branches return here the score context the records of the car on this map are stored in
     private string GetScoreContext(string car)
     {
+        if (MapPlayerModelName == car)
+        {
+            return $"{ScoreContextPrefix}{ScoreContextSuffix}";
+        }
         return $"{ScoreContextPrefix}{car}{ScoreContextSuffix}";
     }
 
@@ -748,7 +752,7 @@ public class EnvimixSolo : Envimix
     // Distribution branches return false here when completing a different car must not unlock a disabled default car
     private bool IsDefaultCarUnlockable()
     {
-        return false;
+        return true;
     }
 
     private string GetDisabledCarMessage()

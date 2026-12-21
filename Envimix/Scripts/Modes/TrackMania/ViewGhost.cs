@@ -62,6 +62,10 @@ public class ViewGhost : CTmMode, IContext
     // Distribution branches return here the score context the records of the car on this map are stored in
     private string GetScoreContext(string car)
     {
+        if (MapPlayerModelName == car)
+        {
+            return $"{ScoreContextPrefix}{ScoreContextSuffix}";
+        }
         return $"{ScoreContextPrefix}{car}{ScoreContextSuffix}";
     }
 

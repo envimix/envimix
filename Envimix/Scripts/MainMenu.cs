@@ -244,7 +244,7 @@ public class MainMenu : CManiaAppTitle, IContext
     public string ScoreContextPrefix = "";
     public string ScoreContextSuffix = "";
     // Campaigns come in sets of one campaign per score context: the map's default car, if the distribution offers it, and every car
-    public int CampaignSetSize = 10;
+    public int CampaignSetSize = 12;
 
     public ImmutableArray<string> Cars;
 
@@ -1238,6 +1238,10 @@ public class MainMenu : CManiaAppTitle, IContext
     // Distribution branches return here the score context the records of the car on the map are stored in
     private string GetScoreContext(CMapInfo mapInfo, string car)
     {
+        if (IsDefaultCar(mapInfo, car))
+        {
+            return $"{ScoreContextPrefix}{ScoreContextSuffix}";
+        }
         return $"{ScoreContextPrefix}{car}{ScoreContextSuffix}";
     }
 
@@ -1411,12 +1415,8 @@ public class MainMenu : CManiaAppTitle, IContext
                 {
                     foreach (var car in Cars)
                     {
-                        if (IsDefaultCar(mapInfo, car))
-                        {
-                            continue;
-                        }
-
                         var scoreContext = GetScoreContext(mapInfo, car);
+                        var isDefaultCar = IsDefaultCar(mapInfo, car);
 
                         var pbTime = ScoreMgr.Map_GetRecord(null, mapInfo.MapUid, scoreContext);
 
@@ -1502,7 +1502,7 @@ public class MainMenu : CManiaAppTitle, IContext
                         }
                         releasedAt = GetActivityPointsReleasedAt(car, releasedAt);
 
-                        if (validationLogin == LocalUser.Login && validationTimestampInSeconds != "" && releasedAt != "")
+                        if (!isDefaultCar && validationLogin == LocalUser.Login && validationTimestampInSeconds != "" && releasedAt != "")
                         {
                             var campaignReleaseTimestampInSeconds = releasedAt;
                             var validationAge = TimeLib.GetDelta(validationTimestampInSeconds, campaignReleaseTimestampInSeconds);
