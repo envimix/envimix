@@ -20,18 +20,18 @@
     </framemodel>
     <frame id="FrameCategory">
         <frame pos="-110 75">
-            <quad size="59 8" style="Bgs1" substyle="BgCardList" halign="center" modulatecolor="258" opacity=".9" />
-            <quad size="59 7.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="5AF" id="QuadEnvimixLeaderboards" styleselected="1" />
+            <quad size="59 8" style="Bgs1InRace" substyle="BgCardList" halign="center" modulatecolor="258" opacity=".9" />
+            <quad size="59 7.75" style="Bgs1InRace" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="5AF" id="QuadEnvimixLeaderboards" styleselected="1" />
             <label pos="0 -4.25" z-index="1" size="55 8" text="Envimix leaderboards" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t" />
         </frame>
         <frame pos="-50 75">
-            <quad size="59 8" style="Bgs1" substyle="BgCardList" halign="center" modulatecolor="258" opacity=".9" />
-            <quad size="59 7.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="5AF" id="QuadDefaultCarLeaderboards" />
+            <quad size="59 8" style="Bgs1InRace" substyle="BgCardList" halign="center" modulatecolor="258" opacity=".9" />
+            <quad size="59 7.75" style="Bgs1InRace" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="5AF" id="QuadDefaultCarLeaderboards" />
             <label pos="0 -4.25" z-index="1" size="55 8" text="Default Car leaderboards" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t" />
         </frame>
         <frame pos="10 75">
-            <quad size="59 8" style="Bgs1" substyle="BgCardList" halign="center" modulatecolor="258" opacity=".9" />
-            <quad size="59 7.75" style="Bgs1" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="5AF" id="QuadGlobalLeaderboards" />
+            <quad size="59 8" style="Bgs1InRace" substyle="BgCardList" halign="center" modulatecolor="258" opacity=".9" />
+            <quad size="59 7.75" style="Bgs1InRace" substyle="BgCardInventoryItem" scriptevents="1" opacity=".75" halign="center" pos="0 -0.125" colorize="5AF" id="QuadGlobalLeaderboards" />
             <label pos="0 -4.25" z-index="1" size="55 8" text="Global leaderboards" valign="center2" textfont="RajdhaniMono" halign="center" textsize="2" textprefix="$t" />
         </frame>
     </frame>
