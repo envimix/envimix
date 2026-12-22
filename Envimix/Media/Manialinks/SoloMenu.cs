@@ -276,6 +276,12 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         return $"Campaign{index + 1}";
     }
 
+    // The Stadium campaign can't be driven with the default car, same as in EnvimixSolo. Every shown map belongs to the selected campaign
+    private bool IsCarAvailable(CMapInfo map, string car)
+    {
+        return CampaignKey(CampaignIndex) != "Stadium" || !IsDefaultCar(map, car);
+    }
+
     private void PlayClickSound()
     {
         AudioClick.Stop();
@@ -896,9 +902,12 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         var rank = (FrameRanks.Controls[column] as CMlLabel)!;
         var pb = (board.GetFirstChild("LabelPersonalBest") as CMlLabel)!;
         var hasMap = map is not null;
+        var available = hasMap && IsCarAvailable(map!, car);
         heading.SetText(car);
         heading.TextColor = new Vec3(1, 1, 1);
         validation.Visible = hasMap;
+        rank.Visible = !hasMap || available;
+        pb.Parent.Visible = !hasMap || available;
         pb.DataAttributeSet("Car", car);
         pb.DataAttributeSet("Time", "-1");
         pb.DataAttributeSet("GhostUrl", "");
@@ -907,6 +916,13 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
 
         if (map is null)
         {
+            return;
+        }
+
+        if (!available)
+        {
+            heading.TextColor = new Vec3(.65f, .65f, .65f);
+            SetValidation(validation, "$888default car disabled", "", "");
             return;
         }
 
@@ -1008,21 +1024,28 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             star.Hide();
             if (map is not null)
             {
-                if (TitleCombinations.ContainsKey(map.MapUid) && TitleCombinations[map.MapUid].ContainsKey(combinationKey))
+                if (!IsCarAvailable(map, car))
                 {
-                    var combination = TitleCombinations[map.MapUid][combinationKey];
-                    difficulty.Ratio = MathLib.Max(0f, combination.D);
-                    quality.Ratio = MathLib.Max(0f, combination.Q);
+                    color = new Vec3(.55f, .55f, .55f);
                 }
-                // the default car is validated by the map author, so a missing validation is only marked for envimix cars
-                else if (TitleCombinations.Count > 0 && !IsDefaultCar(map, car))
+                else
                 {
-                    color = new Vec3(1, 0, 0);
-                }
-                if (TitleStars.ContainsKey(map.MapUid) && TitleStars[map.MapUid].ContainsKey(starKey))
-                {
-                    star.DataAttributeSet("Login", TitleStars[map.MapUid][starKey]);
-                    star.Show();
+                    if (TitleCombinations.ContainsKey(map.MapUid) && TitleCombinations[map.MapUid].ContainsKey(combinationKey))
+                    {
+                        var combination = TitleCombinations[map.MapUid][combinationKey];
+                        difficulty.Ratio = MathLib.Max(0f, combination.D);
+                        quality.Ratio = MathLib.Max(0f, combination.Q);
+                    }
+                    // the default car is validated by the map author, so a missing validation is only marked for envimix cars
+                    else if (TitleCombinations.Count > 0 && !IsDefaultCar(map, car))
+                    {
+                        color = new Vec3(1, 0, 0);
+                    }
+                    if (TitleStars.ContainsKey(map.MapUid) && TitleStars[map.MapUid].ContainsKey(starKey))
+                    {
+                        star.DataAttributeSet("Login", TitleStars[map.MapUid][starKey]);
+                        star.Show();
+                    }
                 }
             }
 
@@ -1039,8 +1062,9 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         var status = (board.GetFirstChild("LabelStatus") as CMlLabel)!;
         var loader = board.GetFirstChild("QuadLoadingLeaderboard");
         var map = SelectedMap;
+        var unavailable = map is not null && !IsCarAvailable(map, car);
         var key = "";
-        if (map is not null && MapConfirmedAt != -1)
+        if (map is not null && !unavailable && MapConfirmedAt != -1)
         {
             key = LeaderboardKey(map, car, LeaderboardZone);
         }
@@ -1055,7 +1079,11 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         {
             viewport.ScrollMax.Y = 0;
             viewport.ScrollOffset.Y = 0;
-            if (map is null || MapConfirmedAt == -1)
+            if (unavailable)
+            {
+                status.SetText("");
+            }
+            else if (map is null || MapConfirmedAt == -1)
             {
                 status.SetText("...confirm map to load...");
             }
@@ -1196,6 +1224,11 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         for (var column = 0; column < columnCount; column++)
         {
             var car = CarAtColumn(column);
+            if (!IsCarAvailable(map, car))
+            {
+                continue;
+            }
+
             var key = LeaderboardKey(map, car, LeaderboardZone);
             if (!LeaderboardRequestedAt.ContainsKey(key) || Now - LeaderboardRequestedAt[key] >= 60000)
             {
@@ -1596,7 +1629,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         var car = control.DataAttributeGet("Car");
         var ghostUrl = control.DataAttributeGet("GhostUrl");
         var personalBest = control.ControlId == "LabelPersonalBest";
-        if (car == ""
+        if (car == "" || !IsCarAvailable(SelectedMap, car)
             || (personalBest && control.DataAttributeGet("Time") == "-1")
             || (!personalBest && ghostUrl == ""))
         {

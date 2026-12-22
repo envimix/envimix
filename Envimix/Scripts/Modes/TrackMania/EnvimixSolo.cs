@@ -159,6 +159,37 @@ public class EnvimixSolo : Envimix
         EndscreenRecordsResponseErrorCode = 0;
     }
 
+    // Distribution branches return true here for the campaigns that don't let players drive the default car, matching DefaultCarEnabled of the campaigns in the webapi
+    // Maps outside of these campaigns can always be driven with it
+    private bool IsDefaultCarDisabledInCampaign(int campaignIndex)
+    {
+        // campaigns come in sets of 12, one campaign per score context, and Stadium is the third set like in GetCampaignName of MainMenu
+        return campaignIndex == 2 * 12;
+    }
+
+    private bool IsDefaultCarDisabledOnMap()
+    {
+        for (var i = 0; i < DataFileMgr.Campaigns.Count; i++)
+        {
+            if (!IsDefaultCarDisabledInCampaign(i))
+            {
+                continue;
+            }
+
+            foreach (var mapGroup in DataFileMgr.Campaigns[i].MapGroups)
+            {
+                foreach (var mapInfo in mapGroup.MapInfos)
+                {
+                    if (mapInfo.MapUid == Map.MapInfo.MapUid)
+                    {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
     public override void OnMapLoad()
     {
         Wait(() => Players.Count > 0); // Sync the player, as it's not available right after map load
@@ -167,6 +198,11 @@ public class EnvimixSolo : Envimix
 
         // the netwrite list outlives a script restart, so ghosts from the previous run must not stay in it
         UpdateTargetGhosts();
+
+        // the map decides here instead of the setting, so it doesn't matter if it was opened from a campaign, local play or a link
+        // explore runs on a copy of the map with a different uid, so it always has the default car
+        DisableDefaultCarOnMap = IsDefaultCarDisabledOnMap();
+        OverrideEnableDefaultCar = !DisableDefaultCarOnMap;
 
         PrespawnEnvimixPlayers();
 
@@ -435,7 +471,7 @@ public class EnvimixSolo : Envimix
                     var key = $"{car}_0_{GetLaps()}";
                     var pbTime = ScoreMgr.Map_GetRecord(null, Map.MapInfo.MapUid, scoreContext);
 
-                    if (!EnableDefaultCar && IsDefaultCarUnlockable() && pbTime != -1 && MapPlayerModelName != car)
+                    if (!IsDefaultCarEnabled() && IsDefaultCarUnlockable() && pbTime != -1 && MapPlayerModelName != car)
                     {
                         OverrideEnableDefaultCar = true;
                     }
@@ -752,7 +788,7 @@ public class EnvimixSolo : Envimix
     // Distribution branches return false here when completing a different car must not unlock a disabled default car
     private bool IsDefaultCarUnlockable()
     {
-        return true;
+        return false;
     }
 
     private string GetDisabledCarMessage()
