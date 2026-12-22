@@ -1262,7 +1262,7 @@ public class MainMenu : CManiaAppTitle, IContext
     // The names match the campaign keys of the solo menu, in the order of the title pack's campaign sets
     private string GetCampaignName(CCampaign campaign)
     {
-        ImmutableArray<string> campaignNames = new() { "TMNF", "TMN", "Stadium", "TMUF", "StarTrack", "ChaseAttack", "ChaseAttackUnreleased", "Chase" };
+        ImmutableArray<string> campaignNames = new() { "TMNF", "TMN", "Stadium", "TMUF", "StarTrack", "ChaseAttack", "Chase" };
         for (var i = 0; i < campaignNames.Length; i++)
         {
             var campaignIndex = i * CampaignSetSize;

@@ -7,7 +7,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
     // Every campaign comes with one score context per car, plus the empty one of the default car
     private const int CampaignSetSize = 12;
     // Every campaign counts towards the completion
-    private const int CompletionCampaignCount = 8;
+    private const int CompletionCampaignCount = 7;
     private const int Columns = 5;
     private const int ViewportHeight = 115;
     private const int GroupBarHeight = 11;
@@ -1946,8 +1946,8 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         FunnyCars = new() { "HighlandCar", "DumpsterCar", "ToasterCar", "FunnyCar" };
         PickFunnyCar();
         // In the order of the campaign sets of the title pack
-        CampaignKeys = new() { "TMNF", "TMN", "Stadium", "TMUF", "StarTrack", "ChaseAttack", "ChaseAttackUnreleased", "Chase" };
-        CampaignNames = new() { "Nations Forever", "Nations ESWC", "Stadium", "United Forever", "Star Track", "Chase Attack", "Chase Attack Unreleased", "Chase" };
+        CampaignKeys = new() { "TMNF", "TMN", "Stadium", "TMUF", "StarTrack", "ChaseAttack", "Chase" };
+        CampaignNames = new() { "Nations Forever", "Nations ESWC", "Stadium", "United Forever", "Star Track", "Chase Attack", "Chase" };
 
         FrameCampaignOverview.RelativePosition_V3.Y = -50;
         FrameMapOverview.RelativePosition_V3.Y = 10;
