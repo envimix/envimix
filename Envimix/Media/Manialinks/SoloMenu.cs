@@ -15,6 +15,8 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
     private const float CampaignListHeight = 70f;
     private const float CampaignEntryHeight = 10f;
     private const string ScoreContextSuffix = "";
+    // One in this many campaign switches shows the TM2020 thumbnails
+    private const int TM2020ThumbnailOdds = 50;
 
     public struct STitleUserInfo
     {
@@ -131,6 +133,9 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
     public ImmutableArray<string> CampaignNames;
     public ImmutableArray<string> GroupNames;
     public ImmutableArray<Vec3> GroupColors;
+    // maps of the campaigns with TM2020 thumbnails that don't have one themselves
+    public ImmutableArray<string> MapUidsWithoutTM2020Thumbnail;
+    public bool ShowTM2020Thumbnails;
     public IList<SGridRow> Rows;
     public CCampaign? Campaign;
     public CMapInfo? SelectedMap;
@@ -553,6 +558,29 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         return completed && anyValidated;
     }
 
+    // The TM2020 thumbnails come from the campaigns of the Nations Converter club, https://trackmania.io/#/clubs/21571
+    // They are named after the UID of the map in this title pack, not of its TM2020 version
+    private bool HasTM2020Thumbnail(CMapInfo map)
+    {
+        var campaignKey = CampaignKey(CampaignIndex);
+        if (campaignKey != "TMNF" && campaignKey != "Stadium" && campaignKey != "TMUF" && campaignKey != "StarTrack")
+        {
+            return false;
+        }
+
+        return !MapUidsWithoutTM2020Thumbnail.Contains(map.MapUid);
+    }
+
+    private string GetThumbnailUrl(CMapInfo map)
+    {
+        if (ShowTM2020Thumbnails && HasTM2020Thumbnail(map))
+        {
+            return $"file://Media/Images/Thumbnails/TM2020/{map.MapUid}.jpg";
+        }
+
+        return $"file://Thumbnails/MapUid/{map.MapUid}";
+    }
+
     private void DrawMapTile(CMlFrame tile, CMlFrame selector, CMapInfo map, int row, int column)
     {
         var button = (selector.GetFirstChild("QuadMapButton") as CMlQuad)!;
@@ -567,7 +595,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         MapTileArtwork[button] = tile;
         var rowText = row.ToString();
         var columnText = column.ToString();
-        var thumbnailUrl = $"file://Thumbnails/MapUid/{map.MapUid}";
+        var thumbnailUrl = GetThumbnailUrl(map);
         if (button.DataAttributeGet("Row") != rowText || button.DataAttributeGet("Column") != columnText || thumbnail.ImageUrl != thumbnailUrl)
         {
             AnimMgr.Flush(tile);
@@ -1447,6 +1475,19 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         UpdateMapOverview(true);
     }
 
+    // Every switch to another campaign has a small chance to show its maps as they look in TM2020, until the next switch
+    // Selecting the current campaign again does nothing, so the chance can't be rolled by clicking it repeatedly
+    private void SwitchCampaign(int index)
+    {
+        if (index == CampaignIndex)
+        {
+            return;
+        }
+
+        ShowTM2020Thumbnails = MathLib.Rand(0, TM2020ThumbnailOdds - 1) == 0;
+        SelectCampaign(index);
+    }
+
     // Records driven in a played map make its known online PBs outdated, so they are forgotten and requested again
     private void ForgetOnlinePersonalBests()
     {
@@ -1564,7 +1605,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                     }
                     else if (SidebarFocus != CampaignIndex)
                     {
-                        SelectCampaign(SidebarFocus);
+                        SwitchCampaign(SidebarFocus);
                     }
                     break;
             }
@@ -1795,7 +1836,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                 if (index != CampaignIndex)
                 {
                     PlayClickSound();
-                    SelectCampaign(index);
+                    SwitchCampaign(index);
                 }
                 UpdateCampaignList();
             }
@@ -1969,6 +2010,14 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         // In the order of the campaign sets of the title pack
         CampaignKeys = new() { "TMNF", "TMN", "Stadium", "TMUF", "StarTrack", "ChaseAttack", "Chase" };
         CampaignNames = new() { "Nations Forever", "Nations ESWC", "Stadium", "United Forever", "Star Track", "Chase Attack", "Chase" };
+        MapUidsWithoutTM2020Thumbnail = new()
+        {
+            // Stadium D04, its TM2020 thumbnail is black
+            "xLYDVI_FrllO8kdYmUNNWNvFDr0",
+            // the United group of United Forever, its maps only share their names with the TM2020 ones
+            "lJ2JoZIDgByhcYENcmQBL0WWHb2", "vhnTq3xdPV0KeW4sl9bczrOLPx8", "ZKiqKZrmVgvp0WeLe5Rc31cw7Df",
+            "oz7SH9qNSHerF8FFlurFw0QDxqf", "VcIHbyJ5nQRuFDhXOp7hrXtJyF8"
+        };
 
         FrameCampaignOverview.RelativePosition_V3.Y = -50;
         FrameMapOverview.RelativePosition_V3.Y = 10;
