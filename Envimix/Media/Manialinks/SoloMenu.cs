@@ -660,7 +660,14 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                 {
                     accent.ModulateColor = GroupColors[row.GroupIndex];
                 }
-                mapCount.SetText($"{group.MapInfos.Count} maps");
+                if (group.MapInfos.Count == 1)
+                {
+                    mapCount.SetText("1 map");
+                }
+                else
+                {
+                    mapCount.SetText($"{group.MapInfos.Count} maps");
+                }
             }
             else
             {
@@ -1386,7 +1393,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
 
         if (campaignKey == "TMUF")
         {
-            return new() { "White", "Green", "Blue", "Red", "Black", "Forever" };
+            return new() { "White", "Green", "Blue", "Red", "Black", "United" };
         }
 
         if (campaignKey == "TMN")
