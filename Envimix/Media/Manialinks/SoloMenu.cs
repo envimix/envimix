@@ -1168,8 +1168,8 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         {
             LabelSelectedMapName.SetText(map.Name);
             LabelSelectedMapName.TextSizeReal = 9;
-            // Fit the name a bit narrower than the Play button below it
-            ShrinkLabelText(LabelSelectedMapName, map.Name, "$o", (float)QuadPlay.Size.X - 4f);
+            // Fit the name narrower than the Play button below it, with a margin of 5 on each side
+            ShrinkLabelText(LabelSelectedMapName, map.Name, "$o", (float)QuadPlay.Size.X - 10f);
             // The label is top aligned, so move a shrunk name down to keep it centered on the full size text
             // (Envimix Turbo moves its size 3 names down by 3 from the size 9 position).
             LabelSelectedMapName.RelativePosition_V3.Y = -(9f - LabelSelectedMapName.TextSizeReal) / 2f;
