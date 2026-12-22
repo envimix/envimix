@@ -204,6 +204,10 @@ public class MainMenu : CManiaAppTitle, IContext
     [Local(LocalFor.LocalUser)] public string EnvimixTurboUserTokenError { get; set; } = "";
     public int ManiaPlanetAuthReceivedAt = -1;
 
+    // when the title pack releases (Unix seconds), empty until the release info is received, shown by the release countdown
+    [Local(LocalFor.LocalUser)] public string TitleRelease { get; set; } = "";
+    // the server reveals the key on release, the title pack stays locked without it
+    [Local(LocalFor.LocalUser)] public string TitleKey { get; set; } = "";
     [Local(LocalFor.LocalUser)] public Dictionary<string, string> CampaignsReleasedAt { get; set; }
     // true only after the release info request succeeds and its response is parsed
     [Local(LocalFor.LocalUser)] public bool CampaignsReleaseChecked { get; set; }
@@ -220,6 +224,7 @@ public class MainMenu : CManiaAppTitle, IContext
 
     [Local(LocalFor.LocalUser)] public bool IntroEnded { get; set; }
 
+    public CUILayer ReleaseLayer;
     public CUILayer MainMenuLayer;
     public CUILayer SoloMenuLayer;
     public CUILayer LoadingLayer;
@@ -252,6 +257,9 @@ public class MainMenu : CManiaAppTitle, IContext
 
     public const int OfflineHttpCode = 10006;
 
+    // The title pack unlocks once the server reveals this key, it has to be set to the same value there
+    public const string ExpectedTitleKey = "ICiXc0l-v4jwygNxrn5LftccMectIs_tXIcxQuhDTcg";
+
     public void Main()
     {        
         CampaignsReleaseChecked = false;
@@ -275,6 +283,8 @@ public class MainMenu : CManiaAppTitle, IContext
         var introLayer = UILayerCreate();
         introLayer.ManialinkPage = "file://Media/Manialinks/Intro.xml";
 
+        WaitForRelease();
+
         MainMenuLayer = UILayerCreate();
         MainMenuLayer.ManialinkPage = "file://Media/Manialinks/MainMenu.xml";
 
@@ -295,6 +305,13 @@ public class MainMenu : CManiaAppTitle, IContext
 
         EditorsMenuLayer = UILayerCreate();
         EditorsMenuLayer.ManialinkPage = "file://Media/Manialinks/EditorsMenu.xml";
+
+        if (ManiaPlanetAuthReceivedAt != -1)
+        {
+            // the token came during the release countdown, the online menu gets it once its script runs
+            Yield();
+            LayerCustomEvent(OnlinePlayMenuLayer, "Authenticate", new[] { ManiaPlanetAuthenticationToken });
+        }
 
         RequestTotd();
         RequestTitleRelease();
@@ -723,7 +740,11 @@ public class MainMenu : CManiaAppTitle, IContext
                 Log("ManiaPlanet authentication token received.");
                 ManiaPlanetAuthenticationToken = Authentication_Token;
                 ManiaPlanetAuthReceivedAt = Now;
-                LayerCustomEvent(OnlinePlayMenuLayer, "Authenticate", new[] { ManiaPlanetAuthenticationToken });
+                // the menus don't exist yet during the release countdown
+                if (OnlinePlayMenuLayer is not null)
+                {
+                    LayerCustomEvent(OnlinePlayMenuLayer, "Authenticate", new[] { ManiaPlanetAuthenticationToken });
+                }
                 RequestUserToken();
             }
             else
@@ -839,6 +860,113 @@ public class MainMenu : CManiaAppTitle, IContext
             Log("Running user token refresh...");
             ResetUserTokenState();
             RequestUserToken();
+        }
+    }
+
+    // Keeps the release countdown on the screen instead of the menus until the title pack releases and the server reveals its key
+    // Users who can access unreleased content skip it as soon as their user token is received
+    // A release seen once is remembered, so the title pack stays playable offline and doesn't wait for the server anymore
+    private void WaitForRelease()
+    {
+        var persistent_EnvimixNationsReleased = Persistent<bool>.For(LocalUser);
+        if (persistent_EnvimixNationsReleased.Get())
+        {
+            return;
+        }
+
+        ReleaseLayer = UILayerCreate();
+        ReleaseLayer.ManialinkPage = "file://Media/Manialinks/Release.xml";
+
+        TitleRelease = "";
+        TitleKey = "";
+        var requestedAt = -1;
+        var waitTime = 0;
+        var countdownShown = false;
+        var releaseDatePassed = false;
+        var released = false;
+
+        while (!released && !EnvimixTurboUserCanAccessUnreleased)
+        {
+            if (requestedAt == -1 || Now - requestedAt >= waitTime)
+            {
+                var headers = "";
+                if (EnvimixTurboUserToken != "")
+                {
+                    headers = $"Authorization: Bearer {EnvimixTurboUserToken}";
+                }
+
+                // the release date can change, so it's requested again every 30 seconds
+                var releaseRequest = Http.CreateGet($"{EnvimixWebAPI}/titles/{LoadedTitle.TitleId}/release", false, headers);
+                Wait(() => releaseRequest.IsCompleted);
+                requestedAt = Now;
+                waitTime = 30000;
+
+                if (releaseRequest.StatusCode == 200)
+                {
+                    STitleReleaseInfo releaseInfo = new();
+                    if (!releaseInfo.FromJson(releaseRequest.Result))
+                    {
+                        Log("Title release info JSON not parsed entirely, there could be some problems.");
+                    }
+                    TitleRelease = releaseInfo.ReleasedAt;
+                    TitleKey = releaseInfo.Key;
+                }
+                else
+                {
+                    Log($"Title release info request failed ({releaseRequest.StatusCode}). Retry in 10 seconds. You can press ESC to escape.");
+                    waitTime = 10000;
+                }
+                Http.Destroy(releaseRequest);
+            }
+
+            var wasReleaseDatePassed = releaseDatePassed;
+            releaseDatePassed = TitleRelease != "" && TimeLib.Compare(TimeLib.GetCurrent(), TitleRelease) >= 0;
+            released = releaseDatePassed && TitleKey == ExpectedTitleKey;
+
+            if (releaseDatePassed && !released)
+            {
+                if (!wasReleaseDatePassed)
+                {
+                    Log("Release date reached, waiting for the title key...");
+                }
+                // the key is expected anytime now, failed requests keep their longer wait
+                if (waitTime == 30000)
+                {
+                    waitTime = 2000;
+                }
+            }
+
+            if (!released)
+            {
+                if (!countdownShown && IntroEnded)
+                {
+                    LayerCustomEvent(ReleaseLayer, "Show", new[] { "" });
+                    countdownShown = true;
+                }
+                CheckToken();
+                Yield();
+            }
+        }
+
+        if (released)
+        {
+            Log("Title has been released!");
+            persistent_EnvimixNationsReleased.Set(true);
+        }
+        else
+        {
+            // not remembered, the access to unreleased content can be taken away
+            Log("Skipping the release countdown, the user can access unreleased content.");
+        }
+
+        if (countdownShown)
+        {
+            if (released)
+            {
+                // leaves the message of the finished countdown on the screen for a moment
+                Sleep(2000);
+            }
+            LayerCustomEvent(ReleaseLayer, "Hide", new[] { "" });
         }
     }
 
