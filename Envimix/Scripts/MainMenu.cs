@@ -1613,6 +1613,15 @@ public class MainMenu : CManiaAppTitle, IContext
         globalCombinationCompletion.Set(stats.GlobalCombinationCompletion);
 
         LayerCustomEvent(LeaderboardsLayer, "CompletionStats", new[] { stats.EnvimixCompletionPercentage.ToString(), stats.DefaultCarCompletionPercentage.ToString(), stats.GlobalCompletionPercentage.ToString(), stats.EnvimixCompletionPercentages.ToJson(), stats.DefaultCarCompletionPercentages.ToJson(), stats.GlobalCompletionPercentages.ToJson() });
+
+        foreach (var playerCompletion in stats.EnvimixCompletion)
+        {
+            if (playerCompletion.L == LocalUser.Login)
+            {
+                LayerCustomEvent(SoloMenuLayer, "Completion", new[] { (playerCompletion.S * 100).ToString() });
+                break;
+            }
+        }
     }
 
     private void ProcessTitleSkillpointStats(STitleSkillpointStats stats)
