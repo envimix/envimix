@@ -174,6 +174,9 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
     public int ExpectedSkillpoints;
     public int ExpectedActivityPoints;
     public float ExpectedCompletionPercentage;
+    // completion from the records on this computer, and from the player's online records once the stats are received
+    public float LocalCompletionPercentage;
+    public float OnlineCompletionPercentage;
 
     public string ScoreContextPrefix = "";
 
@@ -251,6 +254,13 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
 
     public CHttpRequest? SuperMedalsRequest;
     public Dictionary<string, SSuperMedals> SuperMedals;
+
+    // The local records can be missing those driven on other computers, and the online ones those driven offline, so the higher completion counts
+    private void RefreshCompletion()
+    {
+        ExpectedCompletionPercentage = MathLib.Max(LocalCompletionPercentage, OnlineCompletionPercentage);
+        StatsLocalAt = Now;
+    }
 
     public SoloMenu()
     {
@@ -412,6 +422,10 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                     }
                     SetupCampaign(false, false);
                     UpdateWorldUnlocks(0);
+                    break;
+                case "Completion":
+                    OnlineCompletionPercentage = TextLib.ToReal(data[0]);
+                    RefreshCompletion();
                     break;
                 case "Skillpoints":
                     ExpectedSkillpoints = TextLib.ToInteger(data[0]);
@@ -3455,15 +3469,15 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
 
             if (totalEnvimixCount == 0)
             {
-                ExpectedCompletionPercentage = 0;
+                LocalCompletionPercentage = 0;
             }
             else
             {
-                ExpectedCompletionPercentage = finishedEnvimixCount * 1f / totalEnvimixCount * 100;
+                LocalCompletionPercentage = finishedEnvimixCount * 1f / totalEnvimixCount * 100;
             }
 
             StatsAt = Now;
-            StatsLocalAt = Now;
+            RefreshCompletion();
         }
 
         if (StatsLocalAt != -1)
