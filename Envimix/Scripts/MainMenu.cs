@@ -955,32 +955,6 @@ public class MainMenu : CManiaAppTitle, IContext
         PlayMap(campaign, mapInfo);
     }
 
-    // Whether the map belongs to any campaign of the title pack, even when it's opened from local play
-    private bool IsCampaignMap(string mapUid)
-    {
-        foreach (var campaign in DataFileMgr.Campaigns)
-        {
-            foreach (var mapGroup in campaign.MapGroups)
-            {
-                foreach (var mapInfo in mapGroup.MapInfos)
-                {
-                    if (mapInfo.MapUid == mapUid)
-                    {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
-    }
-
-    // Distribution branches return here the mode script settings a local map is played with, such as enabling the default car on maps outside of the campaigns (IsCampaignMap)
-    // Empty plays the map with the solo mode of the title pack and its default settings
-    private string GetLocalMapSettings(CMapInfo mapInfo)
-    {
-        return "";
-    }
-
     private void PlayLocalMap(string filePath)
     {
         if (PlayMapInProgress)
@@ -997,17 +971,12 @@ public class MainMenu : CManiaAppTitle, IContext
         var mapInfoInList = DataFileMgr.Map_GetGameList(joinedPath, false);
         Wait(() => !mapInfoInList.IsProcessing);
 
-        var settings = "";
-
         foreach (var mapInfo in mapInfoInList.MapInfos)
         {
             if (mapInfo.FileName == filePath)
             {
                 LoadingLayer.ManialinkPage = Loading.GetLoadingManialink(mapInfo, System.CurrentLocalDateText);
                 LoadingLayer.IsVisible = true;
-
-                // read before the release, which can free the map info
-                settings = GetLocalMapSettings(mapInfo);
 
                 DataFileMgr.TaskResult_Release(mapInfoInList.Id);
                 break;
@@ -1016,15 +985,7 @@ public class MainMenu : CManiaAppTitle, IContext
 
         if (TitleControl.IsReady)
         {
-            if (settings == "")
-            {
-                TitleControl.PlayMap(filePath, "", "");
-            }
-            else
-            {
-                // the settings need the mode named, it's the same solo mode the title pack plays local maps with
-                TitleControl.PlayMap(filePath, "Modes/TrackMania/EnvimixSolo.Script.txt", settings);
-            }
+            TitleControl.PlayMap(filePath, "", "");
         }
 
         PlayMapInProgress = false;
