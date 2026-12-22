@@ -251,6 +251,7 @@ public class Menu : CTmMlScriptIngame, IContext
     [Netwrite(NetFor.UI)] public IList<string> LocalReplayFiles { get; set; }
     [Netread] public bool EnableDefaultCar { get; set; }
     [Netread] public bool OverrideEnableDefaultCar { get; set; }
+    [Netread] public bool DisableDefaultCarOnMap { get; set; }
     [Netread] public string MapPlayerModelName { get; set; }
     [Netread] public int CutOffTimeLimit { get; set; }
     [Netread] public ImmutableArray<string> DisplayedCars { get; set; }
@@ -623,6 +624,12 @@ public class Menu : CTmMlScriptIngame, IContext
         return car == MapPlayerModelName;
     }
 
+    // Same as in the mode
+    private bool IsDefaultCarEnabled()
+    {
+        return OverrideEnableDefaultCar || (EnableDefaultCar && !DisableDefaultCarOnMap);
+    }
+
     private void UpdateVehicles()
     {
         for (var i = 0; i < FrameInnerVehicles.Controls.Count; i++)
@@ -655,7 +662,7 @@ public class Menu : CTmMlScriptIngame, IContext
                 continue;
             }
 
-            if (EnableDefaultCar || OverrideEnableDefaultCar)
+            if (IsDefaultCarEnabled())
             {
                 labelVehicle.Opacity = 1;
                 labelDefault.Opacity = 1;
@@ -2275,7 +2282,7 @@ public class Menu : CTmMlScriptIngame, IContext
             FrameButtonAdvancedOptions.RelativePosition_V3.Y = 10;
         }
 
-        PreviousEnableDefaultCar = EnableDefaultCar || OverrideEnableDefaultCar;
+        PreviousEnableDefaultCar = IsDefaultCarEnabled();
 
         FrameButtonSpectator.DataAttributeSet("checked", IsSpectatorClient.ToString());
 
@@ -2435,7 +2442,7 @@ public class Menu : CTmMlScriptIngame, IContext
         var car = Netread<string>.For(GetPlayer());
 
         // The default car has no leaderboard to show while it can't be driven
-        var leaderboardUnavailable = IsDefaultCar(car.Get()) && !EnableDefaultCar && !OverrideEnableDefaultCar;
+        var leaderboardUnavailable = IsDefaultCar(car.Get()) && !IsDefaultCarEnabled();
         FrameLeaderboard.Visible = !leaderboardUnavailable;
         LabelLeaderboardUnavailable.Visible = leaderboardUnavailable;
 
@@ -2550,10 +2557,10 @@ public class Menu : CTmMlScriptIngame, IContext
             LabelArrow.TextColor = new Vec3(1, 1, 1);
         }
 
-        if ((EnableDefaultCar || OverrideEnableDefaultCar) != PreviousEnableDefaultCar)
+        if (IsDefaultCarEnabled() != PreviousEnableDefaultCar)
         {
             UpdateVehicles();
-            PreviousEnableDefaultCar = EnableDefaultCar || OverrideEnableDefaultCar;
+            PreviousEnableDefaultCar = IsDefaultCarEnabled();
         }
 
         /*if(UI.UISequence != PreviousUISequence) {

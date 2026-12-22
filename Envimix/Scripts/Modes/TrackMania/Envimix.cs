@@ -173,6 +173,8 @@ public class Envimix : UniverseModeBase
     [Netwrite] public required Dictionary<string, Envimania.SEnvimaniaRecord> Validations { get; set; }
     [Netwrite] public required int ValidationsUpdatedAt { get; set; }
     [Netwrite] public required bool OverrideEnableDefaultCar { get; set; }
+    // Set by modes that disable the default car on certain maps regardless of the setting, OverrideEnableDefaultCar still enables it
+    [Netwrite] public required bool DisableDefaultCarOnMap { get; set; }
 
     [Netwrite] public int FinishedAt { get; set; }
 
@@ -190,6 +192,11 @@ public class Envimix : UniverseModeBase
     public required int UserJoinAdditionalInfosUpdatedAt;
 
     public required Dictionary<string, int> PokeCooldowns;
+
+    public bool IsDefaultCarEnabled()
+    {
+        return OverrideEnableDefaultCar || (EnableDefaultCar && !DisableDefaultCarOnMap);
+    }
 
     public override void OnServerInit()
     {
@@ -1896,7 +1903,7 @@ public class Envimix : UniverseModeBase
         SpawnPlayer(player, player.CurrentClan, rst);
 
         // Disabled default car keeps the same staggered future RaceStartTime as the frozen queue, so the client still treats it as "not started yet" instead of an already-started race
-        var isDisabledDefaultCar = (!EnableDefaultCar && !OverrideEnableDefaultCar) && ItemCars[carName] == MapPlayerModelName;
+        var isDisabledDefaultCar = !IsDefaultCarEnabled() && ItemCars[carName] == MapPlayerModelName;
 
         if (raceStartTime == -2 || isDisabledDefaultCar)
         {
@@ -1989,7 +1996,7 @@ public class Envimix : UniverseModeBase
     {
         var car = Netwrite<string>.For(player);
 
-        if ((!EnableDefaultCar && !OverrideEnableDefaultCar) && ItemCars[car.Get()] == MapPlayerModelName)
+        if (!IsDefaultCarEnabled() && ItemCars[car.Get()] == MapPlayerModelName)
         {
             NoticeMessage(UIManager.GetUI(player), $"{disabledCarMessage}\n$ff0Please select another car.");
         }
@@ -2107,7 +2114,7 @@ public class Envimix : UniverseModeBase
         {
             var car = Netwrite<string>.For(player);
 
-            if ((!EnableDefaultCar && !OverrideEnableDefaultCar)
+            if (!IsDefaultCarEnabled()
                 && ItemCars.ContainsKey(car.Get())
                 && ItemCars[car.Get()] == MapPlayerModelName)
             {
@@ -2384,7 +2391,7 @@ public class Envimix : UniverseModeBase
 
     private void UpdateDefaultCarAvailability()
     {
-        var disabled = !EnableDefaultCar && !OverrideEnableDefaultCar;
+        var disabled = !IsDefaultCarEnabled();
 
         // SpawnPlayer already ran for these players even while parked/frozen, so they live in Players, not PlayersWaiting
         foreach (var player in Players)
@@ -2422,7 +2429,7 @@ public class Envimix : UniverseModeBase
         var car = Netwrite<string>.For(player);
 
         return player.RaceStartTime > Now
-            && (!EnableDefaultCar && !OverrideEnableDefaultCar)
+            && !IsDefaultCarEnabled()
             && ItemCars.ContainsKey(car.Get())
             && ItemCars[car.Get()] == MapPlayerModelName;
     }
