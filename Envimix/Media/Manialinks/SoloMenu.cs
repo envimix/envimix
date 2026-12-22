@@ -614,7 +614,14 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                     groupName.SetText($"Group {row.GroupIndex + 1}");
                     accent.ModulateColor = new Vec3(.6f, .75f, .9f);
                 }
-                mapCount.SetText($"{group.MapInfos.Count} maps");
+                if (group.MapInfos.Count == 1)
+                {
+                    mapCount.SetText("1 map");
+                }
+                else
+                {
+                    mapCount.SetText($"{group.MapInfos.Count} maps");
+                }
             }
             else
             {
