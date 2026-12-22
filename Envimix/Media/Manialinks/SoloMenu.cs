@@ -162,6 +162,9 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
     public int ExpectedSkillpoints;
     public int ExpectedActivityPoints;
     public float ExpectedCompletionPercentage;
+    // completion from the records on this computer, and from the player's online records once the stats are received
+    public float LocalCompletionPercentage;
+    public float OnlineCompletionPercentage;
     public int LeaderboardZoneIndex;
     public string LeaderboardZone = "World";
     public CAudioSource AudioClick;
@@ -461,6 +464,13 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         }
     }
 
+    // The local records can be missing those driven on other computers, and the online ones those driven offline, so the higher completion counts
+    private void RefreshCompletion()
+    {
+        ExpectedCompletionPercentage = MathLib.Max(LocalCompletionPercentage, OnlineCompletionPercentage);
+        CompletionUpdatedAt = Now;
+    }
+
     private void UpdateCompletion()
     {
         if (CampaignCount == 0)
@@ -504,12 +514,12 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
             }
         }
 
-        ExpectedCompletionPercentage = 0;
+        LocalCompletionPercentage = 0;
         if (total > 0)
         {
-            ExpectedCompletionPercentage = 100f * finished / total;
+            LocalCompletionPercentage = 100f * finished / total;
         }
-        CompletionUpdatedAt = Now;
+        RefreshCompletion();
     }
 
     // a map is completed once every validated car apart from the default car has a record,
@@ -1893,6 +1903,10 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                     // the completion checkmarks depend on the validations
                     DrawGrid(true);
                     UpdateMapOverview(false);
+                    break;
+                case "Completion":
+                    OnlineCompletionPercentage = TextLib.ToReal(data[0]);
+                    RefreshCompletion();
                     break;
                 case "Skillpoints":
                     ReceivedSkillpoints = true;
