@@ -327,10 +327,17 @@ public class Envimix : UniverseModeBase
                 if (AlwaysUseVehicleItems || (EnableStadiumEnvimix && car != "StadiumCar" && car != "TrafficCar") || (EnableTrafficCarInStadium && car == "TrafficCar"))
                 {
                     itemName = $"{VehicleFolder}{TextLib.Replace(VehicleFileFormat, "%1", car)}";
-                    SpecialCars[car] = new()
+                    SpecialCars[car] = new();
+
+                    if (car == "CanyonCar" || car == "ValleyCar" || car == "LagoonCar")
                     {
-                        [""] = ItemList_Add(itemName)
-                    };
+                        // Use the skin the player has picked in their profile
+                        SpecialCars[car][""] = ItemList_AddWithSkin(itemName, "Profile");
+                    }
+                    else
+                    {
+                        SpecialCars[car][""] = ItemList_Add(itemName);
+                    }
 
                     if (skins.Get().ContainsKey(car))
                     {
