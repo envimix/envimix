@@ -72,6 +72,19 @@ public class ViewGhost : CTmMode, IContext
     // Distribution branches register their own vehicle items here
     private void AddDistributionItems()
     {
+        ItemList_Add("CommonVehicles/BayCar.Item.Gbx");
+        ItemList_Add("CommonVehicles/CanyonCar.Item.Gbx");
+        ItemList_Add("CommonVehicles/CoastCar.Item.Gbx");
+        ItemList_Add("CommonVehicles/DesertCar.Item.Gbx");
+        ItemList_Add("CommonVehicles/IslandCar.Item.Gbx");
+        ItemList_Add("CommonVehicles/LagoonCar.Item.Gbx");
+        ItemList_Add("CommonVehicles/RallyCar.Item.Gbx");
+        ItemList_Add("CommonVehicles/SnowCar.Item.Gbx");
+        ItemList_Add("CommonVehicles/StadiumCar.Item.Gbx");
+        ItemList_Add("CommonVehicles/TrafficCar.Item.Gbx");
+        ItemList_Add("CommonVehicles/ValleyCar.Item.Gbx");
+
+        // Previous vehicle items, kept for backwards compatibility
         ItemList_Add("CanyonVehicle.Item.Gbx");
         ItemList_Add("StadiumVehicle.Item.Gbx");
         ItemList_Add("ValleyVehicle.Item.Gbx");
