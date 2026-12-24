@@ -122,7 +122,7 @@ public class Envimix : UniverseModeBase
     public bool AlwaysUseVehicleItems = false; // Wrong usage can crash scripts
 
     [Setting(As = "* Vehicle folder", ReloadOnChange = true)]
-    public string VehicleFolder = "Vehicles\\"; // Wrong usage can crash scripts
+    public string VehicleFolder = "CommonVehicles\\"; // Wrong usage can crash scripts
 
     [Setting(As = "* Vehicle file format", ReloadOnChange = true)]
     public string VehicleFileFormat = "%1.Item.Gbx"; // Wrong usage can crash scripts
@@ -192,6 +192,26 @@ public class Envimix : UniverseModeBase
     public required int UserJoinAdditionalInfosUpdatedAt;
 
     public required Dictionary<string, int> PokeCooldowns;
+
+    // Vehicle items used before CommonVehicles, kept for backwards compatibility
+    private void AddPreviousVehicleItems()
+    {
+        // Title packs that use a different folder do not have to provide the previous items
+        if (VehicleFolder == "CommonVehicles\\")
+        {
+            ItemList_Add("Vehicles/BayCar.Item.Gbx");
+            ItemList_Add("Vehicles/CanyonCar.Item.Gbx");
+            ItemList_Add("Vehicles/CoastCar.Item.Gbx");
+            ItemList_Add("Vehicles/DesertCar.Item.Gbx");
+            ItemList_Add("Vehicles/IslandCar.Item.Gbx");
+            ItemList_Add("Vehicles/LagoonCar.Item.Gbx");
+            ItemList_Add("Vehicles/RallyCar.Item.Gbx");
+            ItemList_Add("Vehicles/SnowCar.Item.Gbx");
+            ItemList_Add("Vehicles/StadiumCar.Item.Gbx");
+            ItemList_Add("Vehicles/TrafficCar.Item.Gbx");
+            ItemList_Add("Vehicles/ValleyCar.Item.Gbx");
+        }
+    }
 
     public bool IsDefaultCarEnabled()
     {
@@ -295,10 +315,17 @@ public class Envimix : UniverseModeBase
                 if (AlwaysUseVehicleItems || (EnableStadiumEnvimix && car != "StadiumCar" && car != "TrafficCar") || (EnableTrafficCarInStadium && car == "TrafficCar"))
                 {
                     itemName = $"{VehicleFolder}{TextLib.Replace(VehicleFileFormat, "%1", car)}";
-                    SpecialCars[car] = new()
+                    SpecialCars[car] = new();
+
+                    if (car == "CanyonCar" || car == "ValleyCar" || car == "LagoonCar")
                     {
-                        [""] = ItemList_Add(itemName)
-                    };
+                        // Use the skin the player has picked in their profile
+                        SpecialCars[car][""] = ItemList_AddWithSkin(itemName, "Profile");
+                    }
+                    else
+                    {
+                        SpecialCars[car][""] = ItemList_Add(itemName);
+                    }
 
                     if (skins.Get().ContainsKey(car))
                     {
@@ -347,6 +374,8 @@ public class Envimix : UniverseModeBase
         }
 
         ItemCars = itemCars;
+
+        AddPreviousVehicleItems();
 
         ItemList_End();
 
