@@ -90,6 +90,19 @@ public class ViewGhost : CTmMode, IContext
         ItemList_Add("IslandCar");
         ItemList_Add("CoastCar");
 
+        ItemList_Add("CommonVehicles/BayCar.Item.Gbx");
+        ItemList_Add("CommonVehicles/CanyonCar.Item.Gbx");
+        ItemList_Add("CommonVehicles/CoastCar.Item.Gbx");
+        ItemList_Add("CommonVehicles/DesertCar.Item.Gbx");
+        ItemList_Add("CommonVehicles/IslandCar.Item.Gbx");
+        ItemList_Add("CommonVehicles/LagoonCar.Item.Gbx");
+        ItemList_Add("CommonVehicles/RallyCar.Item.Gbx");
+        ItemList_Add("CommonVehicles/SnowCar.Item.Gbx");
+        ItemList_Add("CommonVehicles/StadiumCar.Item.Gbx");
+        ItemList_Add("CommonVehicles/TrafficCar.Item.Gbx");
+        ItemList_Add("CommonVehicles/ValleyCar.Item.Gbx");
+
+        // Previous vehicle items, kept for backwards compatibility
         ItemList_Add("Vehicles/BayCar.Item.Gbx");
         ItemList_Add("Vehicles/CanyonCar.Item.Gbx");
         ItemList_Add("Vehicles/CoastCar.Item.Gbx");
