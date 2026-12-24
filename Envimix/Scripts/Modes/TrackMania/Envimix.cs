@@ -205,18 +205,6 @@ public class Envimix : UniverseModeBase
         ItemList_Add("CoastCar");
 
         // Previous vehicle items, kept for backwards compatibility
-        ItemList_Add("Vehicles/BayCar.Item.Gbx");
-        ItemList_Add("Vehicles/CanyonCar.Item.Gbx");
-        ItemList_Add("Vehicles/CoastCar.Item.Gbx");
-        ItemList_Add("Vehicles/DesertCar.Item.Gbx");
-        ItemList_Add("Vehicles/IslandCar.Item.Gbx");
-        ItemList_Add("Vehicles/LagoonCar.Item.Gbx");
-        ItemList_Add("Vehicles/RallyCar.Item.Gbx");
-        ItemList_Add("Vehicles/SnowCar.Item.Gbx");
-        ItemList_Add("Vehicles/StadiumCar.Item.Gbx");
-        ItemList_Add("Vehicles/TrafficCar.Item.Gbx");
-        ItemList_Add("Vehicles/ValleyCar.Item.Gbx");
-
         ItemList_Add("CanyonVehicle.Item.Gbx");
         ItemList_Add("StadiumVehicle.Item.Gbx");
         ItemList_Add("ValleyVehicle.Item.Gbx");
@@ -235,6 +223,26 @@ public class Envimix : UniverseModeBase
         ItemList_Add("BayCarOnStadium.Item.Gbx");
         ItemList_Add("IslandCarOnStadium.Item.Gbx");
         ItemList_Add("CoastCarOnStadium.Item.Gbx");
+    }
+
+    // Vehicle items used before CommonVehicles, kept for backwards compatibility
+    private void AddPreviousVehicleItems()
+    {
+        // Title packs that use a different folder do not have to provide the previous items
+        if (VehicleFolder == "CommonVehicles\\")
+        {
+            ItemList_Add("Vehicles/BayCar.Item.Gbx");
+            ItemList_Add("Vehicles/CanyonCar.Item.Gbx");
+            ItemList_Add("Vehicles/CoastCar.Item.Gbx");
+            ItemList_Add("Vehicles/DesertCar.Item.Gbx");
+            ItemList_Add("Vehicles/IslandCar.Item.Gbx");
+            ItemList_Add("Vehicles/LagoonCar.Item.Gbx");
+            ItemList_Add("Vehicles/RallyCar.Item.Gbx");
+            ItemList_Add("Vehicles/SnowCar.Item.Gbx");
+            ItemList_Add("Vehicles/StadiumCar.Item.Gbx");
+            ItemList_Add("Vehicles/TrafficCar.Item.Gbx");
+            ItemList_Add("Vehicles/ValleyCar.Item.Gbx");
+        }
     }
 
     public bool IsDefaultCarEnabled()
@@ -399,6 +407,7 @@ public class Envimix : UniverseModeBase
 
         ItemCars = itemCars;
 
+        AddPreviousVehicleItems();
         AddBackwardsCompatibleItems();
 
         ItemList_End();
