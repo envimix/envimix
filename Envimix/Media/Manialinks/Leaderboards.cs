@@ -719,12 +719,19 @@ public class Leaderboards : CManiaAppTitleLayer, IContext
 
         foreach (var medalQuad in medalQuads)
         {
-            while (medalArray[currentMedalIndex] == 0 && currentMedalIndex < medalArray.Count - 1)
+            while (currentMedalIndex < medalArray.Count && medalArray[currentMedalIndex] == 0)
             {
                 currentMedalIndex += 1;
             }
 
-            medalQuad.Visible = medalArray[currentMedalIndex] > 0;
+            // players with fewer kinds of medals than quads run out of medals before the back of the stack
+            if (currentMedalIndex >= medalArray.Count)
+            {
+                medalQuad.Hide();
+                continue;
+            }
+
+            medalQuad.Show();
             medalQuad.ImageUrl = "";
             medalQuad.Substyle = "";
 

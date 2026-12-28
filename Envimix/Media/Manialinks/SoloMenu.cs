@@ -1,4 +1,4 @@
-using System.Collections.Immutable;
+﻿using System.Collections.Immutable;
 
 namespace Envimix.Media.Manialinks;
 
@@ -2009,7 +2009,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         PickFunnyCar();
         // In the order of the campaign sets of the title pack
         CampaignKeys = new() { "TMNF", "TMN", "Stadium", "TMUF", "StarTrack", "ChaseAttack", "Chase" };
-        CampaignNames = new() { "Nations Forever", "Nations ESWC", "Stadium", "United Forever", "Star Track", "Chase Attack", "Chase" };
+        CampaignNames = new() { "Nations Forever", "Nations ESWC", "Stadium", "United Forever", "StarTrack", "Chase Attack", "Chase" };
         MapUidsWithoutTM2020Thumbnail = new()
         {
             // Stadium D04, its TM2020 thumbnail is black
