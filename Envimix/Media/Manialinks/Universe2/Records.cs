@@ -111,7 +111,8 @@ public class Records : CTmMlScriptIngame, IContext
         QuadRecordsScrollbar.MouseClick += () =>
         {
             HoldingScrollbar = true;
-            ScrollbarHoldOffset = MouseY - (float)QuadRecordsScrollbar.RelativePosition_V3.Y;
+            // the mouse moves in screen units, the scrollbar in units of the scaled panel
+            ScrollbarHoldOffset = MouseY - (float)(QuadRecordsScrollbar.RelativePosition_V3.Y * FrameRecordsPanel.RelativeScale);
         };
         QuadRecordsScrollbar.MouseOver += () =>
         {
@@ -199,7 +200,7 @@ public class Records : CTmMlScriptIngame, IContext
         {
             EndScrollbarDrag();
             AnimMgr.Flush(FrameRecordsPanel);
-            AnimMgr.Add(FrameRecordsPanel, "<frame pos=\"-200 -10\"/>", 250, CAnimManager.EAnimManagerEasing.QuadOut);
+            AnimMgr.Add(FrameRecordsPanel, "<frame pos=\"-196 -10\"/>", 250, CAnimManager.EAnimManagerEasing.QuadOut);
         }
         else if (RecordsRequest is null && Response.Records.Length == 0)
         {
@@ -397,7 +398,7 @@ public class Records : CTmMlScriptIngame, IContext
         var thumbTravel = (float)(QuadRecordsScrollTrack.Size.Y - QuadRecordsScrollbar.Size.Y);
         if (HoldingScrollbar && MouseLeftButton && maxScroll > 0)
         {
-            var distance = MathLib.Clamp(ScrollbarHoldOffset - MouseY, 0f, thumbTravel);
+            var distance = MathLib.Clamp((ScrollbarHoldOffset - MouseY) / (float)FrameRecordsPanel.RelativeScale, 0f, thumbTravel);
             var step = MathLib.NearestInteger(distance / thumbTravel * maxScroll / RowHeight);
             FrameRecordsViewport.ScrollOffset.Y = step * RowHeight;
         }
@@ -573,7 +574,7 @@ public class Records : CTmMlScriptIngame, IContext
             if (!FrameRecordsPanel.Visible || FinishSlideStartedAt != -1)
             {
                 AnimMgr.Flush(FrameRecordsPanel);
-                FrameRecordsPanel.RelativePosition_V3.X = -200;
+                FrameRecordsPanel.RelativePosition_V3.X = -196;
                 FadeInToggle();
             }
             FinishSlideStartedAt = -1;
@@ -606,7 +607,7 @@ public class Records : CTmMlScriptIngame, IContext
         PanelClosed = persistent_RecordsPanelClosed.Get();
         if (PanelClosed)
         {
-            FrameRecordsPanel.RelativePosition_V3.X = -200;
+            FrameRecordsPanel.RelativePosition_V3.X = -196;
             QuadToggleRecords.RelativeRotation = 180;
         }
 
