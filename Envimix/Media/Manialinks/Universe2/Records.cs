@@ -279,6 +279,18 @@ public class Records : CTmMlScriptIngame, IContext
         return formatted;
     }
 
+    // Mono fonts draw narrow glyphs (colons and dots) as wide as a digit, but ComputeWidth measures them narrower,
+    // so digits of the same length are measured instead
+    private static float GetMonoTextWidth(CMlLabel label, string text)
+    {
+        var digits = "";
+        for (var i = 0; i < TextLib.Length(text); i++)
+        {
+            digits = $"{digits}0";
+        }
+        return (float)label.ComputeWidth(digits);
+    }
+
     private void UpdateRows(CMlFrame rows, int first, int minimumIndex)
     {
         for (var i = 0; i < rows.Controls.Count; i++)
@@ -299,10 +311,13 @@ public class Records : CTmMlScriptIngame, IContext
             var timeText = TimeToTextWithMilli(record.Time);
             labelRank.SetText(rankText);
             labelTime.SetText(timeText);
+            // the label squashes a text wider than itself, the margin keeps a text as wide as the label intact
+            var timeWidth = GetMonoTextWidth(labelTime, timeText);
+            labelTime.Size.X = timeWidth + 0.5f;
 
             var nicknameFrame = (row.GetFirstChild("FrameRecordNickname") as CMlFrame)!;
             var nicknameX = (float)labelRank.RelativePosition_V3.X + labelRank.ComputeWidth(rankText) + 0.75f;
-            var timeX = (float)labelTime.RelativePosition_V3.X - labelTime.ComputeWidth(timeText);
+            var timeX = (float)labelTime.RelativePosition_V3.X - timeWidth;
             var nicknameWidth = MathLib.Max(0.1f, timeX - nicknameX - 1f);
             nicknameFrame.RelativePosition_V3.X = nicknameX;
             nicknameFrame.ClipWindowSize.X = nicknameWidth;
