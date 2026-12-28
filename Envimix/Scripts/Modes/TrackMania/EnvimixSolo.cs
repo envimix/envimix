@@ -284,6 +284,26 @@ public class EnvimixSolo : Envimix
         return releasedAt;
     }
 
+    // The game can drop the finished run shortly after the finish (seen on very short maps), the ghost is then null or without a time,
+    // so the ghost from the finish is replaced only by a longer ghost of the same run
+    private void ExtendOutroGhost(CTmPlayer player)
+    {
+        var extendedGhost = ScoreMgr.Playground_GetPlayerGhost(player);
+
+        if (extendedGhost is null)
+        {
+            Log(nameof(EnvimixSolo), "Outro ghost cannot be extended, using the ghost from the finish.");
+        }
+        else if (OutroGhost is not null && extendedGhost.Result.Time != OutroGhost.Result.Time)
+        {
+            Log(nameof(EnvimixSolo), $"Outro ghost cannot be extended (time {extendedGhost.Result.Time} instead of {OutroGhost.Result.Time}), using the ghost from the finish.");
+        }
+        else
+        {
+            OutroGhost = extendedGhost;
+        }
+    }
+
     public override void OnGameLoop()
     {
         if (Outro)
@@ -314,7 +334,7 @@ public class EnvimixSolo : Envimix
         if (FinishedAt != -1 && Now > FinishedAt + OutroGhostMaxFinishLength && !OutroGhostReachedMaxFinishLength)
         {
             Log(nameof(EnvimixSolo), "Extending outro ghost to maximum length.");
-            OutroGhost = ScoreMgr.Playground_GetPlayerGhost(GetPlayer());
+            ExtendOutroGhost(GetPlayer());
             if (NewPersonalBest)
             {
                 AcknowledgePersonalBest(GetPlayer(), OutroGhost);
@@ -1114,7 +1134,7 @@ public class EnvimixSolo : Envimix
         if (!OutroGhostReachedMaxFinishLength)
         {
             Log(nameof(EnvimixSolo), "Extending outro ghost for outro switch...");
-            OutroGhost = ScoreMgr.Playground_GetPlayerGhost(GetPlayer());
+            ExtendOutroGhost(GetPlayer());
 
             if (NewPersonalBest)
             {
