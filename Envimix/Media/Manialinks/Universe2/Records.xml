@@ -10,7 +10,7 @@
         <label id="LabelTime" pos="35 -0.15" z-index="1" size="8 4" halign="right" valign="center2" textfont="OswaldMono" textsize="1"/>
     </framemodel>
 
-    <frame id="FrameRecordsPanel" pos="-158 -10" scale="0.9" hidden="1">
+    <frame id="FrameRecordsPanel" pos="-158 -10" scale="0.91" hidden="1">
         <quad z-index="-2" size="40 50" halign="left" valign="center" style="Bgs1" substyle="BgCardList"/>
         <frame pos="44 15">
             <quad id="QuadToggleRecordsBackground" z-index="0" size="8 8" halign="center" valign="center" style="Bgs1" substyle="BgCardList"/>

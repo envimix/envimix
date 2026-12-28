@@ -200,7 +200,7 @@ public class Records : CTmMlScriptIngame, IContext
         {
             EndScrollbarDrag();
             AnimMgr.Flush(FrameRecordsPanel);
-            AnimMgr.Add(FrameRecordsPanel, "<frame pos=\"-196 -10\"/>", 250, CAnimManager.EAnimManagerEasing.QuadOut);
+            AnimMgr.Add(FrameRecordsPanel, "<frame pos=\"-196.4 -10\"/>", 250, CAnimManager.EAnimManagerEasing.QuadOut);
         }
         else if (RecordsRequest is null && Response.Records.Length == 0)
         {
@@ -574,7 +574,7 @@ public class Records : CTmMlScriptIngame, IContext
             if (!FrameRecordsPanel.Visible || FinishSlideStartedAt != -1)
             {
                 AnimMgr.Flush(FrameRecordsPanel);
-                FrameRecordsPanel.RelativePosition_V3.X = -196;
+                FrameRecordsPanel.RelativePosition_V3.X = -196.4;
                 FadeInToggle();
             }
             FinishSlideStartedAt = -1;
@@ -607,7 +607,7 @@ public class Records : CTmMlScriptIngame, IContext
         PanelClosed = persistent_RecordsPanelClosed.Get();
         if (PanelClosed)
         {
-            FrameRecordsPanel.RelativePosition_V3.X = -196;
+            FrameRecordsPanel.RelativePosition_V3.X = -196.4;
             QuadToggleRecords.RelativeRotation = 180;
         }
 
