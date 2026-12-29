@@ -274,16 +274,6 @@ public class EnvimixSolo : Envimix
         NewPersonalBest = true;
     }
 
-    // Distribution branches return here when validations of the car start earning extra activity points (Unix seconds), by default the release of its campaign or title pack
-    private string GetActivityPointsReleasedAt(string car, string releasedAt)
-    {
-        if (car == "TrafficCar")
-        {
-            return "1797008400"; // 2026-12-11 17:00 UTC
-        }
-        return releasedAt;
-    }
-
     // The game can drop the finished run shortly after the finish (seen on very short maps), the ghost is then null or without a time,
     // so the ghost from the finish is replaced only by a longer ghost of the same run
     private void ExtendOutroGhost(CTmPlayer player)
@@ -574,7 +564,6 @@ public class EnvimixSolo : Envimix
                             {
                                 releasedAt = mapInfoResponse.TitlePack.ReleasedAt;
                             }
-                            releasedAt = GetActivityPointsReleasedAt(car, releasedAt);
 
                             if (validation.User.Login == GetPlayer().User.Login && validation.DrivenAt != "" && releasedAt != "")
                             {

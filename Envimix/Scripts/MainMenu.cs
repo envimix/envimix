@@ -1370,7 +1370,7 @@ public class MainMenu : CManiaAppTitle, IContext
     }
 
     // Distribution branches return here when the campaigns starting at index campaignSetNum * CampaignSetSize were released (Unix seconds)
-    // An empty result falls back to the title pack release of the car in EvaluateOfflinePoints
+    // An empty result falls back to the title pack release in EvaluateOfflinePoints
     private string GetCampaignReleasedAt(int campaignSetNum)
     {
         var campaignName = GetCampaignName(DataFileMgr.Campaigns[campaignSetNum * CampaignSetSize]);
@@ -1379,16 +1379,6 @@ public class MainMenu : CManiaAppTitle, IContext
             return CampaignsReleasedAt[campaignName];
         }
         return "";
-    }
-
-    // Distribution branches return here when validations of the car start earning extra activity points (Unix seconds), by default the release of its campaign or title pack
-    private string GetActivityPointsReleasedAt(string car, string releasedAt)
-    {
-        if (car == "TrafficCar")
-        {
-            return "1797008400"; // 2026-12-11 17:00 UTC
-        }
-        return releasedAt;
     }
 
     private void EvaluateOfflinePoints(STitleGeneralStats stats)
@@ -1507,7 +1497,6 @@ public class MainMenu : CManiaAppTitle, IContext
                         {
                             releasedAt = "1798477200"; // 2026-12-28 17:00 UTC
                         }
-                        releasedAt = GetActivityPointsReleasedAt(car, releasedAt);
 
                         if (!isDefaultCar && validationLogin == LocalUser.Login && validationTimestampInSeconds != "" && releasedAt != "")
                         {

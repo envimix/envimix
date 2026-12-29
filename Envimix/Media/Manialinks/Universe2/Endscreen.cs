@@ -762,16 +762,6 @@ public class Endscreen : CTmMlScriptIngame, IContext
         return zone;
     }
 
-    // Distribution branches return here when validations of the car start earning extra activity points (Unix seconds), by default the release of its campaign or title pack
-    private string GetActivityPointsReleasedAt(string car, string releasedAt)
-    {
-        if (car == "TrafficCar")
-        {
-            return "1797008400"; // 2026-12-11 17:00 UTC
-        }
-        return releasedAt;
-    }
-
     private void UpdateLeaderboards(bool updateResults)
     {
         QuadLoadingLeaderboard.Hide();
@@ -1018,10 +1008,10 @@ public class Endscreen : CTmMlScriptIngame, IContext
             if (!isDefaultCar && EndscreenRecordsResponse.Validation.Length > 0)
             {
                 var validation = EndscreenRecordsResponse.Validation[0];
-                var titlePackReleaseTimestampInSeconds = GetActivityPointsReleasedAt(car.Get(), EndscreenRecordsResponse.TitlePackReleaseTimestamp);
-                if (validation.User.Login == GetPlayer().User.Login && validation.DrivenAt != "" && titlePackReleaseTimestampInSeconds != "")
+                if (validation.User.Login == GetPlayer().User.Login && validation.DrivenAt != "" && EndscreenRecordsResponse.TitlePackReleaseTimestamp != "")
                 {
                     var validationTimestampInSeconds = validation.DrivenAt;
+                    var titlePackReleaseTimestampInSeconds = EndscreenRecordsResponse.TitlePackReleaseTimestamp;
                     var validationAge = TimeLib.GetDelta(validationTimestampInSeconds, titlePackReleaseTimestampInSeconds);
                     var extraActivityPointsReal = 100 + validationAge / 86400f * 10;
                     var extraActivityPointsInt = MathLib.NearestInteger(extraActivityPointsReal);
