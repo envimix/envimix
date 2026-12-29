@@ -1505,7 +1505,7 @@ public class MainMenu : CManiaAppTitle, IContext
                         var releasedAt = campaignReleaseAt;
                         if (releasedAt == "")
                         {
-                            releasedAt = "1531663200"; // 2018-07-15 14:00 UTC
+                            releasedAt = "1798477200"; // 2026-12-28 17:00 UTC
                         }
                         releasedAt = GetActivityPointsReleasedAt(car, releasedAt);
 
