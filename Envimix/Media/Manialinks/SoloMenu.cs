@@ -198,6 +198,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
     public Dictionary<string, bool> PendingLeaderboards;
     // the player's online PB times by map uid and car, taken from the received leaderboards
     public Dictionary<string, Dictionary<string, int>> OnlinePersonalBests;
+    public Dictionary<string, Dictionary<string, string>> OnlinePersonalBestGhostUrls;
     // 0 is World, every next index goes one level deeper in the user's zone path
     public int LeaderboardZoneIndex;
 
@@ -558,7 +559,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
                         SelectedPersonalBestFrame = null;
                         SelectedPersonalBestCar = "";
                         SelectedPersonalBestTime = "";
-                        ViewGhostSelectedMap(car, "");
+                        ViewGhostSelectedMap(car, control.DataAttributeGet("GhostUrl"));
                     }
                     else
                     {
@@ -1179,24 +1180,25 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
 
             var personalBestFrame = (frameLeaderboard.GetFirstChild("FramePersonalBest") as CMlFrame)!;
 
-            // the local record stays in the data attribute, as clicking the label views the local PB ghost
-            var time = ScoreMgr.Map_GetRecord(null, mapInfo.MapUid, scoreContext);
-            labelPersonalBest.DataAttributeSet("Time", time.ToString());
-
             // the online PB is trusted over the local one once the leaderboard is received, -1 when it has no record of the player
-            var displayedTime = time;
+            // clicking the label views the online PB ghost by its url, or the local PB ghost without one
+            var time = ScoreMgr.Map_GetRecord(null, mapInfo.MapUid, scoreContext);
+            labelPersonalBest.DataAttributeSet("GhostUrl", "");
             if (OnlinePersonalBests.ContainsKey(mapInfo.MapUid) && OnlinePersonalBests[mapInfo.MapUid].ContainsKey(carName))
             {
-                displayedTime = OnlinePersonalBests[mapInfo.MapUid][carName];
+                time = OnlinePersonalBests[mapInfo.MapUid][carName];
+                labelPersonalBest.DataAttributeSet("GhostUrl", OnlinePersonalBestGhostUrls[mapInfo.MapUid][carName]);
             }
 
-            if (displayedTime == -1)
+            labelPersonalBest.DataAttributeSet("Time", time.ToString());
+
+            if (time == -1)
             {
                 labelPersonalBest.SetText("--:--.---");
             }
             else
             {
-                labelPersonalBest.SetText(TimeToTextWithMilli(displayedTime));
+                labelPersonalBest.SetText(TimeToTextWithMilli(time));
             }
 
             if (SelectedPersonalBestCar == carName && SelectedPersonalBestTime == time.ToString())
@@ -1835,16 +1837,19 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
         if (!OnlinePersonalBests.ContainsKey(mapUid))
         {
             OnlinePersonalBests[mapUid] = new();
+            OnlinePersonalBestGhostUrls[mapUid] = new();
         }
 
         // the player's record is in every zone of theirs, so any zone's leaderboard has it
         // the leaderboard is trusted over the local record, so no record in it means no PB (-1)
         OnlinePersonalBests[mapUid][car] = -1;
+        OnlinePersonalBestGhostUrls[mapUid][car] = "";
         foreach (var record in response.Records)
         {
             if (record.User.Login == LocalUser.Login && record.Time > 0 && !record.Removed)
             {
                 OnlinePersonalBests[mapUid][car] = record.Time;
+                OnlinePersonalBestGhostUrls[mapUid][car] = record.GhostUrl;
                 break;
             }
         }
@@ -1872,6 +1877,7 @@ public class SoloMenu : CManiaAppTitleLayer, IContext
     private void ForgetOnlinePersonalBests()
     {
         OnlinePersonalBests.Clear();
+        OnlinePersonalBestGhostUrls.Clear();
         LeaderboardRequestTimestamps.Clear();
     }
 
