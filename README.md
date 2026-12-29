@@ -13,5 +13,6 @@ Each Envimix distribution lives on its own branch, derived from `main`:
 - `main` - the core shared by every distribution
 - `turbo` - Envimix Turbo (`Envimix_Turbo@bigbang1112`)
 - `nem` - Nadeo Envimix (`Nadeo_Envimix@bigbang1112`)
+- `nations` - Envimix Nations (`Envimix_Nations@bigbang1112`)
 
 Make changes that every distribution benefits from on `main`, then merge `main` into the distribution branches. Keep distribution-specific changes on their branch only.

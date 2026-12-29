@@ -2,7 +2,7 @@
 
 ## Branches
 
-`main` holds the core shared by all Envimix distributions. Distribution-specific code lives on branches derived from it (`turbo` for Envimix Turbo, `nem` for Nadeo Envimix). See the Branches section in README.md. Put shared changes on `main` and merge `main` into the distribution branches; never merge a distribution branch into `main`.
+`main` holds the core shared by all Envimix distributions. Distribution-specific code lives on branches derived from it (`turbo` for Envimix Turbo, `nem` for Nadeo Envimix, `nations` for Envimix Nations). See the Branches section in README.md. Put shared changes on `main` and merge `main` into the distribution branches; never merge a distribution branch into `main`.
 
 When shared code needs distribution-specific behavior, `main` defines a hook method with a default body and a comment starting with "Distribution branches", and the distribution branches replace only that body (such as `AddDistributionItems` in ViewGhost, or the solo campaign hooks in `Scripts/MainMenu.cs`).
 
