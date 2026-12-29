@@ -1206,8 +1206,10 @@ public class MainMenu : CManiaAppTitle, IContext
 
         Log("Trying to open requested map UID: " + EnvimixOpenMapUid);
 
-        foreach (var campaign in DataFileMgr.Campaigns)
+        var campaignIndex = 0;
+        while (campaignIndex < DataFileMgr.Campaigns.Count)
         {
+            var campaign = DataFileMgr.Campaigns[campaignIndex];
             foreach (var mapGroup in campaign.MapGroups)
             {
                 for (var i = 0; i < mapGroup.MapInfos.Count; i++)
@@ -1216,11 +1218,12 @@ public class MainMenu : CManiaAppTitle, IContext
                     if (mapInfo.MapUid == EnvimixOpenMapUid)
                     {
                         EnvimixOpenMapUid = "";
-                        PlayMap(campaign.MapGroups.IndexOf(mapGroup), i);
+                        PlayMap(campaign, mapInfo);
                         return;
                     }
                 }
             }
+            campaignIndex += CampaignSetSize;
         }
 
         Log("Requested map UID not found: " + EnvimixOpenMapUid);
